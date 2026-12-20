@@ -2376,6 +2376,9 @@ K:D
     loadPrefs(); loadStats(); updateCentZones(); loadLibraryState(); initAudio();
     const piece = getActivePiece(); abcInput.value = piece ? piece.abc : ""; lastCommittedAbc = abcInput.value;
     renderProjectDropdown(); renderSheet(false, false); updateUndoButtons(); switchView("practice");
+    if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("./sw.js").catch(() => {});
+}
   });
 })();
 </script>
