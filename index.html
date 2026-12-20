@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#9a3412" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Geigen-Übe-Studio (Stufe 2.5)</title>
+  <title>Geigen-Übe-Studio (Stufe 3)</title>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/abcjs@6.6.4/abcjs-audio.css" />
   <script src="https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js"></script>
@@ -48,7 +48,6 @@
       padding-bottom: 40px;
     }
 
-    /* Kompakte Kopfzeile */
     header {
       background: var(--accent);
       color: #fff;
@@ -69,22 +68,8 @@
       gap: 8px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      font-size: 1.08rem;
-      white-space: nowrap;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.08rem; white-space: nowrap; }
+    .header-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .header-controls select {
       background: rgba(255, 255, 255, 0.96);
       color: var(--ink);
@@ -108,13 +93,7 @@
     }
     .h-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.28); border-color: rgba(255, 255, 255, 0.5); }
 
-    /* Haupt-Navigation (3 Tabs) */
-    .main-tabs-wrap {
-      max-width: 1120px;
-      margin: 12px auto 0;
-      padding: 0 12px;
-    }
-
+    .main-tabs-wrap { max-width: 1120px; margin: 12px auto 0; padding: 0 12px; }
     .main-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -123,7 +102,6 @@
       border-radius: 12px;
       gap: 4px;
     }
-
     .main-tabs button {
       border: none;
       background: transparent;
@@ -135,11 +113,7 @@
       padding: 6px 8px;
       gap: 6px;
     }
-    .main-tabs button.active {
-      background: #fff;
-      color: var(--accent);
-      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.1);
-    }
+    .main-tabs button.active { background: #fff; color: var(--accent); box-shadow: 0 2px 6px rgba(30, 41, 59, 0.1); }
 
     .tab-badge {
       display: inline-flex;
@@ -173,13 +147,7 @@
     }
 
     .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-    .row-between {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    .row-between { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 
     button, .btn, select, input[type="number"], input[type="text"] {
       font: inherit;
@@ -210,27 +178,19 @@
 
     .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-
     .btn-blue { background: var(--blue-soft); color: var(--blue); border-color: #bfdbfe; }
     .btn-blue:hover:not(:disabled) { background: #bfdbfe; }
-
     .btn-green-solid { background: var(--green); color: #fff; border-color: var(--green); }
     .btn-green-solid:hover:not(:disabled) { background: #15803d; border-color: #15803d; }
-
     .btn-danger { background: var(--red-soft); color: var(--red-dark); border-color: #fecaca; }
     .btn-danger:hover:not(:disabled) { background: #fecaca; }
-
     .btn-danger-solid { background: var(--red); color: #fff; border-color: var(--red); }
     .btn-danger-solid:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
 
-    .btn-toggle.on {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border-color: #93c5fd;
-    }
-
+    .btn-toggle.on { background: var(--blue-soft); color: var(--blue); border-color: #93c5fd; }
     .btn-tool { min-width: 44px; padding: 6px 10px; font-size: 1rem; }
     .btn-small { min-height: 34px; padding: 4px 10px; font-size: 0.84rem; }
+    .btn-xs { min-height: 30px; min-width: 30px; padding: 2px 7px; font-size: 0.8rem; }
 
     .section-label {
       font-size: 0.75rem;
@@ -244,7 +204,6 @@
     .hidden { display: none !important; }
     .hidden-file { display: none; }
 
-    /* Status & Bestätigungsleisten */
     #status {
       font-size: 0.89rem;
       padding: 8px 12px;
@@ -274,27 +233,16 @@
     }
     .confirm-bar.open { display: flex; }
 
-    /* Header confirm wrapper */
-    #delete-confirm-wrap {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 12px;
-    }
+    #delete-confirm-wrap { max-width: 1120px; margin: 0 auto; padding: 0 12px; }
 
-    /* Üben-Panel (kompakter Kompass) */
+    /* Üben-Panel */
     .practice-card {
       padding: 12px 14px;
       border-color: #cbd5e1;
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
     }
 
-    .mode-tabs {
-      display: inline-flex;
-      background: #e2e8f0;
-      padding: 3px;
-      border-radius: 9px;
-      gap: 2px;
-    }
+    .mode-tabs { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 9px; gap: 2px; }
     .mode-tabs button {
       min-height: 32px;
       padding: 3px 11px;
@@ -304,11 +252,7 @@
       color: #475569;
       border-radius: 7px;
     }
-    .mode-tabs button.active {
-      background: #fff;
-      color: var(--ink);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
-    }
+    .mode-tabs button.active { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 
     .meter-grid {
       display: grid;
@@ -324,54 +268,19 @@
       padding: 8px 10px;
       text-align: center;
     }
-    .meter-box .label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .meter-box .big {
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.18;
-      margin: 2px 0;
-    }
-    .meter-box .sub {
-      font-size: 0.78rem;
-      color: #475569;
-      min-height: 1.15em;
-    }
+    .meter-box .label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .meter-box .big { font-size: 1.5rem; font-weight: 800; line-height: 1.18; margin: 2px 0; }
+    .meter-box .sub { font-size: 0.78rem; color: #475569; min-height: 1.15em; }
     .meter-box.state-ok { background: var(--green-soft); border-color: #86efac; }
     .meter-box.state-warn { background: var(--yellow-soft); border-color: #fde047; }
     .meter-box.state-bad { background: var(--red-soft); border-color: #fca5a5; }
 
     .cent-wrap { margin-top: 10px; }
-    .cent-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 3px;
-    }
-    .cent-bar {
-      position: relative;
-      height: 24px;
-      border-radius: 12px;
-      background: #fee2e2;
-      border: 1px solid #cbd5e1;
-      overflow: hidden;
-    }
+    .cent-labels { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+    .cent-bar { position: relative; height: 24px; border-radius: 12px; background: #fee2e2; border: 1px solid #cbd5e1; overflow: hidden; }
     .cent-zone-warn { position: absolute; top: 0; bottom: 0; background: #fef08a; }
     .cent-zone-ok { position: absolute; top: 0; bottom: 0; background: #86efac; }
-    .cent-center-line {
-      position: absolute;
-      left: 50%; top: 0; bottom: 0;
-      width: 2px; background: #166534;
-      transform: translateX(-50%);
-      z-index: 2;
-    }
+    .cent-center-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #166534; transform: translateX(-50%); z-index: 2; }
     .cent-needle {
       position: absolute;
       top: 2px; bottom: 2px;
@@ -388,30 +297,89 @@
     }
     .cent-needle.active { opacity: 1; }
 
-    .cent-hint {
-      text-align: center;
-      font-weight: 700;
-      font-size: 0.93rem;
-      margin-top: 5px;
-      min-height: 1.3em;
-    }
+    .cent-hint { text-align: center; font-weight: 700; font-size: 0.93rem; margin-top: 5px; min-height: 1.3em; }
     .cent-hint.ok { color: var(--green-dark); }
     .cent-hint.warn { color: var(--yellow); }
     .cent-hint.bad { color: var(--red-dark); }
 
-    .hold-track {
-      margin-top: 6px;
-      height: 8px;
-      border-radius: 4px;
+    .hold-track { margin-top: 6px; height: 8px; border-radius: 4px; background: #e2e8f0; overflow: hidden; }
+    .hold-fill { height: 100%; width: 0%; background: var(--blue); transition: width 0.05s linear; }
+
+    /* Rhythmus-Bereich */
+    #rhythm-panel {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+    }
+
+    .beat-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0 8px;
+      flex-wrap: wrap;
+    }
+    .beat-dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #64748b;
+      transition: transform 0.08s, background 0.08s, color 0.08s, border-color 0.08s;
+    }
+    .beat-dot.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+      transform: scale(1.12);
+    }
+    .beat-dot.active.accent {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .beat-dot.active.countin {
+      background: #ca8a04;
+      border-color: #ca8a04;
+    }
+
+    .rhythm-banner {
+      text-align: center;
+      font-size: 1.02rem;
+      font-weight: 800;
+      min-height: 1.4em;
+      color: var(--ink);
+    }
+    .rhythm-banner.countin { color: #a16207; }
+    .rhythm-banner.playing { color: var(--blue); }
+
+    .rhythm-note-bar {
+      margin-top: 8px;
+      height: 12px;
+      border-radius: 6px;
       background: #e2e8f0;
       overflow: hidden;
     }
-    .hold-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--blue);
-      transition: width 0.05s linear;
+    .rhythm-note-fill { height: 100%; width: 0%; background: var(--accent); }
+
+    #rhythm-report {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.88rem;
     }
+    #rhythm-report.visible { display: block; }
 
     .practice-controls {
       margin-top: 8px;
@@ -424,7 +392,6 @@
       gap: 6px;
     }
 
-    /* Einklappbares Einstellungs-Fach */
     #mic-settings-drawer {
       display: none;
       margin-top: 10px;
@@ -438,24 +405,13 @@
       align-items: center;
     }
     #mic-settings-drawer.open { display: flex; }
-    #mic-settings-drawer label {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 600;
-      color: #334155;
-    }
-    #mic-settings-drawer select, #mic-settings-drawer input[type="number"] {
-      min-height: 32px;
-      padding: 3px 8px;
-      font-size: 0.84rem;
-    }
+    #mic-settings-drawer label { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; color: #334155; }
+    #mic-settings-drawer select, #mic-settings-drawer input[type="number"] { min-height: 32px; padding: 3px 8px; font-size: 0.84rem; }
     #mic-settings-drawer input[type="number"] { width: 68px; text-align: center; }
 
     #mic-status { font-size: 0.8rem; color: var(--muted); margin-top: 6px; }
     #mic-status.error { color: var(--red-dark); font-weight: 600; }
 
-    /* Schnell-Info-Streifen unter dem Notenblatt */
     #quick-summary-strip {
       padding: 10px 14px;
       display: flex;
@@ -467,21 +423,14 @@
       background: #fafaf9;
     }
 
-    /* Notenblatt */
     #paper-card { padding: 14px 14px; overflow-x: auto; }
     #paper { background: #fff; min-height: 120px; }
     #paper svg { width: 100%; height: auto; display: block; }
     #warnings { margin-top: 6px; font-size: 0.84rem; color: var(--red-dark); }
 
-    #empty-state {
-      display: none;
-      text-align: center;
-      padding: 24px 12px;
-      color: var(--muted);
-    }
+    #empty-state { display: none; text-align: center; padding: 24px 12px; color: var(--muted); }
     #empty-state.visible { display: block; }
 
-    /* Playback-Highlight & Intonations-Farben */
     .abcjs-highlight { fill: #dc2626 !important; stroke: #dc2626 !important; }
     .abcjs-cursor { stroke: rgba(220, 38, 38, 0.55); stroke-width: 3px; }
 
@@ -501,116 +450,36 @@
     #paper .practice-bad [fill]:not([fill="none"]) { fill: #dc2626 !important; }
     #paper .practice-bad [stroke]:not([stroke="none"]) { stroke: #dc2626 !important; }
 
-    /* Analyse-Tab */
-    .stats-kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .kpi-box {
-      background: var(--soft);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      text-align: center;
-    }
+    .stats-kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-box { background: var(--soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; text-align: center; }
     .kpi-box .kpi-val { font-size: 1.5rem; font-weight: 800; color: var(--ink); }
     .kpi-box .kpi-lbl { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
 
-    .analysis-section {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-    .analysis-section h3 {
-      margin: 0 0 8px;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .analysis-section { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .analysis-section h3 { margin: 0 0 8px; font-size: 1rem; display: flex; align-items: center; gap: 6px; }
 
     .table-wrap { overflow-x: auto; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-    th, td {
-      padding: 8px 8px;
-      text-align: left;
-      border-bottom: 1px solid #ece7dc;
-      vertical-align: middle;
-    }
-    th {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      background: var(--soft);
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 8px 8px; text-align: left; border-bottom: 1px solid #ece7dc; vertical-align: middle; }
+    th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--soft); }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
+    .pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; }
     .pill-flat { background: var(--blue-soft); color: var(--blue); }
     .pill-sharp { background: var(--accent-soft); color: var(--orange-dark); }
     .pill-var { background: var(--yellow-soft); color: var(--yellow); }
     .pill-ok { background: var(--green-soft); color: var(--green-dark); }
+    .pill-bad { background: var(--red-soft); color: var(--red-dark); }
 
-    /* Bar-Visualisierung für Tonhöhe/Intervall */
-    .tend-track {
-      position: relative;
-      height: 10px;
-      min-width: 90px;
-      background: #e2e8f0;
-      border-radius: 5px;
-      overflow: hidden;
-    }
-    .tend-mid {
-      position: absolute;
-      left: 50%; top: 0; bottom: 0;
-      width: 1px; background: #64748b;
-    }
-    .tend-dot {
-      position: absolute;
-      top: 1px; bottom: 1px;
-      width: 8px;
-      border-radius: 4px;
-      transform: translateX(-50%);
-    }
+    .tend-track { position: relative; height: 10px; min-width: 90px; background: #e2e8f0; border-radius: 5px; overflow: hidden; }
+    .tend-mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: #64748b; }
+    .tend-dot { position: absolute; top: 1px; bottom: 1px; width: 8px; border-radius: 4px; transform: translateX(-50%); }
 
-    /* Bearbeiten-Tab */
-    .tool-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding-right: 10px;
-      border-right: 1px solid var(--border);
-    }
+    .tool-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding-right: 10px; border-right: 1px solid var(--border); }
     .tool-group:last-child { border-right: none; padding-right: 0; }
-
     #selection-info { font-size: 0.87rem; color: var(--muted); margin-bottom: 10px; }
     #selection-info strong { color: var(--blue); }
 
-    .note-input-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-    }
+    .note-input-wrap { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
 
     #audio { margin-top: 8px; }
     .abcjs-css-warning { display: none; }
@@ -634,55 +503,29 @@
       resize: vertical;
     }
 
-    #ai-paste-box {
-      display: none;
-      margin-top: 10px;
-      padding: 10px;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      background: #eff6ff;
-    }
+    #ai-paste-box { display: none; margin-top: 10px; padding: 10px; border: 1px solid #bfdbfe; border-radius: 8px; background: #eff6ff; }
     #ai-paste-box.open { display: block; }
     #ai-paste-box textarea {
-      width: 100%;
-      min-height: 110px;
+      width: 100%; min-height: 110px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.86rem;
-      padding: 8px;
-      border-radius: 6px;
-      border: 1px solid #93c5fd;
-      margin: 6px 0;
+      font-size: 0.86rem; padding: 8px; border-radius: 6px; border: 1px solid #93c5fd; margin: 6px 0;
     }
 
-    details > summary {
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 0.95rem;
-      list-style: none;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
+    details > summary { cursor: pointer; font-weight: 700; font-size: 0.95rem; list-style: none; display: flex; align-items: center; justify-content: space-between; }
     details > summary::-webkit-details-marker { display: none; }
     details > summary::after { content: "▾"; color: var(--muted); }
     details[open] > summary::after { content: "▴"; }
     .help-text { font-size: 0.86rem; color: #475569; margin-top: 8px; }
     .help-text ul { margin: 6px 0 0 18px; padding: 0; }
 
-    .print-footer {
-      display: none;
-      margin-top: 14px;
-      font-size: 0.78rem;
-      color: #6b7280;
-      text-align: right;
-    }
+    .print-footer { display: none; margin-top: 14px; font-size: 0.78rem; color: #6b7280; text-align: right; }
 
     @media (max-width: 720px) {
       .meter-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
       .meter-box { padding: 6px 6px; }
-      .meter-box .big { font-size: 1.25rem; }
+      .meter-box .big { font-size: 1.2rem; }
       .tool-group { border-right: none; padding-right: 0; }
-      .header-controls select { max-width: 165px; }
+      .header-controls select { max-width: 160px; }
     }
 
     @media print {
@@ -730,7 +573,6 @@
   </div>
 </div>
 
-<!-- 3 Haupt-Tabs -->
 <div class="main-tabs-wrap no-print">
   <nav class="main-tabs" aria-label="Hauptbereiche">
     <button id="nav-practice" class="active" data-view="practice">🎻 Üben</button>
@@ -742,13 +584,14 @@
 <main>
   <div id="status" class="no-print" role="status" aria-live="polite"></div>
 
-  <!-- VIEW: ÜBEN (Kompass) -->
+  <!-- VIEW: ÜBEN -->
   <section id="practice-card" class="card practice-card no-print">
     <div class="row-between">
       <div class="row">
         <button id="btn-mic-toggle" class="btn-green-solid">🎤 Mikrofon starten</button>
         <div class="mode-tabs" role="tablist" aria-label="Übemodus wählen">
           <button id="tab-practice" class="active" role="tab" aria-selected="true">Ton-für-Ton</button>
+          <button id="tab-rhythm" role="tab" aria-selected="false">Rhythmus</button>
           <button id="tab-tuner" role="tab" aria-selected="false">Stimmen</button>
         </div>
       </div>
@@ -768,38 +611,71 @@
       </div>
     </div>
 
-    <div class="meter-grid">
-      <div class="meter-box" id="box-target">
-        <div class="label">Zielton</div>
-        <div class="big" id="target-note-display">–</div>
-        <div class="sub" id="target-sub-display">Mikrofon starten</div>
+    <!-- INTONATIONS- / STIMM-BEREICH -->
+    <div id="intonation-panel">
+      <div class="meter-grid">
+        <div class="meter-box" id="box-target">
+          <div class="label">Zielton</div>
+          <div class="big" id="target-note-display">–</div>
+          <div class="sub" id="target-sub-display">Mikrofon starten</div>
+        </div>
+        <div class="meter-box" id="box-interval">
+          <div class="label">Intervall</div>
+          <div class="big" id="interval-display" style="font-size:1.15rem;padding-top:5px;">–</div>
+          <div class="sub" id="interval-sub-display">zur vorherigen Note</div>
+        </div>
+        <div class="meter-box" id="box-played">
+          <div class="label">Du spielst</div>
+          <div class="big" id="played-note-display">–</div>
+          <div class="sub" id="played-hz-display">Mikrofon aus</div>
+        </div>
       </div>
-      <div class="meter-box" id="box-interval">
-        <div class="label">Intervall</div>
-        <div class="big" id="interval-display" style="font-size:1.18rem;padding-top:5px;">–</div>
-        <div class="sub" id="interval-sub-display">zur vorherigen Note</div>
-      </div>
-      <div class="meter-box" id="box-played">
-        <div class="label">Du spielst</div>
-        <div class="big" id="played-note-display">–</div>
-        <div class="sub" id="played-hz-display">Mikrofon aus</div>
+
+      <div class="cent-wrap">
+        <div class="cent-labels">
+          <span>−50 ct (tief)</span>
+          <span id="cent-readout">0 Cent</span>
+          <span>+50 ct (hoch)</span>
+        </div>
+        <div class="cent-bar" aria-label="Intonationsabweichung in Cent">
+          <div class="cent-zone-warn" id="zone-warn"></div>
+          <div class="cent-zone-ok" id="zone-ok"></div>
+          <div class="cent-center-line"></div>
+          <div class="cent-needle" id="cent-needle"></div>
+        </div>
+        <div class="cent-hint" id="cent-hint">Stimme ruhig an – die Anzeige reagiert direkt auf deine Geige.</div>
+        <div class="hold-track" id="hold-track"><div class="hold-fill" id="hold-fill"></div></div>
       </div>
     </div>
 
-    <div class="cent-wrap">
-      <div class="cent-labels">
-        <span>−50 ct (tief)</span>
-        <span id="cent-readout">0 Cent</span>
-        <span>+50 ct (hoch)</span>
+    <!-- NEU in Stufe 3: RHYTHMUS-BEREICH -->
+    <div id="rhythm-panel" class="hidden">
+      <div class="row-between">
+        <div class="row">
+          <button id="btn-rhythm-start" class="btn-primary btn-small">▶ Mit Vorzähler starten</button>
+          <button id="btn-rhythm-stop" class="btn-danger-solid btn-small hidden">⏹ Stopp</button>
+          <button id="btn-rhythm-click" class="btn-small btn-toggle" title="Akustischen Metronom-Klick ein-/ausschalten">🔇 Klick: Aus</button>
+        </div>
+
+        <div class="row" style="font-size:0.86rem;">
+          <label style="font-weight:700;display:inline-flex;align-items:center;gap:4px;">
+            Tempo:
+            <input id="rhythm-bpm" type="number" min="30" max="200" value="72" style="width:68px;min-height:34px;text-align:center;" />
+            BPM
+          </label>
+          <div class="row" style="gap:4px;">
+            <button class="btn-xs" data-speed="0.5">50%</button>
+            <button class="btn-xs" data-speed="0.75">75%</button>
+            <button class="btn-xs" data-speed="1">100%</button>
+            <button class="btn-xs" data-speed="1.1">110%</button>
+          </div>
+        </div>
       </div>
-      <div class="cent-bar" aria-label="Intonationsabweichung in Cent">
-        <div class="cent-zone-warn" id="zone-warn"></div>
-        <div class="cent-zone-ok" id="zone-ok"></div>
-        <div class="cent-center-line"></div>
-        <div class="cent-needle" id="cent-needle"></div>
-      </div>
-      <div class="cent-hint" id="cent-hint">Stimme ruhig an – die Anzeige reagiert direkt auf deine Geige.</div>
-      <div class="hold-track" id="hold-track"><div class="hold-fill" id="hold-fill"></div></div>
+
+      <div class="beat-dots" id="beat-dots"></div>
+      <div class="rhythm-banner" id="rhythm-banner">Tipp: Mit Lautsprecher Klick auf „Aus“ lassen und den Punkten folgen – mit Kopfhörern kannst du den Klick einschalten!</div>
+      <div class="rhythm-note-bar"><div class="rhythm-note-fill" id="rhythm-note-fill"></div></div>
+      <div id="rhythm-report"></div>
     </div>
 
     <div class="practice-controls" id="practice-controls">
@@ -809,18 +685,24 @@
         <button id="btn-practice-prev" class="btn-small" title="Zurück">⏮</button>
         <button id="btn-practice-skip" class="btn-small" title="Überspringen">⏭</button>
         <button id="btn-practice-reset" class="btn-small" title="Farben löschen">↺</button>
-        <button id="btn-toggle-overlay" class="btn-small btn-toggle on" title="Kleine ↑/↓-Schildchen über chronischen Problemnoten ein-/ausblenden">↑↓ Hinweise: An</button>
+        <button id="btn-toggle-overlay" class="btn-small btn-toggle on" title="Temporäre ↑/↓-Schildchen aus der Analyse über Problemnoten ein-/ausblenden">👁 Live-↑↓: An</button>
       </div>
       <div id="practice-progress" style="font-size:0.84rem;font-weight:700;color:#334155;">Bereit</div>
     </div>
 
-    <!-- Eingeklappte Feineinstellungen -->
     <div id="mic-settings-drawer">
-      <label>Toleranz:
+      <label>Intonations-Toleranz:
         <select id="tol-select">
           <option value="8">±8 ct (streng)</option>
           <option value="12" selected>±12 ct (normal)</option>
           <option value="20">±20 ct (locker)</option>
+        </select>
+      </label>
+      <label>Rhythmus-Toleranz:
+        <select id="rhythm-tol-select">
+          <option value="180">Locker (±180 ms)</option>
+          <option value="120" selected>Normal (±120 ms)</option>
+          <option value="75">Streng (±75 ms)</option>
         </select>
       </label>
       <label>Stimmung:
@@ -836,7 +718,7 @@
           <option value="12">Stark</option>
         </select>
       </label>
-      <label>Haltezeit:
+      <label>Haltezeit (Ton-für-Ton):
         <select id="hold-select">
           <option value="250">Kurz (0,25 s)</option>
           <option value="450" selected>Normal (0,45 s)</option>
@@ -858,7 +740,7 @@
     <div id="mic-status">100 % lokal auf deinem Gerät – kein Ton verlässt dein Tablet.</div>
   </section>
 
-  <!-- GEMEINSAMES NOTENBLATT (sichtbar in „Üben“ & „Bearbeiten“) -->
+  <!-- GEMEINSAMES NOTENBLATT -->
   <section class="card" id="paper-card">
     <div id="empty-state" class="no-print">
       <p style="margin:0 0 12px;font-size:1rem;"><strong>Deine Bibliothek ist gerade leer.</strong></p>
@@ -873,7 +755,6 @@
     <div class="print-footer">Erstellt mit Geigen-Übe-Studio</div>
   </section>
 
-  <!-- Schlanker Zusammenfassungs-Streifen unter dem Blatt (in „Üben“) -->
   <section id="quick-summary-strip" class="card no-print hidden">
     <div id="quick-summary-text"></div>
     <button id="btn-jump-analyse" class="btn-blue btn-small">📊 Problemnoten ansehen</button>
@@ -888,7 +769,7 @@
       </div>
       <div class="row">
         <button id="btn-write-all-arrows" class="btn-blue btn-small" title="Fügt kompakte ↑/↓-Zeichen dauerhaft für chronische Problemstellen in die Noten ein">✨ Problem-↑↓ ins Blatt schreiben</button>
-        <button id="btn-strip-arrows" class="btn-small" title="Entfernt alle gespeicherten ↑/↓/↕-Hinweise aus dem Notentext">🧹 ↑↓ aus Noten löschen</button>
+        <button id="btn-strip-arrows" class="btn-small" title="Entfernt alle gespeicherten ↑↓-Pfeile aus den Noten UND schaltet Live-↑↓ aus">🧹 Alle ↑↓ entfernen</button>
         <button id="btn-clear-stats" class="btn-danger btn-small">🗑 Verlauf löschen</button>
       </div>
     </div>
@@ -926,9 +807,7 @@
   </section>
 
   <section id="toolbar-card" class="card no-print hidden">
-    <div id="selection-info">
-      Tippe oben im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen einzufügen.
-    </div>
+    <div id="selection-info">Tippe oben im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen einzufügen.</div>
 
     <div class="row">
       <div class="tool-group">
@@ -939,13 +818,11 @@
         <button class="btn-tool" data-action="finger" data-value="3">3</button>
         <button class="btn-tool" data-action="finger" data-value="4">4</button>
       </div>
-
       <div class="tool-group">
         <span class="section-label" style="width:100%;margin-bottom:2px;">Bogenstrich</span>
         <button class="btn-tool" data-action="bow" data-value="downbow" title="Abstrich">∏</button>
         <button class="btn-tool" data-action="bow" data-value="upbow" title="Aufstrich">V</button>
       </div>
-
       <div class="tool-group">
         <span class="section-label" style="width:100%;margin-bottom:2px;">Ausdruck</span>
         <button class="btn-tool" data-action="staccato" title="Staccato">·</button>
@@ -953,13 +830,11 @@
         <button class="btn-tool" data-action="dec" data-value="accent" title="Akzent">&gt;</button>
         <button class="btn-tool" data-action="dec" data-value="fermata" title="Fermate">𝄐</button>
       </div>
-
       <div class="tool-group">
         <span class="section-label" style="width:100%;margin-bottom:2px;">Bindebogen</span>
         <button class="btn-tool" data-action="slur-start">(</button>
         <button class="btn-tool" data-action="slur-end">)</button>
       </div>
-
       <div class="tool-group">
         <span class="section-label" style="width:100%;margin-bottom:2px;">Aufräumen</span>
         <button class="btn-small" data-action="clear-markings">🧹 Note</button>
@@ -992,9 +867,7 @@
     </div>
 
     <div id="ai-paste-box">
-      <div style="font-size:0.86rem;color:var(--blue);font-weight:600;">
-        Ganze KI-Antwort einfügen – die App filtert automatisch den ABC-Code heraus:
-      </div>
+      <div style="font-size:0.86rem;color:var(--blue);font-weight:600;">Ganze KI-Antwort einfügen – die App filtert automatisch den ABC-Code heraus:</div>
       <textarea id="ai-paste-input" placeholder="Antwort der KI hier einfügen ..."></textarea>
       <div class="row">
         <button id="btn-apply-ai" class="btn-primary btn-small">Übernehmen</button>
@@ -1015,7 +888,7 @@
       </div>
       <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
         <input type="checkbox" id="pdf-include-arrows" />
-        ↑↓-Overlays im PDF mitdrucken
+        Live-↑↓ im PDF mitdrucken
       </label>
     </div>
 
@@ -1023,8 +896,9 @@
       <summary>ℹ️ Kurzanleitung &amp; Demos</summary>
       <div class="help-text">
         <ul>
-          <li><strong>Dezent vs. Dauerhaft:</strong> In <em>Üben</em> blendet <strong>„↑↓ Hinweise“</strong> winzige Schildchen nur über Problemnoten ein, ohne deine Noten zu verändern. Im Tab <em>Analyse</em> kannst du sie bei Bedarf fest als <code>"^↑"</code>/<code>"^↓"</code> ins Blatt speichern oder wieder entfernen.</li>
-          <li><strong>Notenlängen (bei <code>L:1/4</code>):</strong> <code>D</code> Viertel · <code>D2</code> Halbe · <code>D4</code> Ganze · <code>D3/2 E/2</code> punktiert · <code>z</code> Pause.</li>
+          <li><strong>Live-↑↓ vs. Gespeicherte ↑↓:</strong> <em>Live-↑↓</em> blendet Schildchen aus deiner Analyse temporär ein. <em>Problem-↑↓ ins Blatt schreiben</em> speichert sie fest im ABC-Text. <em>Alle ↑↓ entfernen</em> räumt beides sauber ab.</li>
+          <li><strong>Rhythmus-Modus:</strong> Nutze die Tempo-Knöpfe (<code>50%</code>, <code>75%</code>, <code>100%</code>). Mit Lautsprechern Metronom-Klick auslassen und den blinkenden Punkten folgen; mit Kopfhörern Klick einschalten.</li>
+          <li><strong>Notenlängen (bei <code>L:1/4</code>):</strong> <code>D</code> Viertel · <code>D2</code> Halbe · <code>D4</code> Ganze · <code>D3/2 E/2</code> oder <code>D&gt;E</code> punktiert · <code>z</code> Pause.</li>
           <li><strong>Geigensaiten in ABC:</strong> G = <code>G,</code> · D = <code>D</code> · A = <code>A</code> · E = <code>e</code>.</li>
         </ul>
         <div style="margin-top:10px;">
@@ -1101,6 +975,8 @@ K:D
   const btnCancelDelete = document.getElementById("btn-cancel-delete");
 
   const practiceCard = document.getElementById("practice-card");
+  const intonationPanel = document.getElementById("intonation-panel");
+  const rhythmPanel = document.getElementById("rhythm-panel");
   const paperCard = document.getElementById("paper-card");
   const quickSummaryStrip = document.getElementById("quick-summary-strip");
   const quickSummaryText = document.getElementById("quick-summary-text");
@@ -1139,6 +1015,7 @@ K:D
 
   const btnMicToggle = document.getElementById("btn-mic-toggle");
   const tabPractice = document.getElementById("tab-practice");
+  const tabRhythm = document.getElementById("tab-rhythm");
   const tabTuner = document.getElementById("tab-tuner");
   const btnToggleSettings = document.getElementById("btn-toggle-settings");
   const micSettingsDrawer = document.getElementById("mic-settings-drawer");
@@ -1147,6 +1024,7 @@ K:D
   const refA4Preset = document.getElementById("ref-a4-preset");
   const refA4Custom = document.getElementById("ref-a4-custom");
   const tolSelect = document.getElementById("tol-select");
+  const rhythmTolSelect = document.getElementById("rhythm-tol-select");
   const tuningSelect = document.getElementById("tuning-select");
   const smoothSelect = document.getElementById("smooth-select");
   const holdSelect = document.getElementById("hold-select");
@@ -1173,8 +1051,18 @@ K:D
   const practiceProgress = document.getElementById("practice-progress");
   const micStatus = document.getElementById("mic-status");
 
+  // Rhythmus-DOM
+  const btnRhythmStart = document.getElementById("btn-rhythm-start");
+  const btnRhythmStop = document.getElementById("btn-rhythm-stop");
+  const btnRhythmClick = document.getElementById("btn-rhythm-click");
+  const rhythmBpmInput = document.getElementById("rhythm-bpm");
+  const beatDotsEl = document.getElementById("beat-dots");
+  const rhythmBanner = document.getElementById("rhythm-banner");
+  const rhythmNoteFill = document.getElementById("rhythm-note-fill");
+  const rhythmReport = document.getElementById("rhythm-report");
+
   // Zustand
-  let currentView = "practice"; // "practice" | "analyse" | "edit"
+  let currentView = "practice";
   let showTendencyOverlay = true;
   let library = [];
   let activeId = null;
@@ -1190,8 +1078,12 @@ K:D
   let lastCommittedAbc = "";
   let audioLoadVersion = 0;
 
-  let practiceMode = "practice";
+  let practiceMode = "practice"; // "practice" | "rhythm" | "tuner"
   let targetNotes = [];
+  let timelineEvents = [];
+  let parsedMeter = { num: 4, den: 4, quartersPerMeasure: 4, beatUnitQuarters: 1, beatsPerMeasure: 4 };
+  let pieceQuarterBpm = 72;
+
   let practiceIdx = 0;
   let practiceActive = false;
   let needsRebow = false;
@@ -1200,6 +1092,7 @@ K:D
   let holdCentsSamples = [];
   let lastFrameTime = 0;
 
+  // Mikrofon-Status
   let micRunning = false;
   let micStream = null;
   let micAudioCtx = null;
@@ -1210,6 +1103,28 @@ K:D
   let freqHistory = [];
   let lastTunerMidi = null;
 
+  // Aktueller Audio-Zustand (geteilt zwischen Intonation & Rhythmus)
+  let liveToneValid = false;
+  let liveRms = 0;
+  let liveSmoothedFreq = 0;
+  let liveMidiFloat = 0;
+
+  // Rhythmus-Engine
+  let rhythmRunning = false;
+  let rhythmClickEnabled = false;
+  let rhythmEvents = [];
+  let rhythmStartCtxTime = 0;
+  let rhythmPlayStartCtxTime = 0;
+  let rhythmCountInBeats = 4;
+  let rhythmBeatSec = 0.75;
+  let rhythmQuarterSec = 0.75;
+  let rhythmNextClickBeat = 0;
+  let rhythmTotalBeats = 0;
+  let rhythmActiveEventIdx = -1;
+  let rhythmLastBeatShown = -1;
+  let rhythmResults = [];
+  let rhythmLastTickTime = 0;
+
   // Storage
   function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
   function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -1219,12 +1134,14 @@ K:D
       refPreset: refA4Preset.value,
       refCustom: refA4Custom.value,
       tol: tolSelect.value,
+      rhythmTol: rhythmTolSelect.value,
       tuning: tuningSelect.value,
       smooth: smoothSelect.value,
       hold: holdSelect.value,
       sens: sensSelect.value,
       strict: strictCheck.checked,
-      showOverlay: showTendencyOverlay
+      showOverlay: showTendencyOverlay,
+      rhythmClick: rhythmClickEnabled
     }));
   }
 
@@ -1235,15 +1152,18 @@ K:D
       if (p.refPreset) refA4Preset.value = p.refPreset;
       if (p.refCustom) refA4Custom.value = p.refCustom;
       if (p.tol) tolSelect.value = p.tol;
+      if (p.rhythmTol) rhythmTolSelect.value = p.rhythmTol;
       if (p.tuning) tuningSelect.value = p.tuning;
       if (p.smooth) smoothSelect.value = p.smooth;
       if (p.hold) holdSelect.value = p.hold;
       if (p.sens) sensSelect.value = p.sens;
       if (typeof p.strict === "boolean") strictCheck.checked = p.strict;
       if (typeof p.showOverlay === "boolean") showTendencyOverlay = p.showOverlay;
+      if (typeof p.rhythmClick === "boolean") rhythmClickEnabled = p.rhythmClick;
       refA4Custom.classList.toggle("hidden", refA4Preset.value !== "custom");
     } catch (_) {}
     syncOverlayButton();
+    syncClickButton();
   }
 
   function loadStats() {
@@ -1252,40 +1172,23 @@ K:D
       statsByPiece = parsed && typeof parsed === "object" ? parsed : {};
     } catch (_) { statsByPiece = {}; }
   }
-
-  function saveStats() {
-    safeSet(STATS_KEY, JSON.stringify(statsByPiece));
-  }
+  function saveStats() { safeSet(STATS_KEY, JSON.stringify(statsByPiece)); }
 
   function ensurePieceStats(pieceId) {
     if (!pieceId) return null;
-    if (!statsByPiece[pieceId] || typeof statsByPiece[pieceId] !== "object") {
-      statsByPiece[pieceId] = { runs: [], notes: {} };
-    }
+    if (!statsByPiece[pieceId] || typeof statsByPiece[pieceId] !== "object") statsByPiece[pieceId] = { runs: [], notes: {} };
     if (!Array.isArray(statsByPiece[pieceId].runs)) statsByPiece[pieceId].runs = [];
     if (!statsByPiece[pieceId].notes) statsByPiece[pieceId].notes = {};
     return statsByPiece[pieceId];
   }
-
-  function getPieceStats() {
-    return activeId && statsByPiece[activeId] ? statsByPiece[activeId] : null;
-  }
+  function getPieceStats() { return activeId && statsByPiece[activeId] ? statsByPiece[activeId] : null; }
 
   function recordNoteAttempt(idx, noteObj, avgCents, status, intervalText) {
     const st = ensurePieceStats(activeId);
     if (!st) return;
     const key = `${idx}:${noteObj.midi}`;
     if (!st.notes[key]) {
-      st.notes[key] = {
-        idx,
-        midi: noteObj.midi,
-        measure: noteObj.measureNumber,
-        intervalText: intervalText || "Startton",
-        samples: [],
-        ok: 0,
-        warn: 0,
-        bad: 0
-      };
+      st.notes[key] = { idx, midi: noteObj.midi, measure: noteObj.measureNumber, intervalText: intervalText || "Startton", samples: [], ok: 0, warn: 0, bad: 0 };
     }
     const rec = st.notes[key];
     rec.measure = noteObj.measureNumber;
@@ -1308,68 +1211,20 @@ K:D
   // Tendenz-Auswertung
   function classifyTendency(samples, tol) {
     const n = samples.length;
-    if (!n) return { label: "keine Daten", shortLabel: "–", cls: "pill-ok", arrow: null, isProblem: false, mean: 0, absMean: 0, sd: 0, okRate: 1, tip: "" };
-
+    if (!n) return { label: "keine Daten", cls: "pill-ok", arrow: null, isProblem: false, mean: 0, absMean: 0, sd: 0, okRate: 1, tip: "" };
     const mean = samples.reduce((a, b) => a + b, 0) / n;
     const absMean = samples.reduce((a, b) => a + Math.abs(b), 0) / n;
-    const variance = samples.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n;
-    const sd = Math.sqrt(variance);
-
+    const sd = Math.sqrt(samples.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n);
     const okCount = samples.filter((c) => Math.abs(c) <= tol).length;
     const flatCount = samples.filter((c) => c < -tol).length;
     const sharpCount = samples.filter((c) => c > tol).length;
     const okRate = okCount / n;
 
-    if (okRate >= 0.75 && absMean <= tol) {
-      return { label: "meist sauber", shortLabel: "sauber", cls: "pill-ok", arrow: null, isProblem: false, mean, absMean, sd, okRate, tip: "Sitzt gut!" };
-    }
-
-    if (mean <= -tol * 0.75 && flatCount >= sharpCount && flatCount >= 1) {
-      return {
-        label: n >= 2 ? "chronisch zu tief" : "zu tief",
-        shortLabel: "zu tief",
-        cls: "pill-flat",
-        arrow: "↑",
-        isProblem: true,
-        mean, absMean, sd, okRate,
-        tip: "höher greifen"
-      };
-    }
-
-    if (mean >= tol * 0.75 && sharpCount >= flatCount && sharpCount >= 1) {
-      return {
-        label: n >= 2 ? "chronisch zu hoch" : "zu hoch",
-        shortLabel: "zu hoch",
-        cls: "pill-sharp",
-        arrow: "↓",
-        isProblem: true,
-        mean, absMean, sd, okRate,
-        tip: "tiefer greifen"
-      };
-    }
-
-    if (sd >= tol * 0.9 || (flatCount > 0 && sharpCount > 0)) {
-      return {
-        label: "schwankend (↑↓)",
-        shortLabel: "schwankend",
-        cls: "pill-var",
-        arrow: "↕",
-        isProblem: true,
-        mean, absMean, sd, okRate,
-        tip: "langsam festigen"
-      };
-    }
-
-    const dirArrow = mean < 0 ? "↑" : "↓";
-    return {
-      label: mean < 0 ? "leicht zu tief" : "leicht zu hoch",
-      shortLabel: mean < 0 ? "leicht tief" : "leicht hoch",
-      cls: mean < 0 ? "pill-flat" : "pill-sharp",
-      arrow: dirArrow,
-      isProblem: absMean > tol * 0.8,
-      mean, absMean, sd, okRate,
-      tip: mean < 0 ? "minimal höher" : "minimal tiefer"
-    };
+    if (okRate >= 0.75 && absMean <= tol) return { label: "meist sauber", cls: "pill-ok", arrow: null, isProblem: false, mean, absMean, sd, okRate, tip: "Sitzt gut!" };
+    if (mean <= -tol * 0.75 && flatCount >= sharpCount && flatCount >= 1) return { label: n >= 2 ? "chronisch zu tief" : "zu tief", cls: "pill-flat", arrow: "↑", isProblem: true, mean, absMean, sd, okRate, tip: "höher greifen" };
+    if (mean >= tol * 0.75 && sharpCount >= flatCount && sharpCount >= 1) return { label: n >= 2 ? "chronisch zu hoch" : "zu hoch", cls: "pill-sharp", arrow: "↓", isProblem: true, mean, absMean, sd, okRate, tip: "tiefer greifen" };
+    if (sd >= tol * 0.9 || (flatCount > 0 && sharpCount > 0)) return { label: "schwankend (↑↓)", cls: "pill-var", arrow: "↕", isProblem: true, mean, absMean, sd, okRate, tip: "langsam festigen" };
+    return { label: mean < 0 ? "leicht zu tief" : "leicht zu hoch", cls: mean < 0 ? "pill-flat" : "pill-sharp", arrow: mean < 0 ? "↑" : "↓", isProblem: absMean > tol * 0.8, mean, absMean, sd, okRate, tip: mean < 0 ? "minimal höher" : "minimal tiefer" };
   }
 
   function collectProblemNotes() {
@@ -1377,85 +1232,65 @@ K:D
     if (!st || !targetNotes.length) return [];
     const tol = getTolerance();
     const list = [];
-
     for (let i = 0; i < targetNotes.length; i++) {
       const n = targetNotes[i];
       const rec = st.notes[`${i}:${n.midi}`];
       if (!rec || !rec.samples.length) continue;
       const info = classifyTendency(rec.samples, tol);
       if (!info.isProblem) continue;
-      const errRate = 1 - info.okRate;
-      const score = errRate * 55 + info.absMean + (rec.samples.length >= 2 ? 5 : 0);
-      list.push({ idx: i, note: n, rec, info, score });
+      list.push({ idx: i, note: n, rec, info, score: (1 - info.okRate) * 55 + info.absMean + (rec.samples.length >= 2 ? 5 : 0) });
     }
-
-    list.sort((a, b) => b.score - a.score);
-    return list;
+    return list.sort((a, b) => b.score - a.score);
   }
 
   function collectPitchGroups() {
     const st = getPieceStats();
     if (!st || !targetNotes.length) return [];
-    const tol = getTolerance();
-    const map = {};
+    const tol = getTolerance(), map = {};
     for (let i = 0; i < targetNotes.length; i++) {
-      const n = targetNotes[i];
-      const rec = st.notes[`${i}:${n.midi}`];
+      const n = targetNotes[i], rec = st.notes[`${i}:${n.midi}`];
       if (!rec || !rec.samples.length) continue;
       if (!map[n.midi]) map[n.midi] = { midi: n.midi, samples: [] };
       map[n.midi].samples.push(...rec.samples);
     }
-    return Object.values(map)
-      .map((g) => ({ midi: g.midi, count: g.samples.length, info: classifyTendency(g.samples, tol) }))
-      .sort((a, b) => b.info.absMean - a.info.absMean);
+    return Object.values(map).map((g) => ({ midi: g.midi, count: g.samples.length, info: classifyTendency(g.samples, tol) })).sort((a, b) => b.info.absMean - a.info.absMean);
   }
 
   function collectIntervalGroups() {
     const st = getPieceStats();
     if (!st || !targetNotes.length) return [];
-    const tol = getTolerance();
-    const map = {};
+    const tol = getTolerance(), map = {};
     for (let i = 1; i < targetNotes.length; i++) {
-      const n = targetNotes[i];
-      const rec = st.notes[`${i}:${n.midi}`];
+      const n = targetNotes[i], rec = st.notes[`${i}:${n.midi}`];
       if (!rec || !rec.samples.length) continue;
       const ivText = getIntervalName(targetNotes[i - 1].midi, n.midi).text;
       if (!map[ivText]) map[ivText] = { ivText, samples: [] };
       map[ivText].samples.push(...rec.samples);
     }
-    return Object.values(map)
-      .map((g) => ({ ivText: g.ivText, count: g.samples.length, info: classifyTendency(g.samples, tol) }))
-      .sort((a, b) => b.info.absMean - a.info.absMean);
+    return Object.values(map).map((g) => ({ ivText: g.ivText, count: g.samples.length, info: classifyTendency(g.samples, tol) })).sort((a, b) => b.info.absMean - a.info.absMean);
   }
 
   function updateAnalyseBadge() {
     const probs = collectProblemNotes();
-    if (probs.length > 0) {
-      analyseBadge.textContent = probs.length;
-      analyseBadge.classList.remove("hidden");
-    } else {
-      analyseBadge.classList.add("hidden");
-    }
+    if (probs.length > 0) { analyseBadge.textContent = probs.length; analyseBadge.classList.remove("hidden"); }
+    else analyseBadge.classList.add("hidden");
   }
 
-  // Dezent schwebende ↑/↓-Schildchen über Problemnoten im SVG
   function drawTendencyOverlays() {
     const svg = document.querySelector("#paper svg");
     if (!svg) return;
     svg.querySelectorAll(".tendency-overlay").forEach((el) => el.remove());
-    if (!showTendencyOverlay || !targetNotes.length) return;
+    if (!showTendencyOverlay || !targetNotes.length || rhythmRunning) return;
     const st = getPieceStats();
     if (!st) return;
-
     const svgRect = svg.getBoundingClientRect();
     if (!svgRect.width || !svgRect.height) return;
     const ctm = svg.getScreenCTM();
     if (!ctm) return;
     const invCtm = ctm.inverse();
     const tol = getTolerance();
-
-    const overlayG = document.createElementNS("http://www.w3.org/2000/svg", "g");
-    overlayG.setAttribute("class", "tendency-overlay");
+    const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "tendency-overlay");
 
     for (let i = 0; i < targetNotes.length; i++) {
       const n = targetNotes[i];
@@ -1471,87 +1306,95 @@ K:D
       pt.y = r.top - 5;
       const sp = pt.matrixTransform(invCtm);
 
-      const strokeColor = info.arrow === "↑" ? "#1d4ed8" : info.arrow === "↓" ? "#c2410c" : "#a16207";
-      const bgColor = info.arrow === "↑" ? "#dbeafe" : info.arrow === "↓" ? "#ffedd5" : "#fef9c3";
+      const stroke = info.arrow === "↑" ? "#1d4ed8" : info.arrow === "↓" ? "#c2410c" : "#a16207";
+      const bg = info.arrow === "↑" ? "#dbeafe" : info.arrow === "↓" ? "#ffedd5" : "#fef9c3";
 
       const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-      rect.setAttribute("x", sp.x - 8.5);
-      rect.setAttribute("y", sp.y - 16);
-      rect.setAttribute("width", 17);
-      rect.setAttribute("height", 15);
-      rect.setAttribute("rx", 4);
-      rect.setAttribute("fill", bgColor);
-      rect.setAttribute("stroke", strokeColor);
-      rect.setAttribute("stroke-width", "1");
-      overlayG.appendChild(rect);
+      rect.setAttribute("x", sp.x - 8.5); rect.setAttribute("y", sp.y - 16);
+      rect.setAttribute("width", 17); rect.setAttribute("height", 15);
+      rect.setAttribute("rx", 4); rect.setAttribute("fill", bg);
+      rect.setAttribute("stroke", stroke); rect.setAttribute("stroke-width", "1");
+      g.appendChild(rect);
 
       const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
-      txt.setAttribute("x", sp.x);
-      txt.setAttribute("y", sp.y - 4.5);
-      txt.setAttribute("text-anchor", "middle");
-      txt.setAttribute("font-size", "11");
-      txt.setAttribute("font-weight", "800");
-      txt.setAttribute("fill", strokeColor);
+      txt.setAttribute("x", sp.x); txt.setAttribute("y", sp.y - 4.5);
+      txt.setAttribute("text-anchor", "middle"); txt.setAttribute("font-size", "11");
+      txt.setAttribute("font-weight", "800"); txt.setAttribute("fill", stroke);
       txt.textContent = info.arrow;
-      overlayG.appendChild(txt);
+      g.appendChild(txt);
     }
-
-    svg.appendChild(overlayG);
+    svg.appendChild(g);
   }
 
   function syncOverlayButton() {
     btnToggleOverlay.classList.toggle("on", showTendencyOverlay);
-    btnToggleOverlay.textContent = showTendencyOverlay ? "↑↓ Hinweise: An" : "↑↓ Hinweise: Aus";
+    btnToggleOverlay.textContent = showTendencyOverlay ? "👁 Live-↑↓: An" : "👁 Live-↑↓: Aus";
   }
 
-  // Dauerhaft ↑/↓-Marker in den ABC-Notentext einfügen / entfernen
+  function syncClickButton() {
+    btnRhythmClick.classList.toggle("on", rhythmClickEnabled);
+    btnRhythmClick.textContent = rhythmClickEnabled ? "🔊 Klick: An" : "🔇 Klick: Aus";
+  }
+
   function insertArrowsIntoAbc(entries) {
     if (!entries.length || !getActivePiece()) return;
     let text = abcInput.value;
     const sorted = [...entries].sort((a, b) => b.note.insertChar - a.note.insertChar);
     let inserted = 0;
-
     for (const item of sorted) {
-      const pos = item.note.insertChar;
-      const arrow = item.info.arrow;
+      const pos = item.note.insertChar, arrow = item.info.arrow;
       if (typeof pos !== "number" || pos < 0 || pos > text.length || !arrow) continue;
-
       const marker = `"^${arrow}"`;
       const before = text.slice(Math.max(0, pos - 24), pos);
-      const cleanedBefore = before.replace(/"\^[↑↓↕]"$/g, "");
+      const cleanedBefore = before.replace(/"[\^_]\s*[↑↓↕]+\s*"$/g, "");
       if (cleanedBefore !== before) {
-        const startReplace = pos - (before.length - cleanedBefore.length);
-        text = text.slice(0, startReplace) + marker + text.slice(pos);
+        text = text.slice(0, pos - (before.length - cleanedBefore.length)) + marker + text.slice(pos);
       } else {
         text = text.slice(0, pos) + marker + text.slice(pos);
       }
       inserted++;
     }
-
     if (inserted > 0) {
-      applyAbcChange(text, `${inserted} ↑↓-Hinweis(e) in die Noten gespeichert (mit ↩ rückgängig).`, false);
+      applyAbcChange(text, `${inserted} ↑↓-Hinweis(e) in die Noten gespeichert.`, false);
       renderAnalysisView();
     }
   }
 
-  function stripArrowsFromAbc() {
-    if (!getActivePiece()) return;
-    const text = abcInput.value;
-    const cleaned = text.replace(/"\^[↑↓↕]"/g, "");
-    if (cleaned === text) {
-      showStatus("Keine gespeicherten ↑↓-Hinweise im Notentext gefunden.", "info", 2400);
-      return;
+  // BUGFIX: Löscht gespeicherte Pfeile aus ABC UND schaltet Live-↑↓ dauerhaft aus!
+  function removeAllArrowsEverywhere() {
+    const hadOverlayOn = showTendencyOverlay;
+    showTendencyOverlay = false;
+    syncOverlayButton();
+    savePrefs();
+
+    let removedCount = 0;
+    if (getActivePiece()) {
+      const text = abcInput.value;
+      const rx = /"[\^_]\s*[↑↓↕]+\s*"/g;
+      const matches = text.match(rx);
+      if (matches && matches.length) {
+        removedCount = matches.length;
+        applyAbcChange(text.replace(rx, ""), "", false);
+      }
     }
-    applyAbcChange(cleaned, "Alle gespeicherten ↑↓-Hinweise entfernt.", false);
-    renderAnalysisView();
+
+    drawTendencyOverlays();
+    if (removedCount > 0 && hadOverlayOn) {
+      showStatus(`${removedCount} gespeicherte ↑↓-Hinweis(e) gelöscht & Live-↑↓ ausgeschaltet.`, "ok", 3500);
+    } else if (removedCount > 0) {
+      showStatus(`${removedCount} gespeicherte ↑↓-Hinweis(e) aus dem Notentext entfernt.`, "ok", 3200);
+    } else if (hadOverlayOn) {
+      showStatus("Live-↑↓-Hinweise ausgeblendet (bleiben auch nach Reload aus). Den Verlauf selbst löschst du über „🗑 Verlauf löschen“.", "ok", 4200);
+    } else {
+      showStatus("Alle ↑↓-Hinweise sind bereits entfernt bzw. ausgeblendet.", "info", 2600);
+    }
   }
 
-  // Analyse-View rendern
+  // Analyse-Ansicht
   function fmtSignedCents(c) {
     const r = Math.round(c * 10) / 10;
     return `${r >= 0 ? "+" : ""}${r} ct`;
   }
-
   function makeTendBarHtml(meanCents) {
     const clamped = Math.max(-35, Math.min(35, meanCents));
     const pct = 50 + (clamped / 35) * 46;
@@ -1566,16 +1409,14 @@ K:D
       analysisBody.innerHTML = "<p style='color:var(--muted);'>Lege erst ein Stück an und übe es im Tab <strong>Üben</strong>.</p>";
       return;
     }
-
-    analysisPieceName.textContent = `Stück: ${getTitleFromAbc(piece.abc)} · Aktuelle Toleranz: ±${getTolerance()} Cent`;
-    const st = getPieceStats();
-    const tol = getTolerance();
+    analysisPieceName.textContent = `Stück: ${getTitleFromAbc(piece.abc)} · Intonations-Toleranz: ±${getTolerance()} Cent · Live-↑↓: ${showTendencyOverlay ? "An" : "Aus"}`;
+    const st = getPieceStats(), tol = getTolerance();
 
     if (!st || !Object.keys(st.notes).length) {
       analysisBody.innerHTML = `
         <div style="text-align:center;padding:24px 12px;color:var(--muted);">
           <p style="font-size:1rem;margin:0 0 10px;"><strong>Noch keine Übedaten für dieses Stück.</strong></p>
-          <p style="margin:0 0 14px;">Spiele im Tab <strong>🎻 Üben</strong> einfach ein paar Noten im <em>Ton-für-Ton</em>-Modus – hier erscheinen dann automatisch deine Problemstellen und Tendenzen (zu tief / zu hoch / schwankend).</p>
+          <p style="margin:0 0 14px;">Spiele im Tab <strong>🎻 Üben</strong> im Modus <em>Ton-für-Ton</em> – hier erscheinen dann automatisch deine Problemstellen und Tendenzen.</p>
           <button class="btn-primary btn-small" id="btn-empty-go-practice">🎻 Jetzt üben</button>
         </div>`;
       const goBtn = document.getElementById("btn-empty-go-practice");
@@ -1588,9 +1429,7 @@ K:D
     const allSamples = allRecorded.flatMap((r) => r.samples);
     const overallMean = allSamples.length ? allSamples.reduce((a, b) => a + b, 0) / allSamples.length : 0;
     const overallAbs = allSamples.length ? allSamples.reduce((a, b) => a + Math.abs(b), 0) / allSamples.length : 0;
-    const okTotal = allSamples.filter((c) => Math.abs(c) <= tol).length;
-    const okPct = totalAttempts ? Math.round((okTotal / totalAttempts) * 100) : 0;
-
+    const okPct = totalAttempts ? Math.round((allSamples.filter((c) => Math.abs(c) <= tol).length / totalAttempts) * 100) : 0;
     const problems = collectProblemNotes();
     const pitchGroups = collectPitchGroups();
     const ivGroups = collectIntervalGroups();
@@ -1618,8 +1457,9 @@ K:D
           <td>${p.rec.samples.length}× (${Math.round(p.info.okRate * 100)} % ok)</td>
           <td>
             <div class="row" style="gap:4px;">
-              <button class="btn-small" data-jump-note="${p.idx}" title="Direkt ab dieser Note üben">↳ Üben</button>
-              <button class="btn-small" data-insert-one="${p.idx}" title="Diesen Pfeil fest in den Notentext schreiben">${p.info.arrow} ins Blatt</button>
+              <button class="btn-xs" data-jump-note="${p.idx}" title="Ab hier üben">↳ Üben</button>
+              <button class="btn-xs" data-insert-one="${p.idx}" title="Pfeil fest ins Blatt schreiben">${p.info.arrow} Blatt</button>
+              <button class="btn-xs btn-danger" data-reset-one="${p.idx}:${p.note.midi}" title="Nur diese eine Stelle zurücksetzen">×</button>
             </div>
           </td>
         </tr>`;
@@ -1629,7 +1469,7 @@ K:D
     html += `</div>`;
 
     if (pitchGroups.length) {
-      html += `<div class="analysis-section"><h3>🎵 Tendenz nach Tonhöhe (über alle Takte)</h3>
+      html += `<div class="analysis-section"><h3>🎵 Tendenz nach Tonhöhe</h3>
         <div class="table-wrap"><table>
         <thead><tr><th>Ton</th><th>Versuche</th><th>Tendenz</th><th>Verteilung</th><th>Ø Cent</th></tr></thead><tbody>`;
       pitchGroups.slice(0, 10).forEach((g) => {
@@ -1649,12 +1489,7 @@ K:D
         <div class="table-wrap"><table>
         <thead><tr><th>Intervall</th><th>Versuche</th><th>Tendenz</th><th>Ø Cent</th></tr></thead><tbody>`;
       ivGroups.slice(0, 10).forEach((g) => {
-        html += `<tr>
-          <td><strong>${escapeHtml(g.ivText)}</strong></td>
-          <td>${g.count}×</td>
-          <td><span class="pill ${g.info.cls}">${g.info.arrow || ""} ${g.info.label}</span></td>
-          <td><strong>${fmtSignedCents(g.info.mean)}</strong></td>
-        </tr>`;
+        html += `<tr><td><strong>${escapeHtml(g.ivText)}</strong></td><td>${g.count}×</td><td><span class="pill ${g.info.cls}">${g.info.arrow || ""} ${g.info.label}</span></td><td><strong>${fmtSignedCents(g.info.mean)}</strong></td></tr>`;
       });
       html += `</tbody></table></div></div>`;
     }
@@ -1665,10 +1500,8 @@ K:D
         <thead><tr><th>Datum</th><th>Sauber</th><th>Ø Abweichung</th></tr></thead><tbody>`;
       st.runs.slice(0, 8).forEach((run) => {
         const d = new Date(run.ts);
-        const dateStr = d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) +
-          " " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
-        const pct = Math.round((run.ok / run.total) * 100);
-        html += `<tr><td>${dateStr}</td><td><strong>${run.ok} / ${run.total}</strong> (${pct} %)</td><td>${run.avgAbs} ct</td></tr>`;
+        const dateStr = d.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + " " + d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+        html += `<tr><td>${dateStr}</td><td><strong>${run.ok} / ${run.total}</strong> (${Math.round((run.ok / run.total) * 100)} %)</td><td>${run.avgAbs} ct</td></tr>`;
       });
       html += `</tbody></table></div></div>`;
     }
@@ -1678,44 +1511,44 @@ K:D
     analysisBody.querySelectorAll("[data-jump-note]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const idx = parseInt(btn.dataset.jumpNote, 10);
-        switchView("practice");
-        setMode("practice");
-        startPracticeAt(idx, false);
+        switchView("practice"); setMode("practice"); startPracticeAt(idx, false);
       });
     });
-
     analysisBody.querySelectorAll("[data-insert-one]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = parseInt(btn.dataset.insertOne, 10);
-        const item = problems.find((p) => p.idx === idx);
+        const item = problems.find((p) => p.idx === parseInt(btn.dataset.insertOne, 10));
         if (item) insertArrowsIntoAbc([item]);
+      });
+    });
+    analysisBody.querySelectorAll("[data-reset-one]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const k = btn.dataset.resetOne;
+        if (st && st.notes && st.notes[k]) {
+          delete st.notes[k];
+          saveStats();
+          updateAnalyseBadge();
+          updateQuickSummaryStrip();
+          drawTendencyOverlays();
+          renderAnalysisView();
+          showStatus("Diese Problemstelle wurde zurückgesetzt.", "ok", 2200);
+        }
       });
     });
   }
 
   function updateQuickSummaryStrip(customHtml) {
-    if (currentView !== "practice") {
-      quickSummaryStrip.classList.add("hidden");
-      return;
-    }
-    if (customHtml) {
-      quickSummaryText.innerHTML = customHtml;
-      quickSummaryStrip.classList.remove("hidden");
-      return;
-    }
+    if (currentView !== "practice") { quickSummaryStrip.classList.add("hidden"); return; }
+    if (customHtml) { quickSummaryText.innerHTML = customHtml; quickSummaryStrip.classList.remove("hidden"); return; }
     const probs = collectProblemNotes();
-    if (probs.length > 0) {
+    if (probs.length > 0 && showTendencyOverlay) {
       const top = probs[0];
-      quickSummaryText.innerHTML =
-        `<strong>${probs.length} Problemstelle(n)</strong> erkannt – auffälligste: <strong>Takt ${top.note.measureNumber} (${midiToGermanLabel(top.note.midi)}, ${top.info.label}, ${fmtSignedCents(top.info.mean)})</strong>.`;
+      quickSummaryText.innerHTML = `<strong>${probs.length} Problemstelle(n)</strong> erkannt – auffälligste: <strong>Takt ${top.note.measureNumber} (${midiToGermanLabel(top.note.midi)}, ${top.info.label}, ${fmtSignedCents(top.info.mean)})</strong>.`;
       quickSummaryStrip.classList.remove("hidden");
-    } else {
-      quickSummaryStrip.classList.add("hidden");
-    }
+    } else quickSummaryStrip.classList.add("hidden");
   }
 
-  // Tab-Umschaltung
   function switchView(view) {
+    if (view !== "practice" && rhythmRunning) stopRhythmCheck(false);
     currentView = view;
     navButtons.forEach((b) => b.classList.toggle("active", b.dataset.view === view));
 
@@ -1738,7 +1571,7 @@ K:D
     }
   }
 
-  // Hilfsfunktionen: Musik & Tonhöhe
+  // Musik-Hilfen
   function getRefA4() {
     if (refA4Preset.value === "custom") {
       const v = parseFloat(refA4Custom.value);
@@ -1747,74 +1580,108 @@ K:D
     return parseFloat(refA4Preset.value) || 440;
   }
   function getTolerance() { return parseInt(tolSelect.value, 10) || 12; }
-
   function updateCentZones() {
     const tol = getTolerance();
-    const okWidth = Math.min(100, tol * 2);
-    const warnWidth = Math.min(100, tol * 4);
-    zoneOk.style.left = `${(100 - okWidth) / 2}%`;
-    zoneOk.style.width = `${okWidth}%`;
-    zoneWarn.style.left = `${(100 - warnWidth) / 2}%`;
-    zoneWarn.style.width = `${warnWidth}%`;
+    zoneOk.style.left = `${(100 - Math.min(100, tol * 2)) / 2}%`;
+    zoneOk.style.width = `${Math.min(100, tol * 2)}%`;
+    zoneWarn.style.left = `${(100 - Math.min(100, tol * 4)) / 2}%`;
+    zoneWarn.style.width = `${Math.min(100, tol * 4)}%`;
   }
-
   function midiToFreq(midi, refA4) { return refA4 * Math.pow(2, (midi - 69) / 12); }
-
   function midiToGermanLabel(midi) {
-    const pc = ((midi % 12) + 12) % 12;
-    const sciOct = Math.floor(midi / 12) - 1;
-    const name = DE_NOTES[pc];
-    if (sciOct >= 4) return name.toLowerCase() + "'".repeat(sciOct - 3);
-    if (sciOct === 3) return name.toLowerCase();
-    return name + ",".repeat(Math.max(0, 2 - sciOct));
+    const pc = ((midi % 12) + 12) % 12, oct = Math.floor(midi / 12) - 1, name = DE_NOTES[pc];
+    return oct >= 4 ? name.toLowerCase() + "'".repeat(oct - 3) : oct === 3 ? name.toLowerCase() : name + ",".repeat(Math.max(0, 2 - oct));
   }
-
   function midiToSciLabel(midi) {
-    const pc = ((midi % 12) + 12) % 12;
-    const sciOct = Math.floor(midi / 12) - 1;
-    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"][pc] + sciOct;
+    const pc = ((midi % 12) + 12) % 12, oct = Math.floor(midi / 12) - 1;
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"][pc] + oct;
   }
-
   function suggestedString(midi) {
-    if (midi < 55) return "unter G-Saite";
-    if (midi < 62) return "G-Saite";
-    if (midi < 69) return "D-Saite";
-    if (midi < 76) return "A-Saite";
-    return "E-Saite";
+    return midi < 55 ? "unter G-Saite" : midi < 62 ? "G-Saite" : midi < 69 ? "D-Saite" : midi < 76 ? "A-Saite" : "E-Saite";
   }
-
   function getIntervalName(fromMidi, toMidi) {
     if (fromMidi === null || fromMidi === undefined) return { text: "Startton", arrow: "•" };
-    const diff = toMidi - fromMidi;
-    const abs = Math.abs(diff);
-    const arrow = diff > 0 ? "↑" : diff < 0 ? "↓" : "→";
+    const diff = toMidi - fromMidi, abs = Math.abs(diff), arrow = diff > 0 ? "↑" : diff < 0 ? "↓" : "→";
     if (abs === 0) return { text: "gleicher Ton", arrow: "→" };
     if (abs <= 12) return { text: `${arrow} ${INTERVAL_NAMES[abs]}`, arrow };
-    const octs = Math.floor(abs / 12);
-    const rem = abs % 12;
+    const octs = Math.floor(abs / 12), rem = abs % 12;
     return rem === 0 ? { text: `${arrow} ${octs} Oktaven`, arrow } : { text: `${arrow} ${octs} Okt. + ${INTERVAL_NAMES[rem]}`, arrow };
   }
-
   function getTargetFreq(noteObj, prevNoteObj) {
-    const refA4 = getRefA4();
-    const equalFreq = midiToFreq(noteObj.midi, refA4);
+    const refA4 = getRefA4(), equalFreq = midiToFreq(noteObj.midi, refA4);
     if (tuningSelect.value !== "just" || !prevNoteObj) return { freq: equalFreq, diffVsEqualCents: 0 };
-    const diff = noteObj.midi - prevNoteObj.midi;
-    const abs = Math.abs(diff);
+    const diff = noteObj.midi - prevNoteObj.midi, abs = Math.abs(diff);
     const ratio = Math.pow(2, Math.floor(abs / 12)) * JUST_RATIOS[abs % 12];
-    const prevFreq = midiToFreq(prevNoteObj.midi, refA4);
-    const justFreq = diff >= 0 ? prevFreq * ratio : prevFreq / ratio;
+    const justFreq = diff >= 0 ? midiToFreq(prevNoteObj.midi, refA4) * ratio : midiToFreq(prevNoteObj.midi, refA4) / ratio;
     return { freq: justFreq, diffVsEqualCents: 1200 * Math.log2(justFreq / equalFreq) };
   }
-
   function median(arr) {
     if (!arr.length) return 0;
-    const s = [...arr].sort((a, b) => a - b);
-    const m = Math.floor(s.length / 2);
+    const s = [...arr].sort((a, b) => a - b), m = Math.floor(s.length / 2);
     return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
   }
 
-  // Direkter ABC-zu-MIDI-Parser
+  function durationLabel(quarters) {
+    const table = [
+      [4.0, "Ganze"], [3.0, "punkt. Halbe"], [2.0, "Halbe"], [1.5, "punkt. Viertel"],
+      [1.0, "Viertel"], [0.75, "punkt. Achtel"], [0.5, "Achtel"], [0.375, "punkt. 16tel"], [0.25, "16tel"]
+    ];
+    for (const [q, name] of table) if (Math.abs(quarters - q) < 0.04) return name;
+    return `${Math.round(quarters * 100) / 100} Schläge`;
+  }
+
+  function parseHeaderMeter(text) {
+    const m = String(text || "").match(/^M\s*:\s*([^\r\n]+)/m);
+    if (!m) return { num: 4, den: 4, quartersPerMeasure: 4, beatUnitQuarters: 1, beatsPerMeasure: 4 };
+    const raw = m[1].trim();
+    if (raw === "C") return { num: 4, den: 4, quartersPerMeasure: 4, beatUnitQuarters: 1, beatsPerMeasure: 4 };
+    if (raw === "C|") return { num: 2, den: 2, quartersPerMeasure: 4, beatUnitQuarters: 2, beatsPerMeasure: 2 };
+    const fm = raw.match(/(\d+)\s*\/\s*(\d+)/);
+    if (!fm) return { num: 4, den: 4, quartersPerMeasure: 4, beatUnitQuarters: 1, beatsPerMeasure: 4 };
+    const num = parseInt(fm[1], 10) || 4, den = parseInt(fm[2], 10) || 4;
+    const quartersPerMeasure = num * (4 / den);
+    let beatUnitQuarters = 1, beatsPerMeasure = num;
+    if (den === 8 && num % 3 === 0 && num >= 6) {
+      beatUnitQuarters = 1.5; beatsPerMeasure = num / 3;
+    } else if (den === 2) {
+      beatUnitQuarters = 2; beatsPerMeasure = num;
+    } else if (den === 8) {
+      beatUnitQuarters = 0.5; beatsPerMeasure = num;
+    } else {
+      beatUnitQuarters = 1; beatsPerMeasure = Math.max(1, Math.round(quartersPerMeasure));
+    }
+    return { num, den, quartersPerMeasure, beatUnitQuarters, beatsPerMeasure };
+  }
+
+  function parseHeaderUnitQuarters(text, meter) {
+    const m = String(text || "").match(/^L\s*:\s*(\d+)\s*\/\s*(\d+)/m);
+    if (m) {
+      const num = parseFloat(m[1]), den = parseFloat(m[2]);
+      if (num > 0 && den > 0) return (num / den) * 4;
+    }
+    return (meter.num / meter.den) < 0.75 ? 0.25 : 0.5;
+  }
+
+  function parseHeaderQuarterBpm(text) {
+    const m = String(text || "").match(/^Q\s*:\s*(?:(\d+)\s*\/\s*(\d+)\s*=\s*)?(\d+)/m);
+    if (!m) return 72;
+    const bpm = parseFloat(m[3]) || 72;
+    if (m[1] && m[2]) {
+      const unitQ = (parseFloat(m[1]) / parseFloat(m[2])) * 4;
+      return Math.max(25, Math.min(240, Math.round(bpm * unitQ)));
+    }
+    return Math.max(25, Math.min(240, Math.round(bpm)));
+  }
+
+  function parseDurToken(str) {
+    const m = str.match(/^(\d*)(\/+)?(\d*)/);
+    if (!m || m[0].length === 0) return { mult: 1, consumed: 0 };
+    const num = m[1] ? parseFloat(m[1]) : 1;
+    if (!m[2]) return { mult: num, consumed: m[0].length };
+    const den = m[3] ? parseFloat(m[3]) : Math.pow(2, m[2].length);
+    return { mult: den > 0 ? num / den : 1, consumed: m[0].length };
+  }
+
   function keyToAccidentals(keyStr) {
     const raw = String(keyStr || "").trim();
     if (!raw || raw.toUpperCase() === "NONE") return {};
@@ -1843,23 +1710,31 @@ K:D
     for (let k = 0; k < octStr.length; k++) baseMidi += octStr[k] === "'" ? 12 : -12;
     const accKey = `${up}:${baseMidi}`;
     let offset;
-    if (accStr) {
-      offset = ACC_OFFSET[accStr] !== undefined ? ACC_OFFSET[accStr] : 0;
-      barAcc[accKey] = offset;
-    } else {
-      offset = accKey in barAcc ? barAcc[accKey] : (keyAcc[up] || 0);
-    }
+    if (accStr) { offset = ACC_OFFSET[accStr] !== undefined ? ACC_OFFSET[accStr] : 0; barAcc[accKey] = offset; }
+    else offset = accKey in barAcc ? barAcc[accKey] : (keyAcc[up] || 0);
     return baseMidi + offset;
   }
 
-  function parseAbcTargetNotes(abcText) {
+  // Direkter ABC-Parser inkl. exakter Zeitdauer, gebrochener Rhythmen, Triolen, Überbindungen & Pausen!
+  function parseAbcFull(abcText) {
+    const meter = parseHeaderMeter(abcText);
+    let unitQ = parseHeaderUnitQuarters(abcText, meter);
+    const quarterBpm = parseHeaderQuarterBpm(abcText);
+
     const notes = [];
+    const events = [];
     const rawLines = String(abcText || "").match(/[^\r\n]*\r?\n|[^\r\n]+/g) || [];
     let inBody = false, keyAcc = {}, barAcc = {}, measureNum = 1, pos = 0;
+    let curQ = 0, pendingBroken = 0, tupletRemain = 0, tupletScale = 1, pendingTieFromPrev = false;
+
+    const applyBroken = (q, evList) => {
+      if (pendingBroken > 0) { const f = Math.pow(0.5, pendingBroken); pendingBroken = 0; return q * f; }
+      if (pendingBroken < 0) { const f = 2 - Math.pow(0.5, -pendingBroken); pendingBroken = 0; return q * f; }
+      return q;
+    };
 
     for (const line of rawLines) {
-      const lineStart = pos;
-      pos += line.length;
+      const lineStart = pos; pos += line.length;
       const trimmed = line.trim();
       if (!trimmed || trimmed.startsWith("%")) continue;
       if (!inBody) {
@@ -1870,6 +1745,8 @@ K:D
       if (/^[A-Za-z]\s*:/.test(trimmed)) {
         const km = trimmed.match(/^K\s*:(.*)$/);
         if (km) { keyAcc = keyToAccidentals(km[1]); barAcc = {}; }
+        const lm = trimmed.match(/^L\s*:\s*(\d+)\s*\/\s*(\d+)/);
+        if (lm) unitQ = (parseFloat(lm[1]) / parseFloat(lm[2])) * 4;
         continue;
       }
 
@@ -1887,6 +1764,33 @@ K:D
           if (hasContent) { measureNum++; hasContent = false; }
           continue;
         }
+        if (ch === "(" && i + 1 < n && /[2-9]/.test(line[i + 1])) {
+          const p = parseInt(line[i + 1], 10);
+          tupletRemain = p;
+          tupletScale = p === 2 ? 1.5 : p === 3 ? 2 / 3 : p === 4 ? 0.75 : (p - 1) / p;
+          i += 2;
+          continue;
+        }
+        if (ch === ">") {
+          let cnt = 0; while (i < n && line[i] === ">") { cnt++; i++; }
+          if (events.length) {
+            const last = events[events.length - 1];
+            last.durQ *= (2 - Math.pow(0.5, cnt));
+            curQ = last.startQ + last.durQ;
+            if (last.type === "note") notes[last.noteIdx].durQ = last.durQ;
+          }
+          pendingBroken = cnt; continue;
+        }
+        if (ch === "<") {
+          let cnt = 0; while (i < n && line[i] === "<") { cnt++; i++; }
+          if (events.length) {
+            const last = events[events.length - 1];
+            last.durQ *= Math.pow(0.5, cnt);
+            curQ = last.startQ + last.durQ;
+            if (last.type === "note") notes[last.noteIdx].durQ = last.durQ;
+          }
+          pendingBroken = -cnt; continue;
+        }
         if (ch === "[") {
           if (i + 1 < n && /[0-9]/.test(line[i + 1])) { i += 2; continue; }
           if (i + 2 < n && /[A-Za-z]/.test(line[i + 1]) && line[i + 2] === ":") {
@@ -1894,57 +1798,394 @@ K:D
             if (e !== -1) {
               const field = line.slice(i + 1, e);
               if (/^K\s*:/.test(field)) { keyAcc = keyToAccidentals(field.split(":", 2)[1]); barAcc = {}; }
-              i = e + 1;
-              continue;
+              if (/^L\s*:/.test(field)) {
+                const lm = field.match(/L\s*:\s*(\d+)\s*\/\s*(\d+)/);
+                if (lm) unitQ = (parseFloat(lm[1]) / parseFloat(lm[2])) * 4;
+              }
+              i = e + 1; continue;
             }
           }
           const e = line.indexOf("]", i + 1);
           if (e !== -1) {
             const cm = line.slice(i + 1, e).match(/(\^\^|\^|__|_|=)?([A-Ga-g])([,']*)/);
-            if (cm) {
-              notes.push({
-                midi: computeMidiPitch(cm[1] || "", cm[2], cm[3] || "", keyAcc, barAcc),
-                measureNumber: measureNum,
-                char: lineStart + i + 1 + (cm.index || 0),
-                insertChar: lineStart + i,
-                svgEl: null, status: null, avgCents: null
-              });
-              hasContent = true;
-            }
             i = e + 1;
-            while (i < n && "0123456789/><-".includes(line[i])) i++;
+            const dur = parseDurToken(line.slice(i)); i += dur.consumed;
+            let q = applyBroken(dur.mult * unitQ, events);
+            if (tupletRemain > 0) { q *= tupletScale; tupletRemain--; }
+            const hasTie = i < n && line[i] === "-";
+            if (hasTie) i++;
+            if (cm) {
+              const midi = computeMidiPitch(cm[1] || "", cm[2], cm[3] || "", keyAcc, barAcc);
+              const noteIdx = notes.length;
+              notes.push({ midi, measureNumber: measureNum, char: lineStart + i, insertChar: lineStart + e - (e - i + 1), svgEl: null, status: null, avgCents: null, startQ: curQ, durQ: q, tieToNext: hasTie, tiedFromPrev: pendingTieFromPrev });
+              // fix insertChar cleanly:
+              notes[noteIdx].insertChar = lineStart + (line.lastIndexOf("[", e));
+              events.push({ type: "note", noteIdx, midi, measureNumber: measureNum, startQ: curQ, durQ: q, tieToNext: hasTie, tiedFromPrev: pendingTieFromPrev });
+              pendingTieFromPrev = hasTie;
+              curQ += q; hasContent = true;
+            }
             continue;
           }
         }
         if ("zZxX".includes(ch)) {
           i++;
-          while (i < n && "0123456789/".includes(line[i])) i++;
-          hasContent = true;
-          continue;
+          const dur = parseDurToken(line.slice(i)); i += dur.consumed;
+          let q = applyBroken(dur.mult * unitQ, events);
+          if (tupletRemain > 0) { q *= tupletScale; tupletRemain--; }
+          pendingTieFromPrev = false;
+          events.push({ type: "rest", midi: null, measureNumber: measureNum, startQ: curQ, durQ: q });
+          curQ += q; hasContent = true; continue;
         }
         const nm = line.slice(i).match(/^(\^\^|\^|__|_|=)?([A-Ga-g])([,']*)/);
         if (nm) {
-          notes.push({
-            midi: computeMidiPitch(nm[1] || "", nm[2], nm[3] || "", keyAcc, barAcc),
-            measureNumber: measureNum,
-            char: lineStart + i,
-            insertChar: lineStart + i,
-            svgEl: null, status: null, avgCents: null
-          });
-          hasContent = true;
+          const noteStartChar = lineStart + i;
           i += nm[0].length;
-          while (i < n && "0123456789/><".includes(line[i])) i++;
-          continue;
+          const dur = parseDurToken(line.slice(i)); i += dur.consumed;
+          let q = applyBroken(dur.mult * unitQ, events);
+          if (tupletRemain > 0) { q *= tupletScale; tupletRemain--; }
+          const hasTie = i < n && line[i] === "-";
+          const midi = computeMidiPitch(nm[1] || "", nm[2], nm[3] || "", keyAcc, barAcc);
+          const noteIdx = notes.length;
+          notes.push({ midi, measureNumber: measureNum, char: noteStartChar, insertChar: noteStartChar, svgEl: null, status: null, avgCents: null, startQ: curQ, durQ: q, tieToNext: hasTie, tiedFromPrev: pendingTieFromPrev });
+          events.push({ type: "note", noteIdx, midi, measureNumber: measureNum, startQ: curQ, durQ: q, tieToNext: hasTie, tiedFromPrev: pendingTieFromPrev });
+          pendingTieFromPrev = hasTie;
+          curQ += q; hasContent = true; continue;
         }
         i++;
       }
     }
 
     const svgNotes = Array.from(document.querySelectorAll("#paper .abcjs-note"));
-    for (let idx = 0; idx < notes.length && idx < svgNotes.length; idx++) {
-      notes[idx].svgEl = svgNotes[idx];
+    for (let idx = 0; idx < notes.length && idx < svgNotes.length; idx++) notes[idx].svgEl = svgNotes[idx];
+    return { notes, events, meter, quarterBpm };
+  }
+
+  function buildRhythmEvaluationEvents() {
+    // Überbundene Noten gleicher Tonhöhe zu einer langen Aushalte-Einheit verschmelzen
+    const merged = [];
+    for (const ev of timelineEvents) {
+      if (ev.type === "note" && ev.tiedFromPrev && merged.length) {
+        const prev = merged[merged.length - 1];
+        if (prev.type === "note" && prev.midi === ev.midi) {
+          prev.durQ += ev.durQ;
+          prev.noteIndices.push(ev.noteIdx);
+          continue;
+        }
+      }
+      merged.push({
+        type: ev.type,
+        midi: ev.midi,
+        measureNumber: ev.measureNumber,
+        startQ: ev.startQ,
+        durQ: ev.durQ,
+        noteIndices: ev.type === "note" ? [ev.noteIdx] : [],
+        // Live-Tracking
+        entered: false,
+        firstOnsetSec: null,
+        activeSec: 0,
+        minRmsSeen: 999,
+        dippedBefore: false
+      });
     }
-    return notes;
+    return merged;
+  }
+
+  function renderBeatDots() {
+    beatDotsEl.innerHTML = "";
+    const count = Math.max(1, parsedMeter.beatsPerMeasure);
+    for (let b = 0; b < count; b++) {
+      const dot = document.createElement("div");
+      dot.className = "beat-dot";
+      dot.textContent = String(b + 1);
+      beatDotsEl.appendChild(dot);
+    }
+  }
+
+  function highlightBeatDot(beatIdxInBar, isCountIn) {
+    const dots = beatDotsEl.querySelectorAll(".beat-dot");
+    dots.forEach((d, idx) => {
+      d.className = "beat-dot";
+      if (idx === beatIdxInBar) {
+        d.classList.add("active");
+        if (isCountIn) d.classList.add("countin");
+        else if (idx === 0) d.classList.add("accent");
+      }
+    });
+  }
+
+  function playMetronomeClick(audioTime, isAccent, isCountIn) {
+    if (!rhythmClickEnabled || !micAudioCtx) return;
+    try {
+      const osc = micAudioCtx.createOscillator();
+      const gain = micAudioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(isAccent ? 1080 : (isCountIn ? 900 : 780), audioTime);
+      gain.gain.setValueAtTime(0.0001, audioTime);
+      gain.gain.exponentialRampToValueAtTime(isAccent ? 0.25 : 0.16, audioTime + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioTime + 0.055);
+      osc.connect(gain);
+      gain.connect(micAudioCtx.destination);
+      osc.start(audioTime);
+      osc.stop(audioTime + 0.065);
+    } catch (_) {}
+  }
+
+  async function startRhythmCheck() {
+    if (!timelineEvents.length) { showStatus("Keine Noten zum Prüfen vorhanden.", "info", 2600); return; }
+    if (!micRunning) {
+      const ok = await startMicrophone(true);
+      if (!ok) return;
+    }
+
+    clearAllPracticeColors();
+    rhythmReport.classList.remove("visible");
+    rhythmReport.innerHTML = "";
+    rhythmEvents = buildRhythmEvaluationEvents();
+    rhythmResults = [];
+
+    const bpm = Math.max(30, Math.min(200, parseInt(rhythmBpmInput.value, 10) || pieceQuarterBpm || 72));
+    rhythmBpmInput.value = bpm;
+    rhythmQuarterSec = 60 / bpm;
+    rhythmBeatSec = rhythmQuarterSec * parsedMeter.beatUnitQuarters;
+    rhythmCountInBeats = Math.max(1, parsedMeter.beatsPerMeasure);
+
+    const totalQ = rhythmEvents.reduce((m, e) => Math.max(m, e.startQ + e.durQ), 0);
+    rhythmTotalBeats = Math.ceil(totalQ / parsedMeter.beatUnitQuarters) + rhythmCountInBeats;
+
+    rhythmStartCtxTime = micAudioCtx.currentTime + 0.08;
+    rhythmPlayStartCtxTime = rhythmStartCtxTime + rhythmCountInBeats * rhythmBeatSec;
+    rhythmNextClickBeat = 0;
+    rhythmActiveEventIdx = -1;
+    rhythmLastBeatShown = -1;
+    rhythmLastTickTime = rhythmStartCtxTime;
+    rhythmRunning = true;
+
+    btnRhythmStart.classList.add("hidden");
+    btnRhythmStop.classList.remove("hidden");
+    drawTendencyOverlays();
+    rhythmBanner.textContent = "Vorzähler läuft – mach dich bereit!";
+    rhythmBanner.className = "rhythm-banner countin";
+  }
+
+  function stopRhythmCheck(showSummary = false) {
+    rhythmRunning = false;
+    btnRhythmStart.classList.remove("hidden");
+    btnRhythmStop.classList.add("hidden");
+    rhythmNoteFill.style.width = "0%";
+    highlightBeatDot(-1, false);
+    if (!showSummary) {
+      rhythmBanner.textContent = "Gestoppt. Starte jederzeit neu mit „▶ Mit Vorzähler starten“.";
+      rhythmBanner.className = "rhythm-banner";
+      targetNotes.forEach((n) => { if (n.svgEl) n.svgEl.classList.remove("practice-active"); });
+    }
+    requestAnimationFrame(drawTendencyOverlays);
+  }
+
+  function finalizeRhythmEvent(ev, tolMs) {
+    const durSec = ev.durQ * rhythmQuarterSec;
+    const durLbl = durationLabel(ev.durQ);
+    if (ev.type === "rest") {
+      const restRatio = durSec > 0 ? ev.activeSec / durSec : 0;
+      const status = restRatio <= 0.2 ? "ok" : restRatio <= 0.45 ? "warn" : "bad";
+      const issue = status === "ok" ? null : `Pause übertönt (${Math.round(restRatio * 100)} %)`;
+      return { ev, status, onsetMs: null, holdPct: null, durLbl, issue };
+    }
+
+    const expectedHoldMin = ev.durQ >= 1.4 ? 0.72 : ev.durQ >= 0.9 ? 0.62 : 0.48;
+    const holdRatio = durSec > 0 ? Math.min(1, ev.activeSec / durSec) : 0;
+    const holdPct = Math.round(holdRatio * 100);
+
+    if (ev.firstOnsetSec === null) {
+      return { ev, status: "bad", onsetMs: null, holdPct, durLbl, issue: "verpasst / zu leise" };
+    }
+
+    const startSec = ev.startQ * rhythmQuarterSec;
+    const onsetMs = Math.round((ev.firstOnsetSec - startSec) * 1000);
+    const absOnset = Math.abs(onsetMs);
+
+    let status = "ok";
+    const issues = [];
+    if (absOnset > tolMs * 1.9) {
+      status = "bad";
+      issues.push(onsetMs < 0 ? `${Math.abs(onsetMs)} ms zu früh` : `${onsetMs} ms zu spät`);
+    } else if (absOnset > tolMs) {
+      if (status === "ok") status = "warn";
+      issues.push(onsetMs < 0 ? `${Math.abs(onsetMs)} ms früh` : `${onsetMs} ms spät`);
+    }
+
+    if (holdRatio < expectedHoldMin - 0.22) {
+      status = "bad";
+      issues.push(`zu kurz (${holdPct} %)`);
+    } else if (holdRatio < expectedHoldMin) {
+      if (status === "ok") status = "warn";
+      issues.push(`etwas kurz (${holdPct} %)`);
+    }
+
+    return { ev, status, onsetMs, holdPct, durLbl, issue: issues.join(", ") || null };
+  }
+
+  function finishRhythmRun() {
+    stopRhythmCheck(true);
+    const tolMs = parseInt(rhythmTolSelect.value, 10) || 120;
+    const okCount = rhythmResults.filter((r) => r.status === "ok").length;
+    const warnCount = rhythmResults.filter((r) => r.status === "warn").length;
+    const badCount = rhythmResults.filter((r) => r.status === "bad").length;
+    const total = rhythmResults.length;
+    const pct = total ? Math.round((okCount / total) * 100) : 0;
+
+    const onsets = rhythmResults.filter((r) => r.onsetMs !== null).map((r) => r.onsetMs);
+    const avgOnset = onsets.length ? Math.round(onsets.reduce((a, b) => a + b, 0) / onsets.length) : 0;
+    const timingTend = Math.abs(avgOnset) <= 35
+      ? "sehr gleichmäßig im Takt!"
+      : avgOnset < 0 ? `im Schnitt ${Math.abs(avgOnset)} ms zu früh (leicht treibend)` : `im Schnitt +${avgOnset} ms zu spät (leicht schleppend)`;
+
+    const problems = rhythmResults.filter((r) => r.status !== "ok");
+    let html = `<div><strong>🎉 Rhythmus-Check fertig:</strong> 🟢 ${okCount} · 🟡 ${warnCount} · 🔴 ${badCount} (${pct} % sauber) · <strong>${timingTend}</strong></div>`;
+
+    if (problems.length) {
+      html += `<div class="table-wrap" style="margin-top:8px;"><table><thead><tr><th>Stelle</th><th>Wert</th><th>Ergebnis</th></tr></thead><tbody>`;
+      problems.slice(0, 8).forEach((r) => {
+        const name = r.ev.type === "rest" ? "Pause" : midiToGermanLabel(r.ev.midi);
+        const pillCls = r.status === "bad" ? "pill-bad" : "pill-var";
+        html += `<tr><td><strong>Takt ${r.ev.measureNumber}</strong> · ${name}</td><td>${r.durLbl}</td><td><span class="pill ${pillCls}">${escapeHtml(r.issue || "")}</span></td></tr>`;
+      });
+      html += `</tbody></table></div>`;
+    } else {
+      html += `<div style="color:var(--green-dark);font-weight:700;margin-top:6px;">Perfekt im Takt – inklusive Aushaltedauern und Pausen!</div>`;
+    }
+
+    rhythmReport.innerHTML = html;
+    rhythmReport.classList.add("visible");
+    rhythmBanner.textContent = `Fertig: ${pct} % rhythmisch sauber (${timingTend})`;
+    rhythmBanner.className = "rhythm-banner";
+    practiceProgress.textContent = `Rhythmus: ${okCount}/${total} sauber`;
+  }
+
+  function stepRhythmEngine() {
+    if (!rhythmRunning || !micAudioCtx) return;
+    const nowCtx = micAudioCtx.currentTime;
+    const dt = Math.max(0, Math.min(0.1, nowCtx - rhythmLastTickTime));
+    rhythmLastTickTime = nowCtx;
+
+    // Präzise Web-Audio-Klicks vorausplanen
+    while (rhythmNextClickBeat < rhythmTotalBeats && rhythmStartCtxTime + rhythmNextClickBeat * rhythmBeatSec < nowCtx + 0.14) {
+      const clickTime = rhythmStartCtxTime + rhythmNextClickBeat * rhythmBeatSec;
+      const isCountIn = rhythmNextClickBeat < rhythmCountInBeats;
+      const isAccent = !isCountIn && ((rhythmNextClickBeat - rhythmCountInBeats) % parsedMeter.beatsPerMeasure === 0);
+      playMetronomeClick(Math.max(nowCtx, clickTime), isAccent, isCountIn);
+      rhythmNextClickBeat++;
+    }
+
+    const elapsedFromStart = nowCtx - rhythmStartCtxTime;
+    const currentBeatIdx = Math.floor(elapsedFromStart / rhythmBeatSec);
+    if (currentBeatIdx >= 0 && currentBeatIdx !== rhythmLastBeatShown) {
+      rhythmLastBeatShown = currentBeatIdx;
+      const isCountIn = currentBeatIdx < rhythmCountInBeats;
+      const inBarBeat = isCountIn ? currentBeatIdx : ((currentBeatIdx - rhythmCountInBeats) % parsedMeter.beatsPerMeasure);
+      highlightBeatDot(inBarBeat, isCountIn);
+      if (isCountIn) {
+        rhythmBanner.textContent = `Vorzähler: ${inBarBeat + 1} / ${rhythmCountInBeats}`;
+        rhythmBanner.className = "rhythm-banner countin";
+      }
+    }
+
+    const playElapsed = nowCtx - rhythmPlayStartCtxTime;
+    const tolMs = parseInt(rhythmTolSelect.value, 10) || 120;
+    const tolSec = tolMs / 1000;
+    const refA4 = getRefA4();
+
+    // Wenn Vorzähler noch läuft, schon frühzeitig auf 1. Note lauschen
+    if (playElapsed < 0) {
+      if (playElapsed >= -Math.min(0.28, tolSec * 1.4) && rhythmEvents.length && rhythmEvents[0].type === "note") {
+        const firstEv = rhythmEvents[0];
+        if (firstEv.firstOnsetSec === null && liveToneValid) {
+          const cents = 1200 * Math.log2(liveSmoothedFreq / midiToFreq(firstEv.midi, refA4));
+          if (Math.abs(cents) <= 95) firstEv.firstOnsetSec = playElapsed;
+        }
+      }
+      return;
+    }
+
+    const lastEv = rhythmEvents[rhythmEvents.length - 1];
+    const totalPlaySec = (lastEv.startQ + lastEv.durQ) * rhythmQuarterSec;
+
+    // Alle fälligen Ereignisse prüfen
+    let currentIdx = -1;
+    for (let idx = 0; idx < rhythmEvents.length; idx++) {
+      const ev = rhythmEvents[idx];
+      const s = ev.startQ * rhythmQuarterSec;
+      const e = (ev.startQ + ev.durQ) * rhythmQuarterSec;
+
+      if (playElapsed >= s && playElapsed < e) currentIdx = idx;
+
+      // Audio-Auswertung im Zeitfenster der Note/Pause
+      const winStart = Math.max(0, s - tolSec * 1.2);
+      if (playElapsed >= winStart && playElapsed <= e + 0.04) {
+        if (ev.type === "rest") {
+          if (playElapsed >= s + 0.04 && playElapsed <= e - 0.04 && liveToneValid) ev.activeSec += dt;
+        } else {
+          const cents = liveToneValid ? 1200 * Math.log2(liveSmoothedFreq / midiToFreq(ev.midi, refA4)) : 999;
+          const pitchMatch = liveToneValid && Math.abs(cents) <= 95;
+          if (pitchMatch) {
+            if (ev.firstOnsetSec === null && playElapsed <= e) ev.firstOnsetSec = playElapsed;
+            if (playElapsed >= s && playElapsed <= e) ev.activeSec += dt;
+          } else if (liveRms >= getRmsThreshold() * 1.35 && ev.firstOnsetSec === null && playElapsed >= s - tolSec * 0.6 && playElapsed <= s + Math.min(0.22, (e - s) * 0.6)) {
+            // Auch bei leichter Intonationsabweichung Einsatz mitzählen
+            ev.firstOnsetSec = playElapsed;
+          }
+        }
+      }
+
+      // Ereignis abschließen & sofort färben
+      if (!ev.entered && playElapsed >= e) {
+        ev.entered = true;
+        const result = finalizeRhythmEvent(ev, tolMs);
+        rhythmResults.push(result);
+        ev.noteIndices.forEach((ni) => {
+          if (targetNotes[ni]) applyNoteColorClass(targetNotes[ni], `practice-${result.status}`);
+        });
+      }
+    }
+
+    if (currentIdx !== rhythmActiveEventIdx) {
+      if (rhythmActiveEventIdx >= 0) {
+        const old = rhythmEvents[rhythmActiveEventIdx];
+        if (!old.entered) old.noteIndices.forEach((ni) => { if (targetNotes[ni]) applyNoteColorClass(targetNotes[ni], null); });
+      }
+      rhythmActiveEventIdx = currentIdx;
+      if (currentIdx >= 0) {
+        const curr = rhythmEvents[currentIdx];
+        curr.noteIndices.forEach((ni) => {
+          if (targetNotes[ni]) {
+            applyNoteColorClass(targetNotes[ni], "practice-active");
+            scrollNoteIntoView(targetNotes[ni]);
+          }
+        });
+        const label = curr.type === "rest" ? "Pause" : midiToGermanLabel(curr.midi);
+        rhythmBanner.textContent = `Takt ${curr.measureNumber} · ${label} · ${durationLabel(curr.durQ)}`;
+        rhythmBanner.className = "rhythm-banner playing";
+        practiceProgress.textContent = `Takt ${curr.measureNumber}`;
+      }
+    }
+
+    if (currentIdx >= 0) {
+      const curr = rhythmEvents[currentIdx];
+      const s = curr.startQ * rhythmQuarterSec, d = curr.durQ * rhythmQuarterSec;
+      rhythmNoteFill.style.width = `${Math.min(100, Math.max(0, ((playElapsed - s) / d) * 100))}%`;
+    }
+
+    if (playElapsed >= totalPlaySec + 0.08) {
+      // Restliche noch nicht abgeschlossene Events abschließen
+      rhythmEvents.forEach((ev) => {
+        if (!ev.entered) {
+          ev.entered = true;
+          const result = finalizeRhythmEvent(ev, tolMs);
+          rhythmResults.push(result);
+          ev.noteIndices.forEach((ni) => { if (targetNotes[ni]) applyNoteColorClass(targetNotes[ni], `practice-${result.status}`); });
+        }
+      });
+      finishRhythmRun();
+    }
   }
 
   function applyNoteColorClass(noteObj, clsName) {
@@ -1968,6 +2209,17 @@ K:D
     boxTarget.className = "meter-box";
     boxInterval.className = "meter-box";
 
+    if (practiceMode === "rhythm") {
+      intonationPanel.classList.add("hidden");
+      rhythmPanel.classList.remove("hidden");
+      practiceControls.classList.add("hidden");
+      practiceProgress.textContent = `${parsedMeter.num}/${parsedMeter.den}-Takt`;
+      return;
+    }
+
+    rhythmPanel.classList.add("hidden");
+    intonationPanel.classList.remove("hidden");
+
     if (practiceMode === "tuner") {
       holdTrack.classList.add("hidden");
       practiceControls.classList.add("hidden");
@@ -1979,111 +2231,77 @@ K:D
 
     holdTrack.classList.remove("hidden");
     practiceControls.classList.remove("hidden");
-
     if (!targetNotes.length) {
-      targetNoteDisplay.textContent = "–";
-      targetSubDisplay.textContent = "Keine Noten";
-      intervalDisplay.textContent = "–";
-      intervalSubDisplay.textContent = "–";
-      practiceProgress.textContent = "0 Noten";
-      return;
+      targetNoteDisplay.textContent = "–"; targetSubDisplay.textContent = "Keine Noten";
+      intervalDisplay.textContent = "–"; intervalSubDisplay.textContent = "–";
+      practiceProgress.textContent = "0 Noten"; return;
     }
-
     if (!practiceActive) {
       targetNoteDisplay.textContent = midiToGermanLabel(targetNotes[0].midi);
       targetSubDisplay.textContent = `${targetNotes.length} Noten bereit`;
-      intervalDisplay.textContent = "–";
-      intervalSubDisplay.textContent = "zur vorherigen Note";
-      practiceProgress.textContent = `Bereit (${targetNotes.length} Noten)`;
-      return;
+      intervalDisplay.textContent = "–"; intervalSubDisplay.textContent = "zur vorherigen Note";
+      practiceProgress.textContent = `Bereit (${targetNotes.length} Noten)`; return;
     }
-
-    if (practiceIdx >= targetNotes.length) {
-      finishPracticeRun();
-      return;
-    }
+    if (practiceIdx >= targetNotes.length) { finishPracticeRun(); return; }
 
     const curr = targetNotes[practiceIdx];
     const prev = practiceIdx > 0 ? targetNotes[practiceIdx - 1] : null;
-    const targetInfo = getTargetFreq(curr, prev);
-    const iv = getIntervalName(prev ? prev.midi : null, curr.midi);
-
+    const tInfo = getTargetFreq(curr, prev);
     targetNoteDisplay.textContent = midiToGermanLabel(curr.midi);
-    targetSubDisplay.textContent = `T. ${curr.measureNumber} · ${Math.round(targetInfo.freq)} Hz · ${suggestedString(curr.midi)}`;
-
-    intervalDisplay.textContent = iv.text;
-    if (tuningSelect.value === "just" && prev) {
-      const d = Math.round(targetInfo.diffVsEqualCents * 10) / 10;
-      intervalSubDisplay.textContent = `Rein (${d >= 0 ? "+" : ""}${d} ct)`;
-    } else if (prev) {
-      intervalSubDisplay.textContent = `${midiToGermanLabel(prev.midi)} → ${midiToGermanLabel(curr.midi)}`;
-    } else {
-      intervalSubDisplay.textContent = "Erste Note";
-    }
-
+    targetSubDisplay.textContent = `T. ${curr.measureNumber} · ${Math.round(tInfo.freq)} Hz · ${suggestedString(curr.midi)}`;
+    intervalDisplay.textContent = getIntervalName(prev ? prev.midi : null, curr.midi).text;
+    intervalSubDisplay.textContent = (tuningSelect.value === "just" && prev)
+      ? `Rein (${fmtSignedCents(tInfo.diffVsEqualCents)})`
+      : (prev ? `${midiToGermanLabel(prev.midi)} → ${midiToGermanLabel(curr.midi)}` : "Erste Note");
     practiceProgress.textContent = `Note ${practiceIdx + 1} / ${targetNotes.length}`;
   }
 
   function finishPracticeRun() {
-    practiceActive = false;
-    holdFill.style.width = "0%";
+    practiceActive = false; holdFill.style.width = "0%";
     const rated = targetNotes.filter((n) => n.status !== null);
     const okCount = rated.filter((n) => n.status === "ok").length;
     const warnCount = rated.filter((n) => n.status === "warn").length;
     const badCount = rated.filter((n) => n.status === "bad").length;
-
-    if (!rated.length) {
-      updateQuickSummaryStrip("<strong>Durchgang beendet.</strong> Keine Noten bewertet.");
-      return;
-    }
-
+    if (!rated.length) { updateQuickSummaryStrip("<strong>Durchgang beendet.</strong> Keine Noten bewertet."); return; }
     const pct = Math.round((okCount / rated.length) * 100);
     const avgAbs = Math.round((rated.reduce((s, n) => s + Math.abs(n.avgCents || 0), 0) / rated.length) * 10) / 10;
     recordPracticeRun(rated.length, okCount, avgAbs);
-
     let worst = rated[0];
     rated.forEach((n) => { if (Math.abs(n.avgCents || 0) > Math.abs(worst.avgCents || 0)) worst = n; });
-
-    targetNoteDisplay.textContent = "✔ Fertig";
-    targetSubDisplay.textContent = `${pct} % sauber`;
+    targetNoteDisplay.textContent = "✔ Fertig"; targetSubDisplay.textContent = `${pct} % sauber`;
     practiceProgress.textContent = `Fertig (${okCount}/${rated.length})`;
-
-    updateQuickSummaryStrip(
-      `<strong>🎉 Durchgang gespeichert!</strong> 🟢 ${okCount} · 🟡 ${warnCount} · 🔴 ${badCount} (${pct} % sauber, Ø ${avgAbs} ct) · Auffälligste Stelle: <strong>Takt ${worst.measureNumber} (${midiToGermanLabel(worst.midi)}, ${fmtSignedCents(worst.avgCents || 0)})</strong>.`
-    );
+    updateQuickSummaryStrip(`<strong>🎉 Durchgang gespeichert!</strong> 🟢 ${okCount} · 🟡 ${warnCount} · 🔴 ${badCount} (${pct} % sauber, Ø ${avgAbs} ct) · Auffälligste: <strong>Takt ${worst.measureNumber} (${midiToGermanLabel(worst.midi)}, ${fmtSignedCents(worst.avgCents || 0)})</strong>.`);
     updateAnalyseBadge();
     requestAnimationFrame(drawTendencyOverlays);
   }
 
   function startPracticeAt(idx = 0, skipMic = false) {
     if (!targetNotes.length) { showStatus("Keine Noten zum Prüfen vorhanden.", "info", 2800); return; }
+    if (rhythmRunning) stopRhythmCheck(false);
     clearAllPracticeColors();
     practiceIdx = Math.max(0, Math.min(idx, targetNotes.length - 1));
-    practiceActive = true;
-    needsRebow = false;
-    silenceMs = 0; holdMs = 0; holdCentsSamples = [];
+    practiceActive = true; needsRebow = false; silenceMs = 0; holdMs = 0; holdCentsSamples = [];
     holdFill.style.width = "0%";
     applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
     scrollNoteIntoView(targetNotes[practiceIdx]);
     updatePracticeUiDisplay();
-    if (!skipMic && !micRunning) startMicrophone();
+    if (!skipMic && !micRunning) startMicrophone(false);
   }
 
   function setMode(mode) {
+    if (rhythmRunning && mode !== "rhythm") stopRhythmCheck(false);
     practiceMode = mode;
     tabPractice.classList.toggle("active", mode === "practice");
-    tabPractice.setAttribute("aria-selected", mode === "practice" ? "true" : "false");
+    tabRhythm.classList.toggle("active", mode === "rhythm");
     tabTuner.classList.toggle("active", mode === "tuner");
-    tabTuner.setAttribute("aria-selected", mode === "tuner" ? "true" : "false");
     holdFill.style.width = "0%";
     lastTunerMidi = null;
+    if (mode === "rhythm") { renderBeatDots(); rhythmBpmInput.value = pieceQuarterBpm; }
     updatePracticeUiDisplay();
   }
 
   function getRmsThreshold() {
-    if (sensSelect.value === "quiet") return 0.004;
-    if (sensSelect.value === "noisy") return 0.015;
-    return 0.008;
+    return sensSelect.value === "quiet" ? 0.004 : sensSelect.value === "noisy" ? 0.015 : 0.008;
   }
 
   function updateCentMeter(cents, hintText, stateClass) {
@@ -2105,13 +2323,10 @@ K:D
   }
 
   function classifyCents(cents) {
-    const tol = getTolerance();
-    const abs = Math.abs(cents);
+    const tol = getTolerance(), abs = Math.abs(cents);
     if (abs <= tol) return { cls: "ok", text: "✔ Sauber getroffen!" };
     const dir = cents < 0 ? "↑ höher greifen (zu tief)" : "↓ tiefer greifen (zu hoch)";
-    return abs <= tol * 2
-      ? { cls: "warn", text: `Leicht daneben – ${dir}` }
-      : { cls: "bad", text: `Deutlich daneben – ${dir}` };
+    return abs <= tol * 2 ? { cls: "warn", text: `Leicht daneben – ${dir}` } : { cls: "bad", text: `Deutlich daneben – ${dir}` };
   }
 
   function processAudioFrame() {
@@ -2124,27 +2339,47 @@ K:D
     micAnalyser.getFloatTimeDomainData(micBuffer);
     let sumSq = 0;
     for (let i = 0; i < micBuffer.length; i++) sumSq += micBuffer[i] * micBuffer[i];
-    const rms = Math.sqrt(sumSq / micBuffer.length);
+    liveRms = Math.sqrt(sumSq / micBuffer.length);
     const minRms = getRmsThreshold();
 
     let pitch = 0, clarity = 0;
-    if (rms >= minRms) {
+    if (liveRms >= minRms) {
       const res = pitchDetector.findPitch(micBuffer, micAudioCtx.sampleRate);
       pitch = res[0]; clarity = res[1];
     }
 
-    const valid = rms >= minRms && clarity >= 0.84 && pitch >= 175 && pitch <= 2650;
-    if (!valid) {
+    liveToneValid = liveRms >= minRms && clarity >= 0.84 && pitch >= 175 && pitch <= 2650;
+    if (liveToneValid) {
+      const smoothLen = parseInt(smoothSelect.value, 10) || 1;
+      freqHistory.push(pitch);
+      if (freqHistory.length > smoothLen) freqHistory.shift();
+      liveSmoothedFreq = median(freqHistory);
+      liveMidiFloat = 69 + 12 * Math.log2(liveSmoothedFreq / getRefA4());
+    } else {
+      freqHistory = [];
+    }
+
+    // Rhythmus-Engine füttern, falls aktiv
+    if (rhythmRunning) {
+      stepRhythmEngine();
+      micRafId = requestAnimationFrame(processAudioFrame);
+      return;
+    }
+
+    if (practiceMode === "rhythm") {
+      micRafId = requestAnimationFrame(processAudioFrame);
+      return;
+    }
+
+    if (!liveToneValid) {
       silenceMs += dt;
       if (silenceMs >= 130 && needsRebow) needsRebow = false;
       if (silenceMs >= 260) {
-        freqHistory = [];
         holdMs = Math.max(0, holdMs - dt * 1.5);
         holdFill.style.width = `${Math.min(100, (holdMs / (parseInt(holdSelect.value, 10) || 450)) * 100)}%`;
         clearLiveMeter(
-          needsRebow
-            ? "Kurz absetzen & für den nächsten gleichen Ton neu anstreichen."
-            : (practiceActive && practiceMode === "practice" ? "Spiele den blau markierten Ton." : "Spiele einen ruhigen Ton auf deiner Geige.")
+          needsRebow ? "Kurz absetzen & für den nächsten gleichen Ton neu anstreichen."
+          : (practiceActive && practiceMode === "practice" ? "Spiele den blau markierten Ton." : "Spiele einen ruhigen Ton auf deiner Geige.")
         );
       }
       micRafId = requestAnimationFrame(processAudioFrame);
@@ -2152,25 +2387,15 @@ K:D
     }
 
     silenceMs = 0;
-    const smoothLen = parseInt(smoothSelect.value, 10) || 1;
-    freqHistory.push(pitch);
-    if (freqHistory.length > smoothLen) freqHistory.shift();
-    const smoothedFreq = median(freqHistory);
-
-    const refA4 = getRefA4();
-    const detectedMidiFloat = 69 + 12 * Math.log2(smoothedFreq / refA4);
-    const detectedMidi = Math.round(detectedMidiFloat);
-
+    const detectedMidi = Math.round(liveMidiFloat);
     playedNoteDisplay.textContent = midiToGermanLabel(detectedMidi);
-    playedHzDisplay.textContent = `${smoothedFreq.toFixed(1)} Hz · ${midiToSciLabel(detectedMidi)}`;
+    playedHzDisplay.textContent = `${liveSmoothedFreq.toFixed(1)} Hz · ${midiToSciLabel(detectedMidi)}`;
 
     if (practiceMode === "tuner" || !practiceActive || practiceIdx >= targetNotes.length) {
-      const cents = (detectedMidiFloat - detectedMidi) * 100;
-      const evalRes = classifyCents(cents);
-      updateCentMeter(cents, evalRes.text, evalRes.cls);
+      const evalRes = classifyCents((liveMidiFloat - detectedMidi) * 100);
+      updateCentMeter((liveMidiFloat - detectedMidi) * 100, evalRes.text, evalRes.cls);
       if (lastTunerMidi !== null && lastTunerMidi !== detectedMidi) {
-        const iv = getIntervalName(lastTunerMidi, detectedMidi);
-        intervalDisplay.textContent = iv.text;
+        intervalDisplay.textContent = getIntervalName(lastTunerMidi, detectedMidi).text;
         intervalSubDisplay.textContent = `${midiToGermanLabel(lastTunerMidi)} → ${midiToGermanLabel(detectedMidi)}`;
       }
       lastTunerMidi = detectedMidi;
@@ -2180,8 +2405,7 @@ K:D
 
     const target = targetNotes[practiceIdx];
     const prev = practiceIdx > 0 ? targetNotes[practiceIdx - 1] : null;
-    const tInfo = getTargetFreq(target, prev);
-    const centsToTarget = 1200 * Math.log2(smoothedFreq / tInfo.freq);
+    const centsToTarget = 1200 * Math.log2(liveSmoothedFreq / getTargetFreq(target, prev).freq);
     const holdTargetMs = parseInt(holdSelect.value, 10) || 450;
     const tol = getTolerance();
 
@@ -2198,38 +2422,23 @@ K:D
     if (Math.abs(centsToTarget) <= 65) {
       const evalRes = classifyCents(centsToTarget);
       updateCentMeter(centsToTarget, evalRes.text, evalRes.cls);
-      if (!strictCheck.checked || Math.abs(centsToTarget) <= tol) {
-        holdMs += dt;
-        holdCentsSamples.push(centsToTarget);
-      } else {
-        holdMs = Math.max(0, holdMs - dt * 0.6);
-      }
+      if (!strictCheck.checked || Math.abs(centsToTarget) <= tol) { holdMs += dt; holdCentsSamples.push(centsToTarget); }
+      else holdMs = Math.max(0, holdMs - dt * 0.6);
       holdFill.style.width = `${Math.min(100, (holdMs / holdTargetMs) * 100)}%`;
 
       if (holdMs >= holdTargetMs) {
-        const avg = holdCentsSamples.length
-          ? holdCentsSamples.reduce((a, b) => a + b, 0) / holdCentsSamples.length
-          : centsToTarget;
+        const avg = holdCentsSamples.length ? holdCentsSamples.reduce((a, b) => a + b, 0) / holdCentsSamples.length : centsToTarget;
         const absAvg = Math.abs(avg);
         const status = absAvg <= tol ? "ok" : absAvg <= tol * 2 ? "warn" : "bad";
-        target.status = status;
-        target.avgCents = avg;
+        target.status = status; target.avgCents = avg;
         applyNoteColorClass(target, `practice-${status}`);
-
-        // Live ins Tagebuch dokumentieren
-        const ivText = getIntervalName(prev ? prev.midi : null, target.midi).text;
-        recordNoteAttempt(practiceIdx, target, avg, status, ivText);
-
+        recordNoteAttempt(practiceIdx, target, avg, status, getIntervalName(prev ? prev.midi : null, target.midi).text);
         const finishedMidi = target.midi;
-        practiceIdx++;
-        holdMs = 0; holdCentsSamples = [];
-        holdFill.style.width = "0%";
-
+        practiceIdx++; holdMs = 0; holdCentsSamples = []; holdFill.style.width = "0%";
         if (practiceIdx < targetNotes.length) {
-          const nextNote = targetNotes[practiceIdx];
-          if (nextNote.midi === finishedMidi) { needsRebow = true; silenceMs = 0; }
-          applyNoteColorClass(nextNote, "practice-active");
-          scrollNoteIntoView(nextNote);
+          if (targetNotes[practiceIdx].midi === finishedMidi) { needsRebow = true; silenceMs = 0; }
+          applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
+          scrollNoteIntoView(targetNotes[practiceIdx]);
         }
         updatePracticeUiDisplay();
         requestAnimationFrame(drawTendencyOverlays);
@@ -2237,21 +2446,22 @@ K:D
     } else {
       holdMs = Math.max(0, holdMs - dt);
       holdFill.style.width = `${Math.min(100, (holdMs / holdTargetMs) * 100)}%`;
-      const hintDir = detectedMidiFloat < target.midi
-        ? `Zu tief: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (höher!)`
-        : `Zu hoch: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (tiefer!)`;
-      updateCentMeter(centsToTarget, hintDir, "bad");
+      updateCentMeter(centsToTarget,
+        liveMidiFloat < target.midi
+          ? `Zu tief: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (höher!)`
+          : `Zu hoch: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (tiefer!)`,
+        "bad");
     }
 
     micRafId = requestAnimationFrame(processAudioFrame);
   }
 
-  async function startMicrophone() {
-    if (micRunning) return;
+  async function startMicrophone(skipAutoPractice = false) {
+    if (micRunning) return true;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
       micStatus.textContent = "Mikrofon nicht verfügbar – bitte über deinen https:// GitHub-Pages-Link in Chrome öffnen.";
       micStatus.className = "error";
-      return;
+      return false;
     }
     micStatus.textContent = "Lade Ton-Erkennung & frage Mikrofon-Erlaubnis an …";
     micStatus.className = "";
@@ -2260,9 +2470,7 @@ K:D
         const mod = await import("https://esm.sh/pitchy@4");
         pitchDetector = mod.PitchDetector.forFloat32Array(4096);
       }
-      micStream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
-      });
+      micStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       micAudioCtx = new AudioCtx();
       await micAudioCtx.resume();
@@ -2272,31 +2480,28 @@ K:D
       micBuffer = new Float32Array(micAnalyser.fftSize);
       source.connect(micAnalyser);
 
-      micRunning = true;
-      freqHistory = []; lastFrameTime = 0; silenceMs = 0;
-      btnMicToggle.textContent = "⏹ Stopp";
-      btnMicToggle.className = "btn-danger-solid";
-      micStatus.textContent = "Mikrofon aktiv (100 % lokal auf deinem Gerät).";
-      micStatus.className = "";
-      if (practiceMode === "practice" && !practiceActive && targetNotes.length > 0) {
-        startPracticeAt(0, true);
-      }
+      micRunning = true; freqHistory = []; lastFrameTime = 0; silenceMs = 0;
+      btnMicToggle.textContent = "⏹ Stopp"; btnMicToggle.className = "btn-danger-solid";
+      micStatus.textContent = "Mikrofon aktiv (100 % lokal auf deinem Gerät)."; micStatus.className = "";
+      if (!skipAutoPractice && practiceMode === "practice" && !practiceActive && targetNotes.length > 0) startPracticeAt(0, true);
       processAudioFrame();
+      return true;
     } catch (err) {
       stopMicrophone();
       micStatus.textContent = `Mikrofon konnte nicht gestartet werden (${err && err.message ? err.message : "Zugriff verweigert"}).`;
       micStatus.className = "error";
+      return false;
     }
   }
 
   function stopMicrophone() {
-    micRunning = false;
+    if (rhythmRunning) stopRhythmCheck(false);
+    micRunning = false; liveToneValid = false;
     if (micRafId) { cancelAnimationFrame(micRafId); micRafId = null; }
     if (micStream) { micStream.getTracks().forEach((t) => t.stop()); micStream = null; }
     if (micAudioCtx) { try { micAudioCtx.close(); } catch (_) {} micAudioCtx = null; }
     micAnalyser = null; micBuffer = null;
-    btnMicToggle.textContent = "🎤 Mikrofon starten";
-    btnMicToggle.className = "btn-green-solid";
+    btnMicToggle.textContent = "🎤 Mikrofon starten"; btnMicToggle.className = "btn-green-solid";
     clearLiveMeter("Mikrofon pausiert.");
   }
 
@@ -2304,15 +2509,12 @@ K:D
   const cursorControl = {
     cursor: null,
     onStart() {
-      const svg = document.querySelector("#paper svg");
-      if (!svg) return;
-      const old = svg.querySelector(".abcjs-cursor");
-      if (old) old.remove();
+      const svg = document.querySelector("#paper svg"); if (!svg) return;
+      const old = svg.querySelector(".abcjs-cursor"); if (old) old.remove();
       const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
       line.setAttribute("class", "abcjs-cursor");
       line.setAttribute("x1", 0); line.setAttribute("y1", 0); line.setAttribute("x2", 0); line.setAttribute("y2", 0);
-      svg.appendChild(line);
-      this.cursor = line;
+      svg.appendChild(line); this.cursor = line;
     },
     removeSelection() { document.querySelectorAll("#paper .abcjs-highlight").forEach((el) => el.classList.remove("abcjs-highlight")); },
     onEvent(ev) {
@@ -2326,8 +2528,7 @@ K:D
       }
       if (this.cursor && ev.left !== null && ev.left !== undefined) {
         const x = ev.left - 2, y1 = ev.top || 0, y2 = y1 + (ev.height || 40);
-        this.cursor.setAttribute("x1", x); this.cursor.setAttribute("x2", x);
-        this.cursor.setAttribute("y1", y1); this.cursor.setAttribute("y2", y2);
+        this.cursor.setAttribute("x1", x); this.cursor.setAttribute("x2", x); this.cursor.setAttribute("y1", y1); this.cursor.setAttribute("y2", y2);
       }
     },
     onFinished() {
@@ -2337,13 +2538,10 @@ K:D
   };
 
   function makeId() { return "piece_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6); }
-  function getTitleFromAbc(text) {
-    const m = String(text || "").match(/^T:\s*(.+)$/m);
-    return m && m[1].trim() ? m[1].trim() : "Unbenanntes Stück";
-  }
-  function makeNewPieceTemplate(num) {
-    const prog = parseInt(instrumentSelect.value, 10);
-    return `X:1\nT:Neues Geigenstück ${num}\nM:4/4\nL:1/4\nQ:1/4=80\n%%MIDI program ${Number.isNaN(prog) ? 40 : prog}\nK:D\n!downbow!!0!D2 !1!E2 | !upbow!!2!F2 !3!G2 |]`;
+  function getTitleFromAbc(t) { const m = String(t || "").match(/^T:\s*(.+)$/m); return m && m[1].trim() ? m[1].trim() : "Unbenanntes Stück"; }
+  function makeNewPieceTemplate(n) {
+    const p = parseInt(instrumentSelect.value, 10);
+    return `X:1\nT:Neues Geigenstück ${n}\nM:4/4\nL:1/4\nQ:1/4=80\n%%MIDI program ${Number.isNaN(p) ? 40 : p}\nK:D\n!downbow!!0!D2 !1!E2 | !upbow!!2!F2 !3!G2 |]`;
   }
 
   function loadLibraryState() {
@@ -2351,13 +2549,9 @@ K:D
       library = DEFAULT_DEMOS.map((d) => ({ ...d }));
       const oldSingle = safeGet(OLD_SINGLE_KEY);
       if (oldSingle && oldSingle.trim() && !library.some((d) => d.abc.trim() === oldSingle.trim())) {
-        const m = { id: makeId(), abc: oldSingle };
-        library.unshift(m);
-        activeId = m.id;
+        const m = { id: makeId(), abc: oldSingle }; library.unshift(m); activeId = m.id;
       } else activeId = library[0].id;
-      safeSet(INIT_KEY, "1");
-      saveLibraryState();
-      return;
+      safeSet(INIT_KEY, "1"); saveLibraryState(); return;
     }
     try {
       const parsed = JSON.parse(safeGet(LIBRARY_KEY) || "[]");
@@ -2366,55 +2560,34 @@ K:D
     const sa = safeGet(ACTIVE_KEY);
     activeId = sa && library.some((p) => p.id === sa) ? sa : (library.length ? library[0].id : null);
   }
-
   function saveLibraryState() {
     safeSet(LIBRARY_KEY, JSON.stringify(library));
-    if (activeId) safeSet(ACTIVE_KEY, activeId);
-    else { try { localStorage.removeItem(ACTIVE_KEY); } catch (_) {} }
+    if (activeId) safeSet(ACTIVE_KEY, activeId); else { try { localStorage.removeItem(ACTIVE_KEY); } catch (_) {} }
   }
-
   function getActivePiece() { return library.find((p) => p.id === activeId) || null; }
 
   function renderProjectDropdown() {
     projectSelect.innerHTML = "";
     const disabled = !library.length;
-    projectSelect.disabled = disabled;
-    btnDeleteProject.disabled = disabled;
-    btnSaveFile.disabled = disabled;
-    btnPdf.disabled = disabled;
-    btnCopyAi.disabled = disabled;
-    btnClearBody.disabled = disabled;
-    abcInput.disabled = disabled;
-    if (disabled) {
-      const opt = document.createElement("option");
-      opt.textContent = "(Keine Stücke)";
-      projectSelect.appendChild(opt);
-      return;
-    }
+    projectSelect.disabled = btnDeleteProject.disabled = btnSaveFile.disabled = btnPdf.disabled = btnCopyAi.disabled = btnClearBody.disabled = abcInput.disabled = disabled;
+    if (disabled) { const o = document.createElement("option"); o.textContent = "(Keine Stücke)"; projectSelect.appendChild(o); return; }
     library.forEach((p) => {
-      const opt = document.createElement("option");
-      opt.value = p.id;
-      opt.textContent = getTitleFromAbc(p.abc);
-      if (p.id === activeId) opt.selected = true;
-      projectSelect.appendChild(opt);
+      const o = document.createElement("option"); o.value = p.id; o.textContent = getTitleFromAbc(p.abc);
+      if (p.id === activeId) o.selected = true;
+      projectSelect.appendChild(o);
     });
   }
 
   function selectProject(id, announce = false) {
-    deleteConfirmBar.classList.remove("open");
-    clearStatsConfirm.classList.remove("open");
+    if (rhythmRunning) stopRhythmCheck(false);
+    deleteConfirmBar.classList.remove("open"); clearStatsConfirm.classList.remove("open");
     activeId = library.some((p) => p.id === id) ? id : (library[0] ? library[0].id : null);
-    saveLibraryState();
-    undoStack = []; redoStack = [];
-    practiceActive = false; practiceIdx = 0;
+    saveLibraryState(); undoStack = []; redoStack = []; practiceActive = false; practiceIdx = 0;
     updateUndoButtons();
-    const piece = getActivePiece();
-    abcInput.value = piece ? piece.abc : "";
-    lastCommittedAbc = abcInput.value;
-    renderProjectDropdown();
-    renderSheet(false, false);
+    const p = getActivePiece(); abcInput.value = p ? p.abc : ""; lastCommittedAbc = abcInput.value;
+    renderProjectDropdown(); renderSheet(false, false);
     if (currentView === "analyse") renderAnalysisView();
-    if (announce && piece) showStatus(`„${getTitleFromAbc(piece.abc)}“ geöffnet.`, "info", 1800);
+    if (announce && p) showStatus(`„${getTitleFromAbc(p.abc)}“ geöffnet.`, "info", 1800);
   }
 
   function showStatus(msg, type = "info", duration = 3200) {
@@ -2423,141 +2596,83 @@ K:D
     clearTimeout(statusTimer);
     if (duration > 0) statusTimer = setTimeout(() => { statusEl.className = "no-print"; }, duration);
   }
-
-  function setAudioStatus(msg, isError = false) {
-    audioStatusEl.textContent = msg;
-    audioStatusEl.className = isError ? "error" : "";
-  }
-
-  function updateUndoButtons() {
-    btnUndo.disabled = undoStack.length === 0;
-    btnRedo.disabled = redoStack.length === 0;
-  }
-
+  function setAudioStatus(msg, isError = false) { audioStatusEl.textContent = msg; audioStatusEl.className = isError ? "error" : ""; }
+  function updateUndoButtons() { btnUndo.disabled = undoStack.length === 0; btnRedo.disabled = redoStack.length === 0; }
   function pushUndo(prev) {
     if (undoStack.length && undoStack[undoStack.length - 1] === prev) return;
-    undoStack.push(prev);
-    if (undoStack.length > 50) undoStack.shift();
-    redoStack = [];
-    updateUndoButtons();
+    undoStack.push(prev); if (undoStack.length > 50) undoStack.shift(); redoStack = []; updateUndoButtons();
   }
-
   function syncControlsFromAbc(text) {
-    const q = text.match(/^Q:\s*(?:1\/\d+\s*=\s*)?(\d+)/m);
-    if (q) bpmInput.value = q[1];
-    const pr = text.match(/^%%MIDI\s+program\s+(\d+)/m);
-    if (pr && (pr[1] === "40" || pr[1] === "0")) instrumentSelect.value = pr[1];
+    const q = text.match(/^Q:\s*(?:1\/\d+\s*=\s*)?(\d+)/m); if (q) bpmInput.value = q[1];
+    const pr = text.match(/^%%MIDI\s+program\s+(\d+)/m); if (pr && (pr[1] === "40" || pr[1] === "0")) instrumentSelect.value = pr[1];
   }
-
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
-  function handleNoteClick(abcelem) {
-    if (!abcelem || abcelem.el_type !== "note" || typeof abcelem.startChar !== "number") {
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+  function handleNoteClick(el) {
+    if (!el || el.el_type !== "note" || typeof el.startChar !== "number") {
       selectedElem = null;
       selectionInfo.innerHTML = 'Tippe oben im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen einzufügen.';
       return;
     }
-    selectedElem = abcelem;
-    const raw = abcInput.value.slice(abcelem.startChar, abcelem.endChar).trim();
-    selectionInfo.innerHTML = `Ausgewählte Note: <strong><code>${escapeHtml(raw)}</code></strong> – jetzt Werkzeug antippen.`;
+    selectedElem = el;
+    selectionInfo.innerHTML = `Ausgewählte Note: <strong><code>${escapeHtml(abcInput.value.slice(el.startChar, el.endChar).trim())}</code></strong>`;
   }
-
   function getSelectedProgram() {
     const m = abcInput.value.match(/^%%MIDI\s+program\s+(\d+)/m);
     if (m) { const n = parseInt(m[1], 10); if (!Number.isNaN(n)) return n; }
-    const s = parseInt(instrumentSelect.value, 10);
-    return Number.isNaN(s) ? 40 : s;
+    const s = parseInt(instrumentSelect.value, 10); return Number.isNaN(s) ? 40 : s;
   }
-
   function prepareAudio(userAction = false) {
     if (!synthControl) return;
-    if (!currentVisualObj) {
-      try { synthControl.pause(); } catch (_) {}
-      synthControl.disable(true);
-      setAudioStatus("Kein Stück geladen.");
-      return;
-    }
-    const ver = ++audioLoadVersion;
-    const program = getSelectedProgram();
-    const label = program === 0 ? "Klavier" : "Geige";
-    try { synthControl.pause(); } catch (_) {}
-    synthControl.disable(true);
+    if (!currentVisualObj) { try { synthControl.pause(); } catch (_) {} synthControl.disable(true); setAudioStatus("Kein Stück geladen."); return; }
+    const ver = ++audioLoadVersion, prog = getSelectedProgram(), label = prog === 0 ? "Klavier" : "Geige";
+    try { synthControl.pause(); } catch (_) {} synthControl.disable(true);
     if (userAction) setAudioStatus(`Lade Klang „${label}“ …`);
-    synthControl.setTune(currentVisualObj, userAction, { program, soundFontUrl: SOUNDFONT_URL })
+    synthControl.setTune(currentVisualObj, userAction, { program: prog, soundFontUrl: SOUNDFONT_URL })
       .then((res) => {
-        if (ver !== audioLoadVersion) return;
-        synthControl.disable(false);
-        if (res && Array.isArray(res.error) && res.error.length) {
-          setAudioStatus(`Einige Töne für „${label}“ fehlten (${res.error[0]}).`, true);
-        } else setAudioStatus(userAction ? `Klang bereit: ${label}!` : `Bereit (${label}). Loop & Prozent-Regler direkt im Player.`);
+        if (ver !== audioLoadVersion) return; synthControl.disable(false);
+        if (res && Array.isArray(res.error) && res.error.length) setAudioStatus(`Einige Töne für „${label}“ fehlten.`, true);
+        else setAudioStatus(userAction ? `Klang bereit: ${label}!` : `Bereit (${label}). Loop & Prozent-Regler direkt im Player.`);
       })
       .catch((err) => {
-        if (ver !== audioLoadVersion) return;
-        synthControl.disable(false);
+        if (ver !== audioLoadVersion) return; synthControl.disable(false);
         setAudioStatus(`Klang „${label}“ konnte nicht geladen werden (${err && err.message ? err.message : "Netzwerk"}).`, true);
       });
   }
 
   function renderSheet(preserveSelection = false, userActionAudio = false) {
     const piece = getActivePiece();
-    practiceActive = false;
-    practiceIdx = 0;
+    if (rhythmRunning) stopRhythmCheck(false);
+    practiceActive = false; practiceIdx = 0;
+    rhythmReport.classList.remove("visible");
 
     if (!piece) {
-      emptyState.classList.add("visible");
-      paperEl.innerHTML = "";
-      warningsEl.innerHTML = "";
-      currentVisualObj = null;
-      targetNotes = [];
-      selectedElem = null;
-      updatePracticeUiDisplay();
-      updateAnalyseBadge();
-      updateQuickSummaryStrip();
-      prepareAudio(false);
-      return;
+      emptyState.classList.add("visible"); paperEl.innerHTML = ""; warningsEl.innerHTML = "";
+      currentVisualObj = null; targetNotes = []; timelineEvents = []; selectedElem = null;
+      updatePracticeUiDisplay(); updateAnalyseBadge(); updateQuickSummaryStrip(); prepareAudio(false); return;
     }
 
     emptyState.classList.remove("visible");
-    if (!window.ABCJS) {
-      showStatus("Noten-Bibliothek (abcjs) konnte nicht geladen werden.", "error", 0);
-      return;
-    }
+    if (!window.ABCJS) { showStatus("Noten-Bibliothek (abcjs) konnte nicht geladen werden.", "error", 0); return; }
 
     const abcText = abcInput.value;
-    piece.abc = abcText;
-    saveLibraryState();
-    renderProjectDropdown();
-    syncControlsFromAbc(abcText);
+    piece.abc = abcText; saveLibraryState(); renderProjectDropdown(); syncControlsFromAbc(abcText);
     if (!preserveSelection) selectedElem = null;
 
     try {
       const rendered = ABCJS.renderAbc("paper", abcText, {
-        responsive: "resize",
-        add_classes: true,
-        germanAlphabet: true,
-        selectTypes: ["note"],
-        selectionColor: "#2563eb",
-        clickListener: handleNoteClick,
-        paddingtop: 18,
-        paddingbottom: 16,
-        paddingleft: 12,
-        paddingright: 12,
-        staffwidth: 820
+        responsive: "resize", add_classes: true, germanAlphabet: true,
+        selectTypes: ["note"], selectionColor: "#2563eb", clickListener: handleNoteClick,
+        paddingtop: 18, paddingbottom: 16, paddingleft: 12, paddingright: 12, staffwidth: 820
       });
-
       currentVisualObj = rendered && rendered[0] ? rendered[0] : null;
-      targetNotes = parseAbcTargetNotes(abcText);
-      updatePracticeUiDisplay();
-      updateAnalyseBadge();
-      updateQuickSummaryStrip();
+      const parsed = parseAbcFull(abcText);
+      targetNotes = parsed.notes; timelineEvents = parsed.events; parsedMeter = parsed.meter; pieceQuarterBpm = parsed.quarterBpm;
+      rhythmBpmInput.value = pieceQuarterBpm;
+      renderBeatDots();
+      updatePracticeUiDisplay(); updateAnalyseBadge(); updateQuickSummaryStrip();
       requestAnimationFrame(drawTendencyOverlays);
-
       warningsEl.innerHTML = (currentVisualObj && Array.isArray(currentVisualObj.warnings) && currentVisualObj.warnings.length)
-        ? currentVisualObj.warnings.map((w) => "• " + w).join("<br>")
-        : "";
-
+        ? currentVisualObj.warnings.map((w) => "• " + w).join("<br>") : "";
       prepareAudio(userActionAudio);
     } catch (err) {
       warningsEl.textContent = "Fehler beim Zeichnen der Noten: " + err.message;
@@ -2566,133 +2681,95 @@ K:D
 
   function applyAbcChange(newText, msg = "", userActionAudio = false) {
     if (!getActivePiece()) return;
-    const oldText = abcInput.value;
-    if (newText === oldText) { if (userActionAudio) prepareAudio(true); return; }
-    pushUndo(oldText);
-    abcInput.value = newText;
-    lastCommittedAbc = newText;
+    if (newText === abcInput.value) { if (userActionAudio) prepareAudio(true); return; }
+    pushUndo(abcInput.value); abcInput.value = newText; lastCommittedAbc = newText;
     renderSheet(false, userActionAudio);
     if (msg) showStatus(msg, "ok", 2600);
   }
 
   function findNoteRange(text, elem) {
     let start = elem.startChar;
-    const end = elem.endChar;
-    if (typeof start !== "number" || typeof end !== "number" || start < 0 || end > text.length) return null;
+    if (typeof start !== "number" || typeof elem.endChar !== "number" || start < 0 || elem.endChar > text.length) return null;
     while (start > 0) {
       const m = text.slice(0, start).match(/(![^!\n]+!|"[^"\n]+")$/);
-      if (m) start -= m[1].length;
-      else break;
+      if (m) start -= m[1].length; else break;
     }
-    return { start, end };
+    return { start, end: elem.endChar };
   }
-
-  function editSelectedToken(transformer, msg) {
+  function editSelectedToken(fn, msg) {
     if (!getActivePiece()) { showStatus("Lege zuerst ein Stück an.", "info", 2200); return; }
     if (!selectedElem) { showStatus("Bitte tippe zuerst im Notenblatt auf eine Note.", "info", 2800); return; }
-    const range = findNoteRange(abcInput.value, selectedElem);
-    if (!range) return;
-    const text = abcInput.value;
-    const oldTok = text.slice(range.start, range.end);
-    const newTok = transformer(oldTok);
-    if (newTok === oldTok) return;
-    applyAbcChange(text.slice(0, range.start) + newTok + text.slice(range.end), msg, false);
+    const range = findNoteRange(abcInput.value, selectedElem); if (!range) return;
+    const oldTok = abcInput.value.slice(range.start, range.end), newTok = fn(oldTok);
+    if (newTok !== oldTok) applyAbcChange(abcInput.value.slice(0, range.start) + newTok + abcInput.value.slice(range.end), msg, false);
   }
-
-  function splitLeadingParens(tok) {
-    const m = tok.match(/^(\(+)(.*)$/s);
-    return m ? { parens: m[1], rest: m[2] } : { parens: "", rest: tok };
+  function splitLeadingParens(t) { const m = t.match(/^(\(+)(.*)$/s); return m ? { parens: m[1], rest: m[2] } : { parens: "", rest: t }; }
+  function toggleDecoration(t, rx, tgt) { const { parens, rest } = splitLeadingParens(t); return rest.includes(tgt) ? parens + rest.replace(rx, "") : parens + tgt + rest.replace(rx, ""); }
+  function toggleStaccato(t) {
+    const m = t.match(/([_=^]*[A-Ga-g])/); if (!m) return t;
+    const i = m.index; return i > 0 && t[i - 1] === "." ? t.slice(0, i - 1) + t.slice(i) : t.slice(0, i) + "." + t.slice(i);
   }
-
-  function toggleDecoration(tok, rx, target) {
-    const { parens, rest } = splitLeadingParens(tok);
-    const has = rest.includes(target);
-    return has ? parens + rest.replace(rx, "") : parens + target + rest.replace(rx, "");
-  }
-
-  function toggleStaccato(tok) {
-    const m = tok.match(/([_=^]*[A-Ga-g])/);
-    if (!m) return tok;
-    const i = m.index;
-    return i > 0 && tok[i - 1] === "." ? tok.slice(0, i - 1) + tok.slice(i) : tok.slice(0, i) + "." + tok.slice(i);
-  }
-
   function setHeaderLine(text, rx, newLine) {
     if (rx.test(text)) return text.replace(rx, newLine);
     if (/^K:.*$/m.test(text)) return text.replace(/^K:.*$/m, (k) => `${newLine}\n${k}`);
     return `${newLine}\n${text}`;
   }
-
   function extractAbcFromAi(raw) {
-    const t = raw.trim();
-    const f = t.match(/```(?:abc|ABC)?\s*\n([\s\S]*?)```/);
+    const t = raw.trim(), f = t.match(/```(?:abc|ABC)?\s*\n([\s\S]*?)```/);
     if (f && f[1].trim()) return f[1].trim();
-    const x = t.search(/^X:\s*\d+/m);
-    return x >= 0 ? t.slice(x).trim() : t;
+    const x = t.search(/^X:\s*\d+/m); return x >= 0 ? t.slice(x).trim() : t;
   }
-
   function initAudio() {
     if (!window.ABCJS || !ABCJS.synth || !ABCJS.synth.supportsAudio()) return;
     synthControl = new ABCJS.synth.SynthController();
-    synthControl.load("#audio", cursorControl, {
-      displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true
-    });
+    synthControl.load("#audio", cursorControl, { displayLoop: true, displayRestart: true, displayPlay: true, displayProgress: true, displayWarp: true });
   }
-
   function createNewProject() {
     const p = { id: makeId(), abc: makeNewPieceTemplate(library.length + 1) };
-    library.push(p);
-    selectProject(p.id, false);
-    switchView("edit");
-    showStatus("Neues Stück angelegt!", "ok", 2200);
+    library.push(p); selectProject(p.id, false); switchView("edit"); showStatus("Neues Stück angelegt!", "ok", 2200);
   }
-
   function restoreDemos() {
     let added = 0, first = null;
-    DEFAULT_DEMOS.forEach((d) => {
-      if (!library.some((p) => p.id === d.id)) {
-        library.push({ ...d });
-        if (!first) first = d.id;
-        added++;
-      }
-    });
-    if (added > 0) {
-      selectProject(first || activeId, false);
-      showStatus(`${added} Demo(s) wiederhergestellt.`, "ok", 2400);
-    } else showStatus("Demos sind bereits vorhanden.", "info", 2000);
+    DEFAULT_DEMOS.forEach((d) => { if (!library.some((p) => p.id === d.id)) { library.push({ ...d }); if (!first) first = d.id; added++; } });
+    if (added > 0) { selectProject(first || activeId, false); showStatus(`${added} Demo(s) wiederhergestellt.`, "ok", 2400); }
+    else showStatus("Demos sind bereits vorhanden.", "info", 2000);
   }
 
   // Events
   navButtons.forEach((b) => b.addEventListener("click", () => switchView(b.dataset.view)));
   document.getElementById("btn-jump-analyse").addEventListener("click", () => switchView("analyse"));
-
   btnToggleSettings.addEventListener("click", () => micSettingsDrawer.classList.toggle("open"));
 
   btnToggleOverlay.addEventListener("click", () => {
     showTendencyOverlay = !showTendencyOverlay;
-    syncOverlayButton();
-    savePrefs();
-    drawTendencyOverlays();
+    syncOverlayButton(); savePrefs(); drawTendencyOverlays(); updateQuickSummaryStrip();
   });
 
-  window.addEventListener("resize", () => {
-    clearTimeout(overlayResizeTimer);
-    overlayResizeTimer = setTimeout(drawTendencyOverlays, 120);
-  });
+  window.addEventListener("resize", () => { clearTimeout(overlayResizeTimer); overlayResizeTimer = setTimeout(drawTendencyOverlays, 120); });
 
-  btnMicToggle.addEventListener("click", () => { if (micRunning) stopMicrophone(); else startMicrophone(); });
+  btnMicToggle.addEventListener("click", () => { if (micRunning) stopMicrophone(); else startMicrophone(false); });
   tabPractice.addEventListener("click", () => setMode("practice"));
+  tabRhythm.addEventListener("click", () => setMode("rhythm"));
   tabTuner.addEventListener("click", () => setMode("tuner"));
 
-  refA4Preset.addEventListener("change", () => {
-    refA4Custom.classList.toggle("hidden", refA4Preset.value !== "custom");
-    savePrefs(); updatePracticeUiDisplay();
+  // Rhythmus-Buttons
+  btnRhythmStart.addEventListener("click", startRhythmCheck);
+  btnRhythmStop.addEventListener("click", () => stopRhythmCheck(false));
+  btnRhythmClick.addEventListener("click", () => { rhythmClickEnabled = !rhythmClickEnabled; syncClickButton(); savePrefs(); });
+  document.querySelectorAll("[data-speed]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const f = parseFloat(btn.dataset.speed) || 1;
+      rhythmBpmInput.value = Math.max(30, Math.min(200, Math.round(pieceQuarterBpm * f)));
+    });
   });
+
+  refA4Preset.addEventListener("change", () => { refA4Custom.classList.toggle("hidden", refA4Preset.value !== "custom"); savePrefs(); updatePracticeUiDisplay(); });
   refA4Custom.addEventListener("change", () => { savePrefs(); updatePracticeUiDisplay(); });
   tolSelect.addEventListener("change", () => {
     savePrefs(); updateCentZones(); updateAnalyseBadge(); updateQuickSummaryStrip(); drawTendencyOverlays();
     if (currentView === "analyse") renderAnalysisView();
   });
+  rhythmTolSelect.addEventListener("change", savePrefs);
   tuningSelect.addEventListener("change", () => { savePrefs(); updatePracticeUiDisplay(); });
   smoothSelect.addEventListener("change", () => { savePrefs(); freqHistory = []; });
   holdSelect.addEventListener("change", savePrefs);
@@ -2712,20 +2789,15 @@ K:D
     if (practiceIdx > 0) {
       applyNoteColorClass(targetNotes[practiceIdx], targetNotes[practiceIdx].status ? `practice-${targetNotes[practiceIdx].status}` : null);
       practiceIdx--; holdMs = 0; holdCentsSamples = []; needsRebow = false; holdFill.style.width = "0%";
-      applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
-      updatePracticeUiDisplay();
+      applyNoteColorClass(targetNotes[practiceIdx], "practice-active"); updatePracticeUiDisplay();
     }
   });
   document.getElementById("btn-practice-skip").addEventListener("click", () => {
     if (!targetNotes.length) return;
     if (!practiceActive) { startPracticeAt(0, false); return; }
     if (practiceIdx < targetNotes.length) {
-      applyNoteColorClass(targetNotes[practiceIdx], null);
-      practiceIdx++; holdMs = 0; holdCentsSamples = []; needsRebow = false; holdFill.style.width = "0%";
-      if (practiceIdx < targetNotes.length) {
-        applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
-        scrollNoteIntoView(targetNotes[practiceIdx]);
-      }
+      applyNoteColorClass(targetNotes[practiceIdx], null); practiceIdx++; holdMs = 0; holdCentsSamples = []; needsRebow = false; holdFill.style.width = "0%";
+      if (practiceIdx < targetNotes.length) { applyNoteColorClass(targetNotes[practiceIdx], "practice-active"); scrollNoteIntoView(targetNotes[practiceIdx]); }
       updatePracticeUiDisplay();
     }
   });
@@ -2734,13 +2806,12 @@ K:D
     clearAllPracticeColors(); updatePracticeUiDisplay(); updateQuickSummaryStrip();
   });
 
-  // Analyse-Buttons
   document.getElementById("btn-write-all-arrows").addEventListener("click", () => {
     const probs = collectProblemNotes();
     if (!probs.length) { showStatus("Aktuell gibt es keine Problemstellen zum Eintragen.", "info", 2400); return; }
     insertArrowsIntoAbc(probs);
   });
-  document.getElementById("btn-strip-arrows").addEventListener("click", stripArrowsFromAbc);
+  document.getElementById("btn-strip-arrows").addEventListener("click", removeAllArrowsEverywhere);
   document.getElementById("btn-clear-stats").addEventListener("click", () => {
     if (!getPieceStats()) { showStatus("Keine Statistik für dieses Stück vorhanden.", "info", 2000); return; }
     clearStatsConfirm.classList.add("open");
@@ -2748,16 +2819,11 @@ K:D
   document.getElementById("btn-cancel-clear-stats").addEventListener("click", () => clearStatsConfirm.classList.remove("open"));
   document.getElementById("btn-confirm-clear-stats").addEventListener("click", () => {
     if (activeId) delete statsByPiece[activeId];
-    saveStats();
-    clearStatsConfirm.classList.remove("open");
-    updateAnalyseBadge();
-    updateQuickSummaryStrip();
-    drawTendencyOverlays();
-    renderAnalysisView();
+    saveStats(); clearStatsConfirm.classList.remove("open");
+    updateAnalyseBadge(); updateQuickSummaryStrip(); drawTendencyOverlays(); renderAnalysisView();
     showStatus("Übe-Verlauf für dieses Stück gelöscht.", "ok", 2200);
   });
 
-  // Bibliothek
   projectSelect.addEventListener("change", () => selectProject(projectSelect.value, true));
   btnNewProject.addEventListener("click", createNewProject);
   document.getElementById("btn-empty-new").addEventListener("click", createNewProject);
@@ -2766,58 +2832,40 @@ K:D
   document.getElementById("btn-empty-open").addEventListener("click", () => { fileOpenInput.value = ""; fileOpenInput.click(); });
 
   btnDeleteProject.addEventListener("click", () => {
-    const p = getActivePiece();
-    if (!p) return;
+    const p = getActivePiece(); if (!p) return;
     deleteConfirmText.textContent = `„${getTitleFromAbc(p.abc)}“ (inkl. Analyse) dauerhaft löschen?`;
     deleteConfirmBar.classList.add("open");
   });
   btnCancelDelete.addEventListener("click", () => deleteConfirmBar.classList.remove("open"));
   btnConfirmDelete.addEventListener("click", () => {
-    const p = getActivePiece();
-    if (!p) return;
-    const title = getTitleFromAbc(p.abc);
-    const idx = library.findIndex((i) => i.id === p.id);
-    library.splice(idx, 1);
-    delete statsByPiece[p.id];
-    saveStats();
+    const p = getActivePiece(); if (!p) return;
+    const title = getTitleFromAbc(p.abc), idx = library.findIndex((i) => i.id === p.id);
+    library.splice(idx, 1); delete statsByPiece[p.id]; saveStats();
     deleteConfirmBar.classList.remove("open");
     const next = library[idx] || library[idx - 1] || null;
-    activeId = next ? next.id : null;
-    saveLibraryState();
-    undoStack = []; redoStack = [];
-    updateUndoButtons();
-    abcInput.value = next ? next.abc : "";
-    lastCommittedAbc = abcInput.value;
-    renderProjectDropdown();
-    renderSheet(false, false);
+    activeId = next ? next.id : null; saveLibraryState(); undoStack = []; redoStack = []; updateUndoButtons();
+    abcInput.value = next ? next.abc : ""; lastCommittedAbc = abcInput.value;
+    renderProjectDropdown(); renderSheet(false, false);
     if (currentView === "analyse") renderAnalysisView();
     showStatus(`„${title}“ gelöscht.`, "ok", 2400);
   });
 
   btnClearBody.addEventListener("click", () => {
     if (!getActivePiece()) return;
-    const t = abcInput.value;
-    const k = t.match(/^(K:.*)$/m);
+    const t = abcInput.value, k = t.match(/^(K:.*)$/m);
     applyAbcChange(k ? t.slice(0, k.index + k[0].length).trimEnd() + "\n" : "", "Notenzeilen geleert.");
   });
-
   btnUndo.addEventListener("click", () => {
     if (!undoStack.length) return;
-    redoStack.push(abcInput.value);
-    const prev = undoStack.pop();
-    abcInput.value = prev; lastCommittedAbc = prev;
-    updateUndoButtons(); renderSheet(false, false);
-    if (currentView === "analyse") renderAnalysisView();
-    showStatus("Rückgängig.", "info", 1400);
+    redoStack.push(abcInput.value); const prev = undoStack.pop();
+    abcInput.value = prev; lastCommittedAbc = prev; updateUndoButtons(); renderSheet(false, false);
+    if (currentView === "analyse") renderAnalysisView(); showStatus("Rückgängig.", "info", 1400);
   });
   btnRedo.addEventListener("click", () => {
     if (!redoStack.length) return;
-    undoStack.push(abcInput.value);
-    const next = redoStack.pop();
-    abcInput.value = next; lastCommittedAbc = next;
-    updateUndoButtons(); renderSheet(false, false);
-    if (currentView === "analyse") renderAnalysisView();
-    showStatus("Wiederhergestellt.", "info", 1400);
+    undoStack.push(abcInput.value); const next = redoStack.pop();
+    abcInput.value = next; lastCommittedAbc = next; updateUndoButtons(); renderSheet(false, false);
+    if (currentView === "analyse") renderAnalysisView(); showStatus("Wiederhergestellt.", "info", 1400);
   });
 
   document.getElementById("btn-bpm-apply").addEventListener("click", () => {
@@ -2828,8 +2876,7 @@ K:D
     applyAbcChange(setHeaderLine(abcInput.value, /^Q:.*$/m, `Q:${u ? u[1] : "1/4"}=${bpm}`), `Tempo: ${bpm} BPM`, true);
   });
   instrumentSelect.addEventListener("change", () => {
-    const p = parseInt(instrumentSelect.value, 10);
-    const prog = Number.isNaN(p) ? 40 : p;
+    const p = parseInt(instrumentSelect.value, 10), prog = Number.isNaN(p) ? 40 : p;
     if (!getActivePiece()) return;
     applyAbcChange(setHeaderLine(abcInput.value, /^%%MIDI\s+program\s+\d+\s*$/m, `%%MIDI program ${prog}`), prog === 0 ? "Lade Klavier …" : "Lade Geige …", true);
   });
@@ -2867,7 +2914,6 @@ K:D
     }, 320);
   });
 
-  // KI-Kopie (jetzt optional MIT echten Problemstellen!)
   btnCopyAi.addEventListener("click", async () => {
     if (!getActivePiece()) return;
     let statsSection = "";
@@ -2876,15 +2922,10 @@ K:D
       const ivs = collectIntervalGroups().filter((g) => g.info.isProblem).slice(0, 3);
       if (probs.length || ivs.length) {
         statsSection = "\n\nMeine aktuellen Intonations-Problemstellen (bitte beim Feedback/Fingersatz berücksichtigen):\n";
-        probs.forEach((p) => {
-          statsSection += `- Takt ${p.note.measureNumber}, ${midiToGermanLabel(p.note.midi)} (${p.rec.intervalText}): Ø ${fmtSignedCents(p.info.mean)} (${p.info.label}, ${p.rec.samples.length} Versuche)\n`;
-        });
-        ivs.forEach((g) => {
-          statsSection += `- Häufiges Intervall ${g.ivText}: Ø ${fmtSignedCents(g.info.mean)} (${g.info.label})\n`;
-        });
+        probs.forEach((p) => { statsSection += `- Takt ${p.note.measureNumber}, ${midiToGermanLabel(p.note.midi)} (${p.rec.intervalText}): Ø ${fmtSignedCents(p.info.mean)} (${p.info.label}, ${p.rec.samples.length} Versuche)\n`; });
+        ivs.forEach((g) => { statsSection += `- Häufiges Intervall ${g.ivText}: Ø ${fmtSignedCents(g.info.mean)} (${g.info.label})\n`; });
       }
     }
-
     const prompt =
 `Du bist mein Geigen- und Noten-Assistent. Unten steht mein Stück in ABC-Notation.
 Bitte passe es nach meinem Wunsch an (z. B. Fingersätze !0! bis !4!, Stricharten !downbow!/!upbow!, Bindebögen (...), Hinweise "^Text" über oder "_Text" unter der Note, Tempo Q:).
@@ -2900,85 +2941,46 @@ Aktuelles Stück:
 \`\`\`abc
 ${abcInput.value.trim()}
 \`\`\``;
-    try {
-      await navigator.clipboard.writeText(prompt);
-      showStatus("Kopiert! Jetzt in deinem KI-Chat einfügen.", "ok", 3800);
-    } catch (_) {
-      showStatus("Automatisches Kopieren nicht möglich – bitte manuell markieren.", "error", 3800);
-    }
+    try { await navigator.clipboard.writeText(prompt); showStatus("Kopiert! Jetzt in deinem KI-Chat einfügen.", "ok", 3800); }
+    catch (_) { showStatus("Automatisches Kopieren nicht möglich – bitte manuell markieren.", "error", 3800); }
   });
 
-  document.getElementById("btn-toggle-ai-paste").addEventListener("click", () => {
-    aiPasteBox.classList.toggle("open");
-    if (aiPasteBox.classList.contains("open")) aiPasteInput.focus();
-  });
+  document.getElementById("btn-toggle-ai-paste").addEventListener("click", () => { aiPasteBox.classList.toggle("open"); if (aiPasteBox.classList.contains("open")) aiPasteInput.focus(); });
   document.getElementById("btn-cancel-ai").addEventListener("click", () => { aiPasteBox.classList.remove("open"); aiPasteInput.value = ""; });
   document.getElementById("btn-apply-ai").addEventListener("click", () => {
     const ext = extractAbcFromAi(aiPasteInput.value);
     if (!ext || !/K:/m.test(ext)) { showStatus("Kein gültiges ABC-Stück erkannt (z. B. K:D fehlt).", "error", 4200); return; }
-    if (!getActivePiece()) {
-      const p = { id: makeId(), abc: ext };
-      library.push(p); selectProject(p.id, false);
-      showStatus("KI-Stück angelegt!", "ok", 2600);
-    } else applyAbcChange(ext, "KI-Version übernommen!", false);
+    if (!getActivePiece()) { const p = { id: makeId(), abc: ext }; library.push(p); selectProject(p.id, false); showStatus("KI-Stück angelegt!", "ok", 2600); }
+    else applyAbcChange(ext, "KI-Version übernommen!", false);
     aiPasteInput.value = ""; aiPasteBox.classList.remove("open");
   });
 
   document.getElementById("btn-open-file").addEventListener("click", () => { fileOpenInput.value = ""; fileOpenInput.click(); });
   fileOpenInput.addEventListener("change", (ev) => {
-    const file = ev.target.files && ev.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      const c = String(reader.result || "").trim();
-      if (!c) return;
-      const p = { id: makeId(), abc: c };
-      library.push(p); selectProject(p.id, false);
-      showStatus(`„${file.name}“ hinzugefügt.`, "ok", 2400);
-    };
-    reader.readAsText(file, "UTF-8");
+    const f = ev.target.files && ev.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { const c = String(r.result || "").trim(); if (!c) return; const p = { id: makeId(), abc: c }; library.push(p); selectProject(p.id, false); showStatus(`„${f.name}“ hinzugefügt.`, "ok", 2400); };
+    r.readAsText(f, "UTF-8");
   });
-
   btnSaveFile.addEventListener("click", () => {
-    const p = getActivePiece();
-    if (!p) return;
+    const p = getActivePiece(); if (!p) return;
     const safe = getTitleFromAbc(p.abc).replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g, "_").replace(/^_+|_+$/g, "") || "geigennoten";
     const url = URL.createObjectURL(new Blob([p.abc], { type: "text/plain;charset=utf-8" }));
-    const a = document.createElement("a");
-    a.href = url; a.download = `${safe}.abc`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showStatus(`Als „${safe}.abc“ gespeichert.`, "ok", 2600);
+    const a = document.createElement("a"); a.href = url; a.download = `${safe}.abc`; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000); showStatus(`Als „${safe}.abc“ gespeichert.`, "ok", 2600);
   });
-
   btnPdf.addEventListener("click", () => {
-    const p = getActivePiece();
-    if (!p) return;
-    const oldTitle = document.title;
-    document.title = getTitleFromAbc(p.abc);
+    const p = getActivePiece(); if (!p) return;
+    const oldTitle = document.title; document.title = getTitleFromAbc(p.abc);
     document.body.classList.toggle("print-with-overlays", pdfIncludeArrows.checked);
-    drawTendencyOverlays();
-    window.print();
-    setTimeout(() => {
-      document.body.classList.remove("print-with-overlays");
-      document.title = oldTitle;
-    }, 1000);
+    drawTendencyOverlays(); window.print();
+    setTimeout(() => { document.body.classList.remove("print-with-overlays"); document.title = oldTitle; }, 1000);
   });
 
-  // Start
   window.addEventListener("DOMContentLoaded", () => {
-    loadPrefs();
-    loadStats();
-    updateCentZones();
-    loadLibraryState();
-    initAudio();
-    const piece = getActivePiece();
-    abcInput.value = piece ? piece.abc : "";
-    lastCommittedAbc = abcInput.value;
-    renderProjectDropdown();
-    renderSheet(false, false);
-    updateUndoButtons();
-    switchView("practice");
+    loadPrefs(); loadStats(); updateCentZones(); loadLibraryState(); initAudio();
+    const piece = getActivePiece(); abcInput.value = piece ? piece.abc : ""; lastCommittedAbc = abcInput.value;
+    renderProjectDropdown(); renderSheet(false, false); updateUndoButtons(); switchView("practice");
   });
 })();
 </script>
