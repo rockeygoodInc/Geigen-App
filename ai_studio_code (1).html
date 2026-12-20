@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9a3412" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Geigen-Übe-Studio (Stufe 2)</title>
+
+  <!-- Kostenlose Open-Source-Bibliothek abcjs (Noten + Audio-Playback) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/abcjs@6.6.4/abcjs-audio.css" />
+  <script src="https://cdn.jsdelivr.net/npm/abcjs@6.6.4/dist/abcjs-basic-min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --card: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --border: #ddd6c9;
+      --accent: #9a3412;
+      --accent-hover: #7c2d12;
+      --accent-soft: #ffedd5;
+      --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --green: #16a34a;
+      --green-dark: #166534;
+      --green-soft: #dcfce7;
+      --yellow: #ca8a04;
+      --yellow-soft: #fef9c3;
+      --red: #dc2626;
+      --red-dark: #991b1b;
+      --red-soft: #fee2e2;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(31, 41, 55, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding-bottom: 44px;
+    }
+
+    header {
+      background: var(--accent);
+      color: #fff;
+      padding: 14px 18px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
+
+    .header-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    header h1 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+    header .subtitle { font-size: 0.84rem; opacity: 0.92; }
+
+    main {
+      max-width: 1100px;
+      margin: 14px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 16px;
+    }
+
+    .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    button, .btn, select, input[type="number"], input[type="text"] {
+      font: inherit;
+      font-size: 0.92rem;
+      min-height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+    }
+
+    button, .btn {
+      cursor: pointer;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button:hover:not(:disabled), .btn:hover { background: #f9f7f3; border-color: #c7beae; }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-blue { background: var(--blue-soft); color: #1e40af; border-color: #bfdbfe; }
+    .btn-blue:hover:not(:disabled) { background: #bfdbfe; }
+
+    .btn-green { background: var(--green-soft); color: var(--green-dark); border-color: #bbf7d0; }
+    .btn-green:hover:not(:disabled) { background: #bbf7d0; }
+
+    .btn-green-solid { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-green-solid:hover:not(:disabled) { background: #15803d; border-color: #15803d; }
+
+    .btn-danger { background: var(--red-soft); color: var(--red-dark); border-color: #fecaca; }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+
+    .btn-danger-solid { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-danger-solid:hover:not(:disabled) { background: #b91c1c; border-color: #b91c1c; }
+
+    .btn-tool { min-width: 44px; padding: 6px 10px; font-size: 1rem; }
+    .btn-small { min-height: 36px; padding: 4px 10px; font-size: 0.85rem; }
+
+    .section-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .tool-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1px solid var(--border);
+    }
+    .tool-group:last-child { border-right: none; padding-right: 0; }
+
+    #status {
+      font-size: 0.9rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: #7c2d12;
+      display: none;
+    }
+    #status.visible { display: block; }
+    #status.error { background: var(--red-soft); color: var(--red-dark); }
+    #status.ok { background: var(--green-soft); color: var(--green-dark); }
+
+    #delete-confirm-bar {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: var(--red-dark);
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    #delete-confirm-bar.open { display: flex; }
+
+    #empty-state {
+      display: none;
+      text-align: center;
+      padding: 26px 14px;
+      color: var(--muted);
+    }
+    #empty-state.visible { display: block; }
+
+    /* Mikrofon & Intonations-Panel */
+    .practice-card {
+      border-color: #cbd5e1;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .mic-settings {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.86rem;
+    }
+
+    .mic-settings label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .mic-settings select, .mic-settings input[type="number"] {
+      min-height: 34px;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+    }
+
+    .mic-settings input[type="number"] {
+      width: 68px;
+      text-align: center;
+    }
+
+    .mode-tabs {
+      display: inline-flex;
+      background: #e2e8f0;
+      padding: 3px;
+      border-radius: 9px;
+      gap: 2px;
+    }
+    .mode-tabs button {
+      min-height: 34px;
+      padding: 4px 12px;
+      font-size: 0.86rem;
+      border: none;
+      background: transparent;
+      color: #475569;
+      border-radius: 7px;
+    }
+    .mode-tabs button.active {
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .meter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .meter-box {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .meter-box .label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .meter-box .big {
+      font-size: 1.75rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 2px 0;
+    }
+
+    .meter-box .sub {
+      font-size: 0.82rem;
+      color: #475569;
+      min-height: 1.2em;
+    }
+
+    .meter-box.state-ok { background: var(--green-soft); border-color: #86efac; }
+    .meter-box.state-warn { background: var(--yellow-soft); border-color: #fde047; }
+    .meter-box.state-bad { background: var(--red-soft); border-color: #fca5a5; }
+
+    /* Cent-Skala */
+    .cent-wrap {
+      margin-top: 12px;
+    }
+
+    .cent-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .cent-bar {
+      position: relative;
+      height: 28px;
+      border-radius: 14px;
+      background: #fee2e2;
+      border: 1px solid #cbd5e1;
+      overflow: hidden;
+    }
+
+    .cent-zone-warn {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #fef08a;
+    }
+
+    .cent-zone-ok {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #86efac;
+    }
+
+    .cent-center-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: #166534;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .cent-needle {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      width: 10px;
+      border-radius: 5px;
+      background: #1f2937;
+      border: 2px solid #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transform: translateX(-50%);
+      left: 50%;
+      transition: left 0.06s linear;
+      z-index: 3;
+      opacity: 0.25;
+    }
+    .cent-needle.active { opacity: 1; }
+
+    .cent-hint {
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-top: 6px;
+      min-height: 1.4em;
+    }
+    .cent-hint.ok { color: var(--green-dark); }
+    .cent-hint.warn { color: #854d0e; }
+    .cent-hint.bad { color: var(--red-dark); }
+
+    .hold-track {
+      margin-top: 8px;
+      height: 10px;
+      border-radius: 5px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+    .hold-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--blue);
+      transition: width 0.05s linear;
+    }
+
+    .practice-controls {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    #practice-summary {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--green-soft);
+      border: 1px solid #86efac;
+      color: var(--green-dark);
+      font-size: 0.92rem;
+    }
+    #practice-summary.visible { display: block; }
+
+    #mic-status {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    #mic-status.error { color: var(--red-dark); font-weight: 600; }
+
+    /* Audio-Player */
+    #audio { margin-top: 8px; }
+    .abcjs-css-warning { display: none; }
+    .abcjs-inline-audio {
+      min-height: 44px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: #2b2620;
+    }
+    .abcjs-inline-audio .abcjs-btn { width: 34px; height: 34px; }
+    #audio-status { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+    #audio-status.error { color: var(--red-dark); font-weight: 600; }
+
+    .tempo-controls input[type="number"] {
+      width: 78px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    #paper-card { padding: 18px 16px; overflow-x: auto; }
+    #paper { background: #fff; min-height: 120px; }
+    #paper svg { width: 100%; height: auto; display: block; }
+
+    /* Playback-Highlight */
+    .abcjs-highlight { fill: #dc2626 !important; stroke: #dc2626 !important; }
+    .abcjs-cursor { stroke: rgba(220, 38, 38, 0.55); stroke-width: 3px; }
+
+    /* Intonations-Farben im Ton-für-Ton-Modus */
+    #paper .practice-active { fill: #2563eb !important; stroke: #2563eb !important; }
+    #paper .practice-ok { fill: #16a34a !important; stroke: #16a34a !important; }
+    #paper .practice-warn { fill: #ca8a04 !important; stroke: #ca8a04 !important; }
+    #paper .practice-bad { fill: #dc2626 !important; stroke: #dc2626 !important; }
+
+    #selection-info { font-size: 0.88rem; color: var(--muted); margin-bottom: 10px; }
+    #selection-info strong { color: var(--blue); }
+    #warnings { margin-top: 8px; font-size: 0.86rem; color: var(--red-dark); }
+
+    textarea#abc-input {
+      width: 100%;
+      min-height: 190px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fbfaf7;
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    details > summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.98rem;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: "▾"; font-size: 1.1rem; color: var(--muted); }
+    details[open] > summary::after { content: "▴"; }
+
+    .help-text { font-size: 0.88rem; color: #4b5563; margin-top: 10px; }
+    .help-text ul { margin: 6px 0 0 18px; padding: 0; }
+
+    .note-input-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    #ai-paste-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      background: #eff6ff;
+    }
+    #ai-paste-box.open { display: block; }
+    #ai-paste-box textarea {
+      width: 100%;
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #93c5fd;
+      margin: 6px 0;
+    }
+
+    .hidden-file { display: none; }
+    .hidden { display: none !important; }
+
+    .print-footer {
+      display: none;
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: #6b7280;
+      text-align: right;
+    }
+
+    @media (max-width: 720px) {
+      .tool-group { border-right: none; padding-right: 0; }
+    }
+
+    /* Sauberer Vektor-PDF-Druck: Nur die Noten in Schwarzweiß! */
+    @media print {
+      @page { margin: 12mm; }
+      body { background: #fff !important; padding: 0 !important; }
+      .no-print { display: none !important; }
+      main { margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      #paper-card { border: none !important; box-shadow: none !important; padding: 0 !important; }
+      #paper svg { width: 100% !important; height: auto !important; }
+      .abcjs-cursor { display: none !important; }
+      .abcjs-highlight,
+      #paper .practice-active,
+      #paper .practice-ok,
+      #paper .practice-warn,
+      #paper .practice-bad { fill: inherit !important; stroke: inherit !important; }
+      .print-footer { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="no-print">
+  <div class="header-inner">
+    <div>
+      <h1>🎻 Geigen-Übe-Studio</h1>
+      <div class="subtitle">Stufe 2: Live-Mikrofon &amp; Intonation · Intervalle · Vorspielen · KI-Schnittstelle · PDF</div>
+    </div>
+    <div class="row">
+      <button id="btn-undo" class="btn-small" title="Letzten Schritt rückgängig machen" disabled>↩ Rückgängig</button>
+      <button id="btn-redo" class="btn-small" title="Schritt wiederholen" disabled>↪ Wiederholen</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="status" class="no-print" role="status" aria-live="polite"></div>
+
+  <!-- Stück-Bibliothek & Dateien -->
+  <section class="card no-print">
+    <div class="row-between">
+      <div class="row">
+        <label for="project-select" style="font-weight:600;font-size:0.9rem;">Stück:</label>
+        <select id="project-select" aria-label="Gespeichertes Stück auswählen" style="max-width:290px;"></select>
+        <button id="btn-new-project" class="btn-small">➕ Neu</button>
+        <button id="btn-delete-project" class="btn-small btn-danger">🗑 Löschen</button>
+      </div>
+
+      <div class="row">
+        <input type="file" id="file-open" class="hidden-file" accept=".abc,.txt" />
+        <button id="btn-open-file" class="btn-small">📂 .abc öffnen</button>
+        <button id="btn-save-file" class="btn-small">💾 .abc speichern</button>
+        <button id="btn-pdf" class="btn-primary btn-small">🖨️ Als PDF speichern</button>
+      </div>
+    </div>
+
+    <div id="delete-confirm-bar" role="alert">
+      <span id="delete-confirm-text">Dieses Stück dauerhaft löschen?</span>
+      <div class="row">
+        <button id="btn-confirm-delete" class="btn-small btn-danger-solid">Ja, löschen</button>
+        <button id="btn-cancel-delete" class="btn-small">Abbrechen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEU in Stufe 2: Mikrofon, Intonation & Ton-für-Ton-Prüfung -->
+  <section class="card practice-card no-print">
+    <div class="row-between">
+      <div class="row">
+        <button id="btn-mic-toggle" class="btn-green-solid">🎤 Mikrofon starten</button>
+        <div class="mode-tabs" role="tablist" aria-label="Übemodus wählen">
+          <button id="tab-practice" class="active" role="tab" aria-selected="true">Ton-für-Ton-Üben</button>
+          <button id="tab-tuner" role="tab" aria-selected="false">Freies Stimmen</button>
+        </div>
+      </div>
+
+      <div class="row" style="font-size:0.86rem;">
+        <label style="font-weight:600;display:inline-flex;align-items:center;gap:5px;">
+          a' =
+          <select id="ref-a4-preset" aria-label="Kammerton wählen" style="min-height:36px;padding:4px 8px;">
+            <option value="440">440 Hz</option>
+            <option value="442">442 Hz</option>
+            <option value="443">443 Hz</option>
+            <option value="custom">Eigener</option>
+          </select>
+          <input id="ref-a4-custom" type="number" min="415" max="460" step="0.5" value="442" class="hidden" style="width:74px;min-height:36px;padding:4px 6px;" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Messanzeige -->
+    <div class="meter-grid">
+      <div class="meter-box" id="box-target">
+        <div class="label">Zielton (Notenblatt)</div>
+        <div class="big" id="target-note-display">–</div>
+        <div class="sub" id="target-sub-display">Übung starten</div>
+      </div>
+
+      <div class="meter-box" id="box-interval">
+        <div class="label">Intervall</div>
+        <div class="big" id="interval-display" style="font-size:1.35rem;padding-top:6px;">–</div>
+        <div class="sub" id="interval-sub-display">Abstand zur vorherigen Note</div>
+      </div>
+
+      <div class="meter-box" id="box-played">
+        <div class="label">Du spielst</div>
+        <div class="big" id="played-note-display">–</div>
+        <div class="sub" id="played-hz-display">Mikrofon aus</div>
+      </div>
+    </div>
+
+    <!-- Cent-Balken -->
+    <div class="cent-wrap">
+      <div class="cent-labels">
+        <span>−50 ct (zu tief)</span>
+        <span id="cent-readout">0 Cent</span>
+        <span>+50 ct (zu hoch)</span>
+      </div>
+      <div class="cent-bar" aria-label="Intonationsabweichung in Cent">
+        <div class="cent-zone-warn" id="zone-warn"></div>
+        <div class="cent-zone-ok" id="zone-ok"></div>
+        <div class="cent-center-line"></div>
+        <div class="cent-needle" id="cent-needle"></div>
+      </div>
+      <div class="cent-hint" id="cent-hint">Stimme ruhig an – die Anzeige reagiert direkt auf deine Geige.</div>
+      <div class="hold-track" id="hold-track" title="Halte-Fortschritt für die aktuelle Note">
+        <div class="hold-fill" id="hold-fill"></div>
+      </div>
+    </div>
+
+    <!-- Steuerung für Ton-für-Ton-Modus -->
+    <div class="practice-controls" id="practice-controls">
+      <div class="row">
+        <button id="btn-practice-start" class="btn-blue btn-small">▶ Von vorn üben</button>
+        <button id="btn-practice-from-sel" class="btn-small" title="Ab der zuletzt im Notenblatt angetippten Note starten">↳ Ab gewählter Note</button>
+        <button id="btn-practice-prev" class="btn-small" title="Eine Note zurück">⏮ Zurück</button>
+        <button id="btn-practice-skip" class="btn-small" title="Aktuelle Note überspringen">⏭ Weiter</button>
+        <button id="btn-practice-reset" class="btn-small" title="Farbmarkierungen löschen">↺ Farben löschen</button>
+      </div>
+      <div id="practice-progress" style="font-size:0.86rem;font-weight:700;color:#334155;">Bereit</div>
+    </div>
+
+    <div id="practice-summary"></div>
+
+    <!-- Einstellungen (kompakt) -->
+    <div class="mic-settings">
+      <label>
+        Toleranz:
+        <select id="tol-select">
+          <option value="8">±8 Cent (streng)</option>
+          <option value="12" selected>±12 Cent (normal)</option>
+          <option value="20">±20 Cent (locker)</option>
+        </select>
+      </label>
+      <label>
+        Stimmung:
+        <select id="tuning-select">
+          <option value="equal">Gleichstufig (Klavier)</option>
+          <option value="just">Reine Intervalle (Geige)</option>
+        </select>
+      </label>
+      <label>
+        Vibrato-Glättung:
+        <select id="smooth-select">
+          <option value="1">Aus</option>
+          <option value="6" selected>Mittel</option>
+          <option value="12">Stark</option>
+        </select>
+      </label>
+      <label>
+        Haltezeit:
+        <select id="hold-select">
+          <option value="250">Kurz (0,25 s)</option>
+          <option value="450" selected>Normal (0,45 s)</option>
+          <option value="700">Ruhig (0,7 s)</option>
+        </select>
+      </label>
+      <label>
+        Empfindlichkeit:
+        <select id="sens-select">
+          <option value="quiet">Leiser Raum</option>
+          <option value="normal" selected>Normal</option>
+          <option value="noisy">Lautere Umgebung</option>
+        </select>
+      </label>
+      <label style="cursor:pointer;">
+        <input type="checkbox" id="strict-check" />
+        Erst weiter bei grün
+      </label>
+    </div>
+
+    <div id="mic-status">
+      100 % lokal auf deinem Gerät – kein Ton wird hochgeladen. (Tipp: Beim Vorspielen über Lautsprecher kurz pausieren oder Kopfhörer nutzen.)
+    </div>
+  </section>
+
+  <!-- Notenblatt -->
+  <section class="card" id="paper-card">
+    <div id="empty-state" class="no-print">
+      <p style="margin:0 0 12px;font-size:1rem;"><strong>Deine Bibliothek ist gerade leer.</strong></p>
+      <div class="row" style="justify-content:center;">
+        <button id="btn-empty-new" class="btn-primary">➕ Neues Stück anlegen</button>
+        <button id="btn-empty-open">📂 .abc Datei öffnen</button>
+        <button id="btn-empty-restore">↩ Demos wiederherstellen</button>
+      </div>
+    </div>
+    <div id="paper"></div>
+    <div id="warnings" class="no-print"></div>
+    <div class="print-footer">Erstellt mit Geigen-Übe-Studio</div>
+  </section>
+
+  <!-- Vorspiel-Leiste -->
+  <section class="card no-print">
+    <div class="row-between tempo-controls">
+      <div class="row">
+        <span class="section-label" style="margin:0;">Vorspielen &amp; Tempo</span>
+        <label for="bpm-input" style="font-size:0.88rem;">BPM:</label>
+        <input id="bpm-input" type="number" min="25" max="240" value="72" />
+        <button id="btn-bpm-apply" class="btn-small">Setzen</button>
+      </div>
+      <div class="row">
+        <label for="instrument-select" style="font-size:0.88rem;">Klang:</label>
+        <select id="instrument-select" aria-label="Wiedergabe-Klang wählen">
+          <option value="40">Geige (Violine)</option>
+          <option value="0">Klavier</option>
+        </select>
+      </div>
+    </div>
+    <div id="audio"></div>
+    <div id="audio-status">
+      Tipp: Im Player kannst du zusätzlich per <strong>Loop</strong> wiederholen und per <strong>Prozent-Regler</strong> langsamer oder schneller stellen.
+    </div>
+  </section>
+
+  <!-- Geigen-Werkzeugleiste -->
+  <section class="card no-print">
+    <div id="selection-info">
+      Tippe im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen direkt einzufügen (oder ab dieser Note zu üben).
+    </div>
+
+    <div class="row">
+      <div class="tool-group" aria-label="Fingersätze">
+        <span class="section-label" style="width:100%;margin-bottom:2px;">Fingersatz</span>
+        <button class="btn-tool" data-action="finger" data-value="0" title="Leere Saite">0</button>
+        <button class="btn-tool" data-action="finger" data-value="1" title="1. Finger">1</button>
+        <button class="btn-tool" data-action="finger" data-value="2" title="2. Finger">2</button>
+        <button class="btn-tool" data-action="finger" data-value="3" title="3. Finger">3</button>
+        <button class="btn-tool" data-action="finger" data-value="4" title="4. Finger">4</button>
+      </div>
+
+      <div class="tool-group" aria-label="Stricharten">
+        <span class="section-label" style="width:100%;margin-bottom:2px;">Bogenstrich</span>
+        <button class="btn-tool" data-action="bow" data-value="downbow" title="Abstrich">∏</button>
+        <button class="btn-tool" data-action="bow" data-value="upbow" title="Aufstrich">V</button>
+      </div>
+
+      <div class="tool-group" aria-label="Artikulation">
+        <span class="section-label" style="width:100%;margin-bottom:2px;">Ausdruck</span>
+        <button class="btn-tool" data-action="staccato" title="Staccato">·</button>
+        <button class="btn-tool" data-action="dec" data-value="tenuto" title="Tenuto (breit halten)">–</button>
+        <button class="btn-tool" data-action="dec" data-value="accent" title="Akzent">&gt;</button>
+        <button class="btn-tool" data-action="dec" data-value="fermata" title="Fermate">𝄐</button>
+      </div>
+
+      <div class="tool-group" aria-label="Bindebogen">
+        <span class="section-label" style="width:100%;margin-bottom:2px;">Bindebogen</span>
+        <button class="btn-tool" data-action="slur-start" title="Bindebogen hier beginnen">(</button>
+        <button class="btn-tool" data-action="slur-end" title="Bindebogen hier beenden">)</button>
+      </div>
+
+      <div class="tool-group" aria-label="Aufräumen">
+        <span class="section-label" style="width:100%;margin-bottom:2px;">Entfernen</span>
+        <button class="btn-small" data-action="clear-markings" title="Zusatzzeichen an dieser Note entfernen">🧹 Note leeren</button>
+        <button class="btn-small" id="btn-clear-body" title="Alle Notenzeilen im aktuellen Stück löschen">🧼 Blatt leeren</button>
+      </div>
+    </div>
+
+    <div class="note-input-wrap">
+      <input id="note-text" type="text" placeholder="Hinweis (z. B. III. Lage, G-Saite, tiefes h!)" style="flex:1;min-width:210px;" />
+      <select id="note-pos" aria-label="Position des Hinweises">
+        <option value="^">über Note</option>
+        <option value="_">unter Note</option>
+      </select>
+      <button id="btn-add-note-text" class="btn-small">📝 Hinweis setzen</button>
+    </div>
+  </section>
+
+  <!-- KI-Schnittstelle & ABC-Quelltext -->
+  <section class="card no-print">
+    <details id="editor-details">
+      <summary>🤖 KI-Schnittstelle &amp; ABC-Notentext</summary>
+
+      <div class="row" style="margin:12px 0 8px;">
+        <button id="btn-copy-ai" class="btn-blue">📋 Für KI kopieren (mit Anleitung)</button>
+        <button id="btn-toggle-ai-paste" class="btn-blue">📥 Von KI einfügen</button>
+      </div>
+
+      <div id="ai-paste-box">
+        <div style="font-size:0.86rem;color:#1e40af;font-weight:600;">
+          Füge hier die komplette Antwort aus deinem KI-Chat ein – die App filtert die Noten automatisch heraus:
+        </div>
+        <textarea id="ai-paste-input" placeholder="Antwort der KI hier einfügen ..."></textarea>
+        <div class="row">
+          <button id="btn-apply-ai" class="btn-primary btn-small">Übernehmen</button>
+          <button id="btn-cancel-ai" class="btn-small">Abbrechen</button>
+        </div>
+      </div>
+
+      <label for="abc-input" class="section-label" style="display:block;margin-top:10px;">
+        ABC-Quelltext (Änderungen erscheinen sofort oben im Notenblatt)
+      </label>
+      <textarea id="abc-input" spellcheck="false"></textarea>
+    </details>
+  </section>
+
+  <!-- Kurzanleitung -->
+  <section class="card no-print">
+    <details>
+      <summary>ℹ️ Kurzanleitung (Intonation, Intervalle, ABC, KI &amp; PDF)</summary>
+      <div class="help-text">
+        <ul>
+          <li><strong>Gleichstufig vs. Reine Intervalle:</strong> <em>Gleichstufig</em> prüft wie ein Klavier/Stimmgerät. <em>Reine Intervalle</em> prüft den Abstand zum <strong>vorherigen Zielton</strong> (z. B. reine Quinte 3:2, große Terz 5:4 – für Geigen-Intonation besonders hilfreich!).</li>
+          <li><strong>Wiederholte Töne:</strong> Kommt derselbe Ton zweimal hintereinander vor (z. B. <code>F F</code>), warte einfach ganz kurz zwischen beiden Bogenstrichen, damit die App den neuen Strich sauber erkennt.</li>
+          <li><strong>Vibrato:</strong> Wenn die Nadel durch starkes Vibrato zittert, stelle <em>Vibrato-Glättung</em> auf <strong>Stark</strong>.</li>
+          <li><strong>Notenlängen in ABC:</strong> Bei <code>L:1/4</code> ist <code>D</code> Viertel, <code>D2</code> Halbe, <code>D4</code> Ganze, <code>D3/2 E/2</code> punktierte Viertel + Achtel, <code>z</code> Pause.</li>
+          <li><strong>Geigen-Lage in ABC:</strong> tiefe G-Saite = <code>G,</code> · D-Saite = <code>D</code> · A-Saite = <code>A</code> · E-Saite = <code>e</code>.</li>
+          <li><strong>PDF speichern:</strong> Beim Drucken werden Bedienfelder und farbige Übemarkierungen automatisch ausgeblendet.</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <button id="btn-restore-demos" class="btn-small">↩ Demo-Beispiele wieder zur Bibliothek hinzufügen</button>
+        </div>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script>
+(() => {
+  const OLD_SINGLE_KEY = "geigen_uebe_studio_v1_abc";
+  const LIBRARY_KEY = "geigen_uebe_studio_v1_library";
+  const ACTIVE_KEY = "geigen_uebe_studio_v1_active";
+  const INIT_KEY = "geigen_uebe_studio_v1_initialized";
+  const PREFS_KEY = "geigen_uebe_studio_v2_prefs";
+  const SOUNDFONT_URL = "https://paulrosen.github.io/midi-js-soundfonts/abcjs/";
+
+  const DEFAULT_DEMOS = [
+    {
+      id: "demo_scale",
+      abc: `X:1
+T:D-Dur Tonleiter & punktierte Rhythmen
+C:Übungsbeispiel (1. Lage)
+M:4/4
+L:1/4
+Q:1/4=72
+%%MIDI program 40
+K:D
+!downbow!!0!D !1!E !2!F !3!G | !upbow!!0!A !1!B !2!c !3!d |
+!downbow!"^Punktierte Rhythmen" !3!d3/2 !2!c/2 !1!B2 | !upbow!(!0!A3/2 !3!G/2) !2!F2 |
+!downbow!!1!E2 !2!F !3!G | !upbow!!1!E2 !0!D2 | !downbow!!0!D4 |]`
+    },
+    {
+      id: "demo_ode",
+      abc: `X:1
+T:Ode an die Freude (Ausschnitt)
+C:L. v. Beethoven (D-Dur, 1. Lage)
+M:4/4
+L:1/4
+Q:1/4=96
+%%MIDI program 40
+K:D
+!downbow!!2!F !2!F !3!G !0!A | !0!A !3!G !2!F !1!E | !0!D !0!D !1!E !2!F | !2!F3/2 !1!E/2 !1!E2 |
+!downbow!!2!F !2!F !3!G !0!A | !0!A !3!G !2!F !1!E | !0!D !0!D !1!E !2!F | !1!E3/2 !0!D/2 !0!D2 |]`
+    }
+  ];
+
+  // Deutsche Tonnamen
+  const DE_NOTES = ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"];
+  const INTERVAL_NAMES = [
+    "Prime", "kl. Sekunde", "gr. Sekunde", "kl. Terz", "gr. Terz",
+    "reine Quarte", "Tritonus", "reine Quinte", "kl. Sexte", "gr. Sexte",
+    "kl. Septime", "gr. Septime", "Oktave"
+  ];
+  const JUST_RATIOS = [
+    1, 16 / 15, 9 / 8, 6 / 5, 5 / 4,
+    4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3,
+    9 / 5, 15 / 8, 2
+  ];
+
+  // DOM-Elemente
+  const projectSelect = document.getElementById("project-select");
+  const btnNewProject = document.getElementById("btn-new-project");
+  const btnDeleteProject = document.getElementById("btn-delete-project");
+  const deleteConfirmBar = document.getElementById("delete-confirm-bar");
+  const deleteConfirmText = document.getElementById("delete-confirm-text");
+  const btnConfirmDelete = document.getElementById("btn-confirm-delete");
+  const btnCancelDelete = document.getElementById("btn-cancel-delete");
+  const emptyState = document.getElementById("empty-state");
+  const paperEl = document.getElementById("paper");
+  const abcInput = document.getElementById("abc-input");
+  const statusEl = document.getElementById("status");
+  const audioStatusEl = document.getElementById("audio-status");
+  const warningsEl = document.getElementById("warnings");
+  const selectionInfo = document.getElementById("selection-info");
+  const bpmInput = document.getElementById("bpm-input");
+  const instrumentSelect = document.getElementById("instrument-select");
+  const btnUndo = document.getElementById("btn-undo");
+  const btnRedo = document.getElementById("btn-redo");
+  const btnSaveFile = document.getElementById("btn-save-file");
+  const btnPdf = document.getElementById("btn-pdf");
+  const btnCopyAi = document.getElementById("btn-copy-ai");
+  const btnClearBody = document.getElementById("btn-clear-body");
+  const noteTextInput = document.getElementById("note-text");
+  const notePosSelect = document.getElementById("note-pos");
+  const aiPasteBox = document.getElementById("ai-paste-box");
+  const aiPasteInput = document.getElementById("ai-paste-input");
+  const fileOpenInput = document.getElementById("file-open");
+
+  // Mikrofon / Intonations-Elemente
+  const btnMicToggle = document.getElementById("btn-mic-toggle");
+  const tabPractice = document.getElementById("tab-practice");
+  const tabTuner = document.getElementById("tab-tuner");
+  const refA4Preset = document.getElementById("ref-a4-preset");
+  const refA4Custom = document.getElementById("ref-a4-custom");
+  const tolSelect = document.getElementById("tol-select");
+  const tuningSelect = document.getElementById("tuning-select");
+  const smoothSelect = document.getElementById("smooth-select");
+  const holdSelect = document.getElementById("hold-select");
+  const sensSelect = document.getElementById("sens-select");
+  const strictCheck = document.getElementById("strict-check");
+
+  const boxTarget = document.getElementById("box-target");
+  const boxInterval = document.getElementById("box-interval");
+  const boxPlayed = document.getElementById("box-played");
+  const targetNoteDisplay = document.getElementById("target-note-display");
+  const targetSubDisplay = document.getElementById("target-sub-display");
+  const intervalDisplay = document.getElementById("interval-display");
+  const intervalSubDisplay = document.getElementById("interval-sub-display");
+  const playedNoteDisplay = document.getElementById("played-note-display");
+  const playedHzDisplay = document.getElementById("played-hz-display");
+  const zoneWarn = document.getElementById("zone-warn");
+  const zoneOk = document.getElementById("zone-ok");
+  const centNeedle = document.getElementById("cent-needle");
+  const centReadout = document.getElementById("cent-readout");
+  const centHint = document.getElementById("cent-hint");
+  const holdTrack = document.getElementById("hold-track");
+  const holdFill = document.getElementById("hold-fill");
+  const practiceControls = document.getElementById("practice-controls");
+  const practiceProgress = document.getElementById("practice-progress");
+  const practiceSummary = document.getElementById("practice-summary");
+  const micStatus = document.getElementById("mic-status");
+
+  // App-Status
+  let library = [];
+  let activeId = null;
+  let currentVisualObj = null;
+  let synthControl = null;
+  let selectedElem = null;
+  let renderTimer = null;
+  let statusTimer = null;
+  let undoStack = [];
+  let redoStack = [];
+  let lastCommittedAbc = "";
+  let audioLoadVersion = 0;
+
+  // Mikrofon- & Übestatus
+  let practiceMode = "practice"; // "practice" | "tuner"
+  let targetNotes = [];
+  let practiceIdx = 0;
+  let practiceActive = false;
+  let needsRebow = false;
+  let silenceMs = 0;
+  let holdMs = 0;
+  let holdCentsSamples = [];
+  let lastFrameTime = 0;
+
+  let micRunning = false;
+  let micStream = null;
+  let micAudioCtx = null;
+  let micAnalyser = null;
+  let micBuffer = null;
+  let pitchDetector = null;
+  let micRafId = null;
+  let freqHistory = [];
+  let lastTunerMidi = null;
+
+  // Storage-Hilfen
+  function safeGet(key) { try { return localStorage.getItem(key); } catch (_) { return null; } }
+  function safeSet(key, val) { try { localStorage.setItem(key, val); } catch (_) {} }
+
+  function savePrefs() {
+    safeSet(PREFS_KEY, JSON.stringify({
+      refPreset: refA4Preset.value,
+      refCustom: refA4Custom.value,
+      tol: tolSelect.value,
+      tuning: tuningSelect.value,
+      smooth: smoothSelect.value,
+      hold: holdSelect.value,
+      sens: sensSelect.value,
+      strict: strictCheck.checked
+    }));
+  }
+
+  function loadPrefs() {
+    try {
+      const p = JSON.parse(safeGet(PREFS_KEY) || "null");
+      if (!p) return;
+      if (p.refPreset) refA4Preset.value = p.refPreset;
+      if (p.refCustom) refA4Custom.value = p.refCustom;
+      if (p.tol) tolSelect.value = p.tol;
+      if (p.tuning) tuningSelect.value = p.tuning;
+      if (p.smooth) smoothSelect.value = p.smooth;
+      if (p.hold) holdSelect.value = p.hold;
+      if (p.sens) sensSelect.value = p.sens;
+      if (typeof p.strict === "boolean") strictCheck.checked = p.strict;
+      refA4Custom.classList.toggle("hidden", refA4Preset.value !== "custom");
+    } catch (_) {}
+  }
+
+  function getRefA4() {
+    if (refA4Preset.value === "custom") {
+      const v = parseFloat(refA4Custom.value);
+      return Number.isFinite(v) && v >= 415 && v <= 460 ? v : 440;
+    }
+    return parseFloat(refA4Preset.value) || 440;
+  }
+
+  function getTolerance() {
+    return parseInt(tolSelect.value, 10) || 12;
+  }
+
+  function updateCentZones() {
+    const tol = getTolerance();
+    const okWidth = Math.min(100, tol * 2);
+    const warnWidth = Math.min(100, tol * 4);
+    zoneOk.style.left = `${(100 - okWidth) / 2}%`;
+    zoneOk.style.width = `${okWidth}%`;
+    zoneWarn.style.left = `${(100 - warnWidth) / 2}%`;
+    zoneWarn.style.width = `${warnWidth}%`;
+  }
+
+  // Musik-Theorie-Hilfen
+  function midiToFreq(midi, refA4) {
+    return refA4 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function midiToGermanLabel(midi) {
+    const pc = ((midi % 12) + 12) % 12;
+    const sciOct = Math.floor(midi / 12) - 1;
+    const name = DE_NOTES[pc];
+    let helm;
+    if (sciOct >= 4) {
+      helm = name.toLowerCase() + "'".repeat(sciOct - 3);
+    } else if (sciOct === 3) {
+      helm = name.toLowerCase();
+    } else {
+      helm = name + ",".repeat(Math.max(0, 2 - sciOct));
+    }
+    return `${helm}`;
+  }
+
+  function midiToSciLabel(midi) {
+    const pc = ((midi % 12) + 12) % 12;
+    const sciOct = Math.floor(midi / 12) - 1;
+    const intl = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"][pc];
+    return `${intl}${sciOct}`;
+  }
+
+  function suggestedString(midi) {
+    if (midi < 55) return "unter G-Saite";
+    if (midi < 62) return "z. B. G-Saite";
+    if (midi < 69) return "z. B. D-Saite";
+    if (midi < 76) return "z. B. A-Saite";
+    return "z. B. E-Saite";
+  }
+
+  function getIntervalName(fromMidi, toMidi) {
+    if (fromMidi === null || fromMidi === undefined) return { text: "Startton", arrow: "•" };
+    const diff = toMidi - fromMidi;
+    const abs = Math.abs(diff);
+    const arrow = diff > 0 ? "↑" : diff < 0 ? "↓" : "→";
+    if (abs === 0) return { text: "gleicher Ton", arrow: "→" };
+    if (abs <= 12) return { text: `${arrow} ${INTERVAL_NAMES[abs]}`, arrow };
+    const octs = Math.floor(abs / 12);
+    const rem = abs % 12;
+    if (rem === 0) return { text: `${arrow} ${octs} Oktaven`, arrow };
+    return { text: `${arrow} ${octs} Okt. + ${INTERVAL_NAMES[rem]}`, arrow };
+  }
+
+  function getTargetFreq(noteObj, prevNoteObj) {
+    const refA4 = getRefA4();
+    const equalFreq = midiToFreq(noteObj.midi, refA4);
+    if (tuningSelect.value !== "just" || !prevNoteObj) {
+      return { freq: equalFreq, diffVsEqualCents: 0 };
+    }
+    const diff = noteObj.midi - prevNoteObj.midi;
+    const abs = Math.abs(diff);
+    const octs = Math.floor(abs / 12);
+    const rem = abs % 12;
+    const ratio = Math.pow(2, octs) * JUST_RATIOS[rem];
+    const prevFreq = midiToFreq(prevNoteObj.midi, refA4);
+    const justFreq = diff >= 0 ? prevFreq * ratio : prevFreq / ratio;
+    const diffVsEqual = 1200 * Math.log2(justFreq / equalFreq);
+    return { freq: justFreq, diffVsEqualCents: diffVsEqual };
+  }
+
+  function median(arr) {
+    if (!arr.length) return 0;
+    const s = [...arr].sort((a, b) => a - b);
+    const mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+
+  // Zielnoten aus abcjs visualObj extrahieren
+  function buildTargetNotes(visualObj) {
+    if (!visualObj) return [];
+    try {
+      visualObj.setTiming(0, 0);
+    } catch (_) {
+      try { visualObj.setTiming(); } catch (__) {}
+    }
+    const timings = Array.isArray(visualObj.noteTimings) ? visualObj.noteTimings : [];
+    const notes = [];
+    for (const ev of timings) {
+      if (!ev || ev.type !== "event") continue;
+      if (typeof ev.startChar !== "number") continue;
+      const el = typeof visualObj.getElementFromChar === "function"
+        ? visualObj.getElementFromChar(ev.startChar)
+        : null;
+      const mp = (el && Array.isArray(el.midiPitches) && el.midiPitches.length)
+        ? el.midiPitches
+        : (Array.isArray(ev.midiPitches) && ev.midiPitches.length ? ev.midiPitches : null);
+      if (!mp || typeof mp[0].pitch !== "number") continue;
+      if (el && (el.rest || (el.el_type && el.el_type !== "note"))) continue;
+      notes.push({
+        midi: mp[0].pitch,
+        startChar: ev.startChar,
+        endChar: ev.endChar,
+        measureNumber: typeof ev.measureNumber === "number" ? ev.measureNumber + 1 : 1,
+        elements: ev.elements || [],
+        status: null,
+        avgCents: null
+      });
+    }
+    return notes;
+  }
+
+  function applyNoteColorClass(noteObj, clsName) {
+    if (!noteObj || !Array.isArray(noteObj.elements)) return;
+    const all = ["practice-active", "practice-ok", "practice-warn", "practice-bad"];
+    noteObj.elements.forEach((group) => {
+      if (Array.isArray(group)) {
+        group.forEach((el) => {
+          all.forEach((c) => el.classList.remove(c));
+          if (clsName) el.classList.add(clsName);
+        });
+      }
+    });
+  }
+
+  function clearAllPracticeColors() {
+    document.querySelectorAll("#paper .practice-active, #paper .practice-ok, #paper .practice-warn, #paper .practice-bad")
+      .forEach((el) => {
+        el.classList.remove("practice-active", "practice-ok", "practice-warn", "practice-bad");
+      });
+    targetNotes.forEach((n) => {
+      n.status = null;
+      n.avgCents = null;
+    });
+    practiceSummary.classList.remove("visible");
+  }
+
+  function scrollNoteIntoView(noteObj) {
+    if (!noteObj || !Array.isArray(noteObj.elements)) return;
+    for (const group of noteObj.elements) {
+      if (Array.isArray(group) && group[0] && typeof group[0].scrollIntoView === "function") {
+        try {
+          group[0].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+        } catch (_) {}
+        return;
+      }
+    }
+  }
+
+  function updatePracticeUiDisplay() {
+    boxTarget.className = "meter-box";
+    boxInterval.className = "meter-box";
+
+    if (practiceMode === "tuner") {
+      holdTrack.classList.add("hidden");
+      practiceControls.classList.add("hidden");
+      targetNoteDisplay.textContent = "Stimmgerät";
+      targetSubDisplay.textContent = `a' = ${getRefA4()} Hz (G–D–A–E)`;
+      intervalSubDisplay.textContent = "Wechsel zum vorherigen Ton";
+      return;
+    }
+
+    holdTrack.classList.remove("hidden");
+    practiceControls.classList.remove("hidden");
+
+    if (!targetNotes.length) {
+      targetNoteDisplay.textContent = "–";
+      targetSubDisplay.textContent = "Keine Noten im Stück";
+      intervalDisplay.textContent = "–";
+      intervalSubDisplay.textContent = "–";
+      practiceProgress.textContent = "Keine Noten";
+      return;
+    }
+
+    if (!practiceActive) {
+      targetNoteDisplay.textContent = midiToGermanLabel(targetNotes[0].midi);
+      targetSubDisplay.textContent = `${targetNotes.length} Noten bereit – auf „▶ Von vorn üben“ tippen`;
+      intervalDisplay.textContent = "–";
+      intervalSubDisplay.textContent = "Abstand zur vorherigen Note";
+      practiceProgress.textContent = `Bereit (${targetNotes.length} Noten)`;
+      return;
+    }
+
+    if (practiceIdx >= targetNotes.length) {
+      showPracticeSummary();
+      return;
+    }
+
+    const curr = targetNotes[practiceIdx];
+    const prev = practiceIdx > 0 ? targetNotes[practiceIdx - 1] : null;
+    const targetInfo = getTargetFreq(curr, prev);
+    const iv = getIntervalName(prev ? prev.midi : null, curr.midi);
+
+    targetNoteDisplay.textContent = midiToGermanLabel(curr.midi);
+    targetSubDisplay.textContent =
+      `Takt ${curr.measureNumber} · ${midiToSciLabel(curr.midi)} · ${Math.round(targetInfo.freq * 10) / 10} Hz · ${suggestedString(curr.midi)}`;
+
+    intervalDisplay.textContent = iv.text;
+    if (tuningSelect.value === "just" && prev) {
+      const d = Math.round(targetInfo.diffVsEqualCents * 10) / 10;
+      intervalSubDisplay.textContent = `Rein (${d >= 0 ? "+" : ""}${d} ct vs. Klavier)`;
+    } else if (prev) {
+      intervalSubDisplay.textContent = `${midiToGermanLabel(prev.midi)} → ${midiToGermanLabel(curr.midi)}`;
+    } else {
+      intervalSubDisplay.textContent = "Erste Note";
+    }
+
+    practiceProgress.textContent = `Note ${practiceIdx + 1} / ${targetNotes.length}`;
+  }
+
+  function showPracticeSummary() {
+    practiceActive = false;
+    holdFill.style.width = "0%";
+    const rated = targetNotes.filter((n) => n.status !== null);
+    const okCount = rated.filter((n) => n.status === "ok").length;
+    const warnCount = rated.filter((n) => n.status === "warn").length;
+    const badCount = rated.filter((n) => n.status === "bad").length;
+
+    if (!rated.length) {
+      practiceSummary.innerHTML = "<strong>Durchgang beendet.</strong> Es wurden keine Noten bewertet.";
+      practiceSummary.classList.add("visible");
+      return;
+    }
+
+    const pct = Math.round((okCount / rated.length) * 100);
+    const avgAbs = Math.round(
+      (rated.reduce((s, n) => s + Math.abs(n.avgCents || 0), 0) / rated.length) * 10
+    ) / 10;
+
+    let worst = rated[0];
+    rated.forEach((n) => {
+      if (Math.abs(n.avgCents || 0) > Math.abs(worst.avgCents || 0)) worst = n;
+    });
+
+    const wCents = Math.round(worst.avgCents || 0);
+    practiceSummary.innerHTML =
+      `<strong>🎉 Durchgang fertig!</strong> ` +
+      `🟢 ${okCount} sauber · 🟡 ${warnCount} leicht daneben · 🔴 ${badCount} daneben (${pct} % sauber). ` +
+      `<br>Durchschnittliche Abweichung: <strong>${avgAbs} Cent</strong>. ` +
+      `Größter Ausreißer: <strong>Takt ${worst.measureNumber} (${midiToGermanLabel(worst.midi)}, ${wCents >= 0 ? "+" : ""}${wCents} Cent)</strong>.`;
+    practiceSummary.classList.add("visible");
+    targetNoteDisplay.textContent = "✔ Fertig";
+    targetSubDisplay.textContent = `${pct} % sauber`;
+    practiceProgress.textContent = `Fertig (${okCount}/${rated.length} sauber)`;
+  }
+
+  function startPracticeAt(idx = 0) {
+    if (!targetNotes.length) {
+      showStatus("Keine Noten zum Prüfen vorhanden.", "info", 2500);
+      return;
+    }
+    clearAllPracticeColors();
+    practiceIdx = Math.max(0, Math.min(idx, targetNotes.length - 1));
+    practiceActive = true;
+    needsRebow = false;
+    silenceMs = 0;
+    holdMs = 0;
+    holdCentsSamples = [];
+    holdFill.style.width = "0%";
+    practiceSummary.classList.remove("visible");
+
+    applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
+    scrollNoteIntoView(targetNotes[practiceIdx]);
+    updatePracticeUiDisplay();
+
+    if (!micRunning) {
+      startMicrophone();
+    }
+  }
+
+  function setMode(mode) {
+    practiceMode = mode;
+    tabPractice.classList.toggle("active", mode === "practice");
+    tabPractice.setAttribute("aria-selected", mode === "practice" ? "true" : "false");
+    tabTuner.classList.toggle("active", mode === "tuner");
+    tabTuner.setAttribute("aria-selected", mode === "tuner" ? "true" : "false");
+    holdFill.style.width = "0%";
+    lastTunerMidi = null;
+    updatePracticeUiDisplay();
+  }
+
+  function getRmsThreshold() {
+    if (sensSelect.value === "quiet") return 0.004;
+    if (sensSelect.value === "noisy") return 0.015;
+    return 0.008;
+  }
+
+  function updateCentMeter(cents, hintText, stateClass) {
+    const clamped = Math.max(-50, Math.min(50, cents));
+    centNeedle.style.left = `${50 + clamped}%`;
+    centNeedle.classList.add("active");
+    const rounded = Math.round(cents * 10) / 10;
+    centReadout.textContent = `${rounded >= 0 ? "+" : ""}${rounded} Cent`;
+    centHint.textContent = hintText;
+    centHint.className = "cent-hint" + (stateClass ? " " + stateClass : "");
+    boxPlayed.className = "meter-box" + (stateClass ? " state-" + stateClass : "");
+  }
+
+  function clearLiveMeter(msg) {
+    centNeedle.classList.remove("active");
+    playedNoteDisplay.textContent = "–";
+    playedHzDisplay.textContent = micRunning ? "Warte auf Ton …" : "Mikrofon aus";
+    boxPlayed.className = "meter-box";
+    if (msg !== undefined) {
+      centHint.textContent = msg;
+      centHint.className = "cent-hint";
+    }
+  }
+
+  function classifyCents(cents) {
+    const tol = getTolerance();
+    const abs = Math.abs(cents);
+    if (abs <= tol) return { cls: "ok", text: "✔ Sauber getroffen!" };
+    const dir = cents < 0 ? "↑ höher greifen (zu tief)" : "↓ tiefer greifen (zu hoch)";
+    if (abs <= tol * 2) return { cls: "warn", text: `Leicht daneben – ${dir}` };
+    return { cls: "bad", text: `Deutlich daneben – ${dir}` };
+  }
+
+  function processAudioFrame() {
+    if (!micRunning || !micAnalyser || !pitchDetector) return;
+
+    const now = performance.now();
+    const dt = lastFrameTime ? Math.min(120, now - lastFrameTime) : 16;
+    lastFrameTime = now;
+
+    micAnalyser.getFloatTimeDomainData(micBuffer);
+
+    let sumSq = 0;
+    for (let i = 0; i < micBuffer.length; i++) sumSq += micBuffer[i] * micBuffer[i];
+    const rms = Math.sqrt(sumSq / micBuffer.length);
+    const minRms = getRmsThreshold();
+
+    let pitch = 0;
+    let clarity = 0;
+    if (rms >= minRms) {
+      const res = pitchDetector.findPitch(micBuffer, micAudioCtx.sampleRate);
+      pitch = res[0];
+      clarity = res[1];
+    }
+
+    const valid = rms >= minRms && clarity >= 0.84 && pitch >= 175 && pitch <= 2650;
+
+    if (!valid) {
+      silenceMs += dt;
+      if (silenceMs >= 130 && needsRebow) {
+        needsRebow = false;
+      }
+      if (silenceMs >= 260) {
+        freqHistory = [];
+        holdMs = Math.max(0, holdMs - dt * 1.5);
+        const holdTarget = parseInt(holdSelect.value, 10) || 450;
+        holdFill.style.width = `${Math.min(100, (holdMs / holdTarget) * 100)}%`;
+        clearLiveMeter(
+          needsRebow
+            ? "Gut! Bitte für den nächsten gleichen Ton neu anstreichen."
+            : (practiceActive && practiceMode === "practice" ? "Spiele den blau markierten Ton." : "Spiele einen ruhigen Ton auf deiner Geige.")
+        );
+      }
+      micRafId = requestAnimationFrame(processAudioFrame);
+      return;
+    }
+
+    silenceMs = 0;
+    const smoothLen = parseInt(smoothSelect.value, 10) || 1;
+    freqHistory.push(pitch);
+    if (freqHistory.length > smoothLen) freqHistory.shift();
+    const smoothedFreq = median(freqHistory);
+
+    const refA4 = getRefA4();
+    const detectedMidiFloat = 69 + 12 * Math.log2(smoothedFreq / refA4);
+    const detectedMidi = Math.round(detectedMidiFloat);
+
+    playedNoteDisplay.textContent = midiToGermanLabel(detectedMidi);
+    playedHzDisplay.textContent = `${smoothedFreq.toFixed(1)} Hz · ${midiToSciLabel(detectedMidi)}`;
+
+    if (practiceMode === "tuner" || !practiceActive || practiceIdx >= targetNotes.length) {
+      const cents = (detectedMidiFloat - detectedMidi) * 100;
+      const evalRes = classifyCents(cents);
+      updateCentMeter(cents, evalRes.text, evalRes.cls);
+      if (lastTunerMidi !== null && lastTunerMidi !== detectedMidi) {
+        const iv = getIntervalName(lastTunerMidi, detectedMidi);
+        intervalDisplay.textContent = iv.text;
+        intervalSubDisplay.textContent = `${midiToGermanLabel(lastTunerMidi)} → ${midiToGermanLabel(detectedMidi)}`;
+      }
+      lastTunerMidi = detectedMidi;
+      micRafId = requestAnimationFrame(processAudioFrame);
+      return;
+    }
+
+    // Ton-für-Ton-Modus gegen Zielnote prüfen
+    const target = targetNotes[practiceIdx];
+    const prev = practiceIdx > 0 ? targetNotes[practiceIdx - 1] : null;
+    const tInfo = getTargetFreq(target, prev);
+    const centsToTarget = 1200 * Math.log2(smoothedFreq / tInfo.freq);
+    const holdTargetMs = parseInt(holdSelect.value, 10) || 450;
+    const tol = getTolerance();
+
+    if (needsRebow) {
+      if (Math.abs(centsToTarget) > 85) {
+        needsRebow = false;
+      } else {
+        updateCentMeter(centsToTarget, "Gleicher Ton folgt – bitte kurz absetzen und neu anstreichen (oder ⏭ Weiter).", "ok");
+        holdFill.style.width = "0%";
+        micRafId = requestAnimationFrame(processAudioFrame);
+        return;
+      }
+    }
+
+    if (Math.abs(centsToTarget) <= 65) {
+      const evalRes = classifyCents(centsToTarget);
+      updateCentMeter(centsToTarget, evalRes.text, evalRes.cls);
+
+      const allowAdvance = !strictCheck.checked || Math.abs(centsToTarget) <= tol;
+      if (allowAdvance) {
+        holdMs += dt;
+        holdCentsSamples.push(centsToTarget);
+      } else {
+        holdMs = Math.max(0, holdMs - dt * 0.6);
+      }
+
+      holdFill.style.width = `${Math.min(100, (holdMs / holdTargetMs) * 100)}%`;
+
+      if (holdMs >= holdTargetMs) {
+        const avg = holdCentsSamples.length
+          ? holdCentsSamples.reduce((a, b) => a + b, 0) / holdCentsSamples.length
+          : centsToTarget;
+        const absAvg = Math.abs(avg);
+        const status = absAvg <= tol ? "ok" : absAvg <= tol * 2 ? "warn" : "bad";
+        target.status = status;
+        target.avgCents = avg;
+        applyNoteColorClass(target, `practice-${status}`);
+
+        const finishedMidi = target.midi;
+        practiceIdx++;
+        holdMs = 0;
+        holdCentsSamples = [];
+        holdFill.style.width = "0%";
+
+        if (practiceIdx < targetNotes.length) {
+          const nextNote = targetNotes[practiceIdx];
+          if (nextNote.midi === finishedMidi) {
+            needsRebow = true;
+            silenceMs = 0;
+          }
+          applyNoteColorClass(nextNote, "practice-active");
+          scrollNoteIntoView(nextNote);
+        }
+        updatePracticeUiDisplay();
+      }
+    } else {
+      // Falsche Tonhöhe / falsche Oktave
+      holdMs = Math.max(0, holdMs - dt);
+      holdFill.style.width = `${Math.min(100, (holdMs / holdTargetMs) * 100)}%`;
+      const hintDir = detectedMidiFloat < target.midi
+        ? `Zu tief: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (höher!)`
+        : `Zu hoch: du spielst ${midiToGermanLabel(detectedMidi)}, Ziel ist ${midiToGermanLabel(target.midi)} (tiefer!)`;
+      updateCentMeter(centsToTarget, hintDir, "bad");
+    }
+
+    micRafId = requestAnimationFrame(processAudioFrame);
+  }
+
+  async function startMicrophone() {
+    if (micRunning) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      micStatus.textContent =
+        "Mikrofonzugriff ist hier nicht verfügbar. Bitte öffne die App über deinen https:// GitHub-Pages-Link in Chrome.";
+      micStatus.className = "error";
+      return;
+    }
+
+    micStatus.textContent = "Lade Ton-Erkennung & frage Mikrofon-Erlaubnis an …";
+    micStatus.className = "";
+
+    try {
+      if (!pitchDetector) {
+        const mod = await import("https://esm.sh/pitchy@4");
+        const PitchDetector = mod.PitchDetector;
+        pitchDetector = PitchDetector.forFloat32Array(4096);
+      }
+
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false
+        }
+      });
+
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      micAudioCtx = new AudioCtx();
+      await micAudioCtx.resume();
+
+      const source = micAudioCtx.createMediaStreamSource(micStream);
+      micAnalyser = micAudioCtx.createAnalyser();
+      micAnalyser.fftSize = 4096;
+      micBuffer = new Float32Array(micAnalyser.fftSize);
+      source.connect(micAnalyser);
+
+      micRunning = true;
+      freqHistory = [];
+      lastFrameTime = 0;
+      silenceMs = 0;
+      btnMicToggle.textContent = "⏹ Mikrofon stoppen";
+      btnMicToggle.className = "btn-danger-solid";
+      micStatus.textContent = "Mikrofon aktiv (100 % lokal auf deinem Gerät). Tipp: Für optimale Genauigkeit ohne lauten Hintergrund spielen.";
+      micStatus.className = "";
+      processAudioFrame();
+    } catch (err) {
+      console.error("Mikrofon-Fehler:", err);
+      stopMicrophone();
+      micStatus.textContent =
+        `Mikrofon konnte nicht gestartet werden (${err && err.message ? err.message : "Zugriff verweigert"}). Bitte erlaube Chrome den Mikrofonzugriff.`;
+      micStatus.className = "error";
+    }
+  }
+
+  function stopMicrophone() {
+    micRunning = false;
+    if (micRafId) {
+      cancelAnimationFrame(micRafId);
+      micRafId = null;
+    }
+    if (micStream) {
+      micStream.getTracks().forEach((t) => t.stop());
+      micStream = null;
+    }
+    if (micAudioCtx) {
+      try { micAudioCtx.close(); } catch (_) {}
+      micAudioCtx = null;
+    }
+    micAnalyser = null;
+    micBuffer = null;
+    btnMicToggle.textContent = "🎤 Mikrofon starten";
+    btnMicToggle.className = "btn-green-solid";
+    clearLiveMeter("Mikrofon pausiert.");
+  }
+
+  // Cursor-Steuerung für das Vorspielen
+  const cursorControl = {
+    cursor: null,
+    onStart() {
+      const svg = document.querySelector("#paper svg");
+      if (!svg) return;
+      const old = svg.querySelector(".abcjs-cursor");
+      if (old) old.remove();
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("class", "abcjs-cursor");
+      line.setAttribute("x1", 0);
+      line.setAttribute("y1", 0);
+      line.setAttribute("x2", 0);
+      line.setAttribute("y2", 0);
+      svg.appendChild(line);
+      this.cursor = line;
+    },
+    removeSelection() {
+      document.querySelectorAll("#paper .abcjs-highlight").forEach((el) => {
+        el.classList.remove("abcjs-highlight");
+      });
+    },
+    onEvent(ev) {
+      if (!ev || (ev.measureStart && ev.left === null)) return;
+      this.removeSelection();
+      if (Array.isArray(ev.elements)) {
+        ev.elements.forEach((group) => {
+          if (Array.isArray(group)) {
+            group.forEach((el) => el.classList.add("abcjs-highlight"));
+          }
+        });
+      }
+      if (this.cursor && ev.left !== null && ev.left !== undefined) {
+        const x = ev.left - 2;
+        const y1 = ev.top || 0;
+        const y2 = y1 + (ev.height || 40);
+        this.cursor.setAttribute("x1", x);
+        this.cursor.setAttribute("x2", x);
+        this.cursor.setAttribute("y1", y1);
+        this.cursor.setAttribute("y2", y2);
+      }
+    },
+    onFinished() {
+      this.removeSelection();
+      if (this.cursor) {
+        this.cursor.setAttribute("x1", 0);
+        this.cursor.setAttribute("x2", 0);
+        this.cursor.setAttribute("y1", 0);
+        this.cursor.setAttribute("y2", 0);
+      }
+    }
+  };
+
+  function makeId() {
+    return "piece_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6);
+  }
+
+  function getTitleFromAbc(text) {
+    const m = String(text || "").match(/^T:\s*(.+)$/m);
+    return m && m[1].trim() ? m[1].trim() : "Unbenanntes Stück";
+  }
+
+  function makeNewPieceTemplate(num) {
+    const prog = parseInt(instrumentSelect.value, 10);
+    const midiProg = Number.isNaN(prog) ? 40 : prog;
+    return `X:1
+T:Neues Geigenstück ${num}
+M:4/4
+L:1/4
+Q:1/4=80
+%%MIDI program ${midiProg}
+K:D
+!downbow!!0!D2 !1!E2 | !upbow!!2!F2 !3!G2 |]`;
+  }
+
+  function loadLibraryState() {
+    const initialized = safeGet(INIT_KEY) === "1";
+    if (!initialized) {
+      library = DEFAULT_DEMOS.map((d) => ({ ...d }));
+      const oldSingle = safeGet(OLD_SINGLE_KEY);
+      if (oldSingle && oldSingle.trim()) {
+        const matchesDemo = library.some((d) => d.abc.trim() === oldSingle.trim());
+        if (!matchesDemo) {
+          const migrated = { id: makeId(), abc: oldSingle };
+          library.unshift(migrated);
+          activeId = migrated.id;
+        } else {
+          activeId = library[0].id;
+        }
+      } else {
+        activeId = library[0].id;
+      }
+      safeSet(INIT_KEY, "1");
+      saveLibraryState();
+      return;
+    }
+
+    try {
+      const parsed = JSON.parse(safeGet(LIBRARY_KEY) || "[]");
+      library = Array.isArray(parsed)
+        ? parsed.filter((item) => item && typeof item.id === "string" && typeof item.abc === "string")
+        : [];
+    } catch (_) {
+      library = [];
+    }
+
+    const storedActive = safeGet(ACTIVE_KEY);
+    if (storedActive && library.some((p) => p.id === storedActive)) {
+      activeId = storedActive;
+    } else {
+      activeId = library.length ? library[0].id : null;
+    }
+  }
+
+  function saveLibraryState() {
+    safeSet(LIBRARY_KEY, JSON.stringify(library));
+    if (activeId) {
+      safeSet(ACTIVE_KEY, activeId);
+    } else {
+      try { localStorage.removeItem(ACTIVE_KEY); } catch (_) {}
+    }
+  }
+
+  function getActivePiece() {
+    return library.find((p) => p.id === activeId) || null;
+  }
+
+  function renderProjectDropdown() {
+    projectSelect.innerHTML = "";
+    if (!library.length) {
+      const opt = document.createElement("option");
+      opt.value = "";
+      opt.textContent = "(Keine Stücke vorhanden)";
+      projectSelect.appendChild(opt);
+      projectSelect.disabled = true;
+      btnDeleteProject.disabled = true;
+      btnSaveFile.disabled = true;
+      btnPdf.disabled = true;
+      btnCopyAi.disabled = true;
+      btnClearBody.disabled = true;
+      abcInput.disabled = true;
+      return;
+    }
+
+    projectSelect.disabled = false;
+    btnDeleteProject.disabled = false;
+    btnSaveFile.disabled = false;
+    btnPdf.disabled = false;
+    btnCopyAi.disabled = false;
+    btnClearBody.disabled = false;
+    abcInput.disabled = false;
+
+    library.forEach((p) => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = getTitleFromAbc(p.abc);
+      if (p.id === activeId) opt.selected = true;
+      projectSelect.appendChild(opt);
+    });
+  }
+
+  function selectProject(id, announce = false) {
+    deleteConfirmBar.classList.remove("open");
+    activeId = library.some((p) => p.id === id) ? id : (library[0] ? library[0].id : null);
+    saveLibraryState();
+    undoStack = [];
+    redoStack = [];
+    practiceActive = false;
+    practiceIdx = 0;
+    updateUndoButtons();
+
+    const piece = getActivePiece();
+    abcInput.value = piece ? piece.abc : "";
+    lastCommittedAbc = abcInput.value;
+    renderProjectDropdown();
+    renderSheet(false, false);
+
+    if (announce && piece) {
+      showStatus(`„${getTitleFromAbc(piece.abc)}“ geöffnet.`, "info", 1800);
+    }
+  }
+
+  function showStatus(msg, type = "info", duration = 3500) {
+    statusEl.textContent = msg;
+    statusEl.className = "no-print visible" + (type === "error" ? " error" : type === "ok" ? " ok" : "");
+    clearTimeout(statusTimer);
+    if (duration > 0) {
+      statusTimer = setTimeout(() => { statusEl.className = "no-print"; }, duration);
+    }
+  }
+
+  function setAudioStatus(msg, isError = false) {
+    audioStatusEl.textContent = msg;
+    audioStatusEl.className = isError ? "error" : "";
+  }
+
+  function updateUndoButtons() {
+    btnUndo.disabled = undoStack.length === 0;
+    btnRedo.disabled = redoStack.length === 0;
+  }
+
+  function pushUndo(prevText) {
+    if (undoStack.length && undoStack[undoStack.length - 1] === prevText) return;
+    undoStack.push(prevText);
+    if (undoStack.length > 50) undoStack.shift();
+    redoStack = [];
+    updateUndoButtons();
+  }
+
+  function syncControlsFromAbc(text) {
+    const qMatch = text.match(/^Q:\s*(?:1\/\d+\s*=\s*)?(\d+)/m);
+    if (qMatch) bpmInput.value = qMatch[1];
+
+    const progMatch = text.match(/^%%MIDI\s+program\s+(\d+)/m);
+    if (progMatch) {
+      const val = progMatch[1];
+      if (val === "40" || val === "0") instrumentSelect.value = val;
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function handleNoteClick(abcelem) {
+    if (!abcelem || abcelem.el_type !== "note" || typeof abcelem.startChar !== "number") {
+      selectedElem = null;
+      selectionInfo.innerHTML =
+        'Tippe im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen direkt einzufügen (oder ab dieser Note zu üben).';
+      return;
+    }
+    selectedElem = abcelem;
+    const rawSnippet = abcInput.value.slice(abcelem.startChar, abcelem.endChar).trim();
+    const isRest = Array.isArray(abcelem.rest) || !!abcelem.rest;
+    selectionInfo.innerHTML = isRest
+      ? `Ausgewählt: <strong>Pause</strong> (<code>${escapeHtml(rawSnippet)}</code>) – wähle eine Aktion.`
+      : `Ausgewählte Note: <strong><code>${escapeHtml(rawSnippet)}</code></strong> – du kannst sie unten bearbeiten oder oben mit <em>„↳ Ab gewählter Note“</em> ab hier üben.`;
+  }
+
+  function getSelectedProgram() {
+    const progMatch = abcInput.value.match(/^%%MIDI\s+program\s+(\d+)/m);
+    if (progMatch) {
+      const n = parseInt(progMatch[1], 10);
+      if (!Number.isNaN(n)) return n;
+    }
+    const sel = parseInt(instrumentSelect.value, 10);
+    return Number.isNaN(sel) ? 40 : sel;
+  }
+
+  function prepareAudio(userAction = false) {
+    if (!synthControl) return;
+    if (!currentVisualObj) {
+      try { synthControl.pause(); } catch (_) {}
+      synthControl.disable(true);
+      setAudioStatus("Kein Stück geladen.");
+      return;
+    }
+
+    const ver = ++audioLoadVersion;
+    const program = getSelectedProgram();
+    const label = program === 0 ? "Klavier" : program === 40 ? "Geige" : `Instrument ${program}`;
+
+    try { synthControl.pause(); } catch (_) {}
+    synthControl.disable(true);
+    if (userAction) {
+      setAudioStatus(`Lade Klang „${label}“ … (beim ersten Mal 1–2 Sekunden)`);
+    }
+
+    const audioParams = { program: program, soundFontUrl: SOUNDFONT_URL };
+
+    synthControl.setTune(currentVisualObj, userAction, audioParams)
+      .then((res) => {
+        if (ver !== audioLoadVersion) return;
+        synthControl.disable(false);
+        if (res && Array.isArray(res.error) && res.error.length) {
+          setAudioStatus(
+            `Hinweis: Einige Töne für „${label}“ konnten nicht geladen werden (${res.error[0]}). Bitte Internetverbindung prüfen.`,
+            true
+          );
+        } else if (userAction) {
+          setAudioStatus(`Klang bereit: ${label}. Jetzt auf ▶ Play tippen!`);
+        } else {
+          setAudioStatus(`Bereit (${label}). Tipp: Loop & Prozent-Regler findest du direkt im Player.`);
+        }
+      })
+      .catch((err) => {
+        if (ver !== audioLoadVersion) return;
+        synthControl.disable(false);
+        console.warn("Audio-Fehler:", err);
+        setAudioStatus(
+          `Klang „${label}“ konnte nicht geladen werden (${err && err.message ? err.message : "Netzwerk/Browser"}).`,
+          true
+        );
+      });
+  }
+
+  function renderSheet(preserveSelection = false, userActionAudio = false) {
+    const piece = getActivePiece();
+    practiceActive = false;
+    practiceIdx = 0;
+    practiceSummary.classList.remove("visible");
+
+    if (!piece) {
+      emptyState.classList.add("visible");
+      paperEl.innerHTML = "";
+      warningsEl.innerHTML = "";
+      currentVisualObj = null;
+      targetNotes = [];
+      selectedElem = null;
+      selectionInfo.innerHTML =
+        'Lege oben mit <strong>„➕ Neu“</strong> ein Stück an oder öffne eine <code>.abc</code>-Datei.';
+      updatePracticeUiDisplay();
+      prepareAudio(false);
+      return;
+    }
+
+    emptyState.classList.remove("visible");
+
+    if (!window.ABCJS) {
+      showStatus("Noten-Bibliothek (abcjs) konnte nicht geladen werden. Bitte prüfe die Internetverbindung.", "error", 0);
+      return;
+    }
+
+    const abcText = abcInput.value;
+    piece.abc = abcText;
+    saveLibraryState();
+    renderProjectDropdown();
+    syncControlsFromAbc(abcText);
+
+    if (!preserveSelection) {
+      selectedElem = null;
+      selectionInfo.innerHTML =
+        'Tippe im Notenblatt auf eine <strong>Note</strong>, um Fingersatz, Strichart oder Notizen direkt einzufügen (oder ab dieser Note zu üben).';
+    }
+
+    try {
+      const rendered = ABCJS.renderAbc("paper", abcText, {
+        responsive: "resize",
+        add_classes: true,
+        germanAlphabet: true,
+        selectTypes: ["note"],
+        selectionColor: "#2563eb",
+        clickListener: handleNoteClick,
+        paddingtop: 14,
+        paddingbottom: 16,
+        paddingleft: 12,
+        paddingright: 12,
+        staffwidth: 820
+      });
+
+      currentVisualObj = rendered && rendered[0] ? rendered[0] : null;
+      targetNotes = buildTargetNotes(currentVisualObj);
+      updatePracticeUiDisplay();
+
+      if (currentVisualObj && Array.isArray(currentVisualObj.warnings) && currentVisualObj.warnings.length) {
+        warningsEl.innerHTML = currentVisualObj.warnings.map((w) => "• " + w).join("<br>");
+      } else {
+        warningsEl.innerHTML = "";
+      }
+
+      prepareAudio(userActionAudio);
+    } catch (err) {
+      console.error("Render-Fehler:", err);
+      warningsEl.textContent = "Fehler beim Zeichnen der Noten: " + err.message;
+    }
+  }
+
+  function applyAbcChange(newText, message = "", userActionAudio = false) {
+    if (!getActivePiece()) return;
+    const oldText = abcInput.value;
+    if (newText === oldText) {
+      if (userActionAudio) prepareAudio(true);
+      return;
+    }
+    pushUndo(oldText);
+    abcInput.value = newText;
+    lastCommittedAbc = newText;
+    renderSheet(false, userActionAudio);
+    if (message) showStatus(message, "ok", 2200);
+  }
+
+  function findNoteRange(text, elem) {
+    let start = elem.startChar;
+    const end = elem.endChar;
+    if (typeof start !== "number" || typeof end !== "number" || start < 0 || end > text.length) return null;
+    while (start > 0) {
+      const before = text.slice(0, start);
+      const m = before.match(/(![^!\n]+!|"[^"\n]+")$/);
+      if (m) start -= m[1].length;
+      else break;
+    }
+    return { start, end };
+  }
+
+  function ensureNoteSelected() {
+    if (!getActivePiece()) { showStatus("Lege zuerst ein Stück an.", "info", 2500); return null; }
+    if (!selectedElem) { showStatus("Bitte tippe zuerst oben im Notenblatt auf eine Note.", "info", 3000); return null; }
+    const range = findNoteRange(abcInput.value, selectedElem);
+    if (!range) { showStatus("Bitte tippe die Note noch einmal kurz an.", "info", 2800); return null; }
+    return range;
+  }
+
+  function splitLeadingParens(token) {
+    const m = token.match(/^(\(+)(.*)$/s);
+    return m ? { parens: m[1], rest: m[2] } : { parens: "", rest: token };
+  }
+
+  function editSelectedToken(transformer, msg) {
+    const range = ensureNoteSelected();
+    if (!range) return;
+    const text = abcInput.value;
+    const oldToken = text.slice(range.start, range.end);
+    const newToken = transformer(oldToken);
+    if (newToken === oldToken) return;
+    applyAbcChange(text.slice(0, range.start) + newToken + text.slice(range.end), msg, false);
+  }
+
+  function toggleDecoration(token, regexGroup, targetDec) {
+    const { parens, rest } = splitLeadingParens(token);
+    const alreadyHas = rest.includes(targetDec);
+    const cleaned = rest.replace(regexGroup, "");
+    return alreadyHas ? parens + cleaned : parens + targetDec + cleaned;
+  }
+
+  function toggleStaccato(token) {
+    const match = token.match(/([_=^]*[A-Ga-g])/);
+    if (!match) return token;
+    const idx = match.index;
+    if (idx > 0 && token[idx - 1] === ".") return token.slice(0, idx - 1) + token.slice(idx);
+    return token.slice(0, idx) + "." + token.slice(idx);
+  }
+
+  function setHeaderLine(text, regex, newLine) {
+    if (regex.test(text)) return text.replace(regex, newLine);
+    if (/^K:.*$/m.test(text)) return text.replace(/^K:.*$/m, (kLine) => `${newLine}\n${kLine}`);
+    return `${newLine}\n${text}`;
+  }
+
+  function extractAbcFromAi(raw) {
+    const trimmed = raw.trim();
+    const fenceMatch = trimmed.match(/```(?:abc|ABC)?\s*\n([\s\S]*?)```/);
+    if (fenceMatch && fenceMatch[1].trim()) return fenceMatch[1].trim();
+    const xIdx = trimmed.search(/^X:\s*\d+/m);
+    if (xIdx >= 0) return trimmed.slice(xIdx).trim();
+    return trimmed;
+  }
+
+  function initAudio() {
+    if (!window.ABCJS || !ABCJS.synth || !ABCJS.synth.supportsAudio()) {
+      document.getElementById("audio").innerHTML =
+        '<div style="color:#991b1b;font-size:0.9rem;">Dein Browser unterstützt kein Audio-Vorspielen.</div>';
+      return;
+    }
+    synthControl = new ABCJS.synth.SynthController();
+    synthControl.load("#audio", cursorControl, {
+      displayLoop: true,
+      displayRestart: true,
+      displayPlay: true,
+      displayProgress: true,
+      displayWarp: true
+    });
+  }
+
+  function createNewProject() {
+    const newPiece = { id: makeId(), abc: makeNewPieceTemplate(library.length + 1) };
+    library.push(newPiece);
+    selectProject(newPiece.id, false);
+    showStatus("Neues Stück angelegt!", "ok", 2500);
+  }
+
+  function restoreDemos() {
+    let added = 0;
+    let firstAddedId = null;
+    DEFAULT_DEMOS.forEach((demo) => {
+      if (!library.some((p) => p.id === demo.id)) {
+        library.push({ ...demo });
+        if (!firstAddedId) firstAddedId = demo.id;
+        added++;
+      }
+    });
+    if (added > 0) {
+      selectProject(firstAddedId || activeId, false);
+      showStatus(`${added} Demo-Beispiel(e) wieder hinzugefügt.`, "ok", 2500);
+    } else {
+      showStatus("Die Demo-Beispiele sind bereits vorhanden.", "info", 2200);
+    }
+  }
+
+  // Events: Mikrofon & Intonation
+  btnMicToggle.addEventListener("click", () => {
+    if (micRunning) stopMicrophone();
+    else startMicrophone();
+  });
+
+  tabPractice.addEventListener("click", () => setMode("practice"));
+  tabTuner.addEventListener("click", () => setMode("tuner"));
+
+  refA4Preset.addEventListener("change", () => {
+    refA4Custom.classList.toggle("hidden", refA4Preset.value !== "custom");
+    savePrefs();
+    updatePracticeUiDisplay();
+  });
+  refA4Custom.addEventListener("change", () => { savePrefs(); updatePracticeUiDisplay(); });
+  tolSelect.addEventListener("change", () => { savePrefs(); updateCentZones(); });
+  tuningSelect.addEventListener("change", () => { savePrefs(); updatePracticeUiDisplay(); });
+  smoothSelect.addEventListener("change", () => { savePrefs(); freqHistory = []; });
+  holdSelect.addEventListener("change", savePrefs);
+  sensSelect.addEventListener("change", savePrefs);
+  strictCheck.addEventListener("change", savePrefs);
+
+  document.getElementById("btn-practice-start").addEventListener("click", () => {
+    setMode("practice");
+    startPracticeAt(0);
+  });
+
+  document.getElementById("btn-practice-from-sel").addEventListener("click", () => {
+    if (!selectedElem) {
+      showStatus("Tippe zuerst oben im Notenblatt auf die Note, bei der du starten möchtest.", "info", 3200);
+      return;
+    }
+    const idx = targetNotes.findIndex((n) => n.startChar === selectedElem.startChar);
+    if (idx < 0) {
+      showStatus("Bitte tippe eine gespielte Note (keine Pause) im Blatt an.", "info", 2800);
+      return;
+    }
+    setMode("practice");
+    startPracticeAt(idx);
+  });
+
+  document.getElementById("btn-practice-prev").addEventListener("click", () => {
+    if (!targetNotes.length) return;
+    if (!practiceActive) { startPracticeAt(0); return; }
+    if (practiceIdx > 0) {
+      applyNoteColorClass(targetNotes[practiceIdx], targetNotes[practiceIdx].status ? `practice-${targetNotes[practiceIdx].status}` : null);
+      practiceIdx--;
+      holdMs = 0; holdCentsSamples = []; needsRebow = false;
+      holdFill.style.width = "0%";
+      applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
+      updatePracticeUiDisplay();
+    }
+  });
+
+  document.getElementById("btn-practice-skip").addEventListener("click", () => {
+    if (!targetNotes.length) return;
+    if (!practiceActive) { startPracticeAt(0); return; }
+    if (practiceIdx < targetNotes.length) {
+      applyNoteColorClass(targetNotes[practiceIdx], null);
+      practiceIdx++;
+      holdMs = 0; holdCentsSamples = []; needsRebow = false;
+      holdFill.style.width = "0%";
+      if (practiceIdx < targetNotes.length) {
+        applyNoteColorClass(targetNotes[practiceIdx], "practice-active");
+        scrollNoteIntoView(targetNotes[practiceIdx]);
+      }
+      updatePracticeUiDisplay();
+    }
+  });
+
+  document.getElementById("btn-practice-reset").addEventListener("click", () => {
+    practiceActive = false;
+    practiceIdx = 0;
+    holdMs = 0; holdCentsSamples = []; needsRebow = false;
+    holdFill.style.width = "0%";
+    clearAllPracticeColors();
+    updatePracticeUiDisplay();
+  });
+
+  // Events: Bibliothek
+  projectSelect.addEventListener("change", () => selectProject(projectSelect.value, true));
+  btnNewProject.addEventListener("click", createNewProject);
+  document.getElementById("btn-empty-new").addEventListener("click", createNewProject);
+  document.getElementById("btn-empty-restore").addEventListener("click", restoreDemos);
+  document.getElementById("btn-restore-demos").addEventListener("click", restoreDemos);
+  document.getElementById("btn-empty-open").addEventListener("click", () => { fileOpenInput.value = ""; fileOpenInput.click(); });
+
+  btnDeleteProject.addEventListener("click", () => {
+    const piece = getActivePiece();
+    if (!piece) return;
+    deleteConfirmText.textContent = `„${getTitleFromAbc(piece.abc)}“ dauerhaft löschen?`;
+    deleteConfirmBar.classList.add("open");
+  });
+
+  btnCancelDelete.addEventListener("click", () => deleteConfirmBar.classList.remove("open"));
+
+  btnConfirmDelete.addEventListener("click", () => {
+    const piece = getActivePiece();
+    if (!piece) return;
+    const title = getTitleFromAbc(piece.abc);
+    const idx = library.findIndex((p) => p.id === piece.id);
+    library.splice(idx, 1);
+    deleteConfirmBar.classList.remove("open");
+
+    const next = library[idx] || library[idx - 1] || null;
+    activeId = next ? next.id : null;
+    saveLibraryState();
+    undoStack = [];
+    redoStack = [];
+    updateUndoButtons();
+
+    abcInput.value = next ? next.abc : "";
+    lastCommittedAbc = abcInput.value;
+    renderProjectDropdown();
+    renderSheet(false, false);
+    showStatus(`„${title}“ wurde gelöscht.`, "ok", 2600);
+  });
+
+  btnClearBody.addEventListener("click", () => {
+    if (!getActivePiece()) return;
+    const text = abcInput.value;
+    const kMatch = text.match(/^(K:.*)$/m);
+    if (!kMatch) { applyAbcChange("", "Blatt geleert."); return; }
+    applyAbcChange(text.slice(0, kMatch.index + kMatch[0].length).trimEnd() + "\n", "Alle Notenzeilen geleert.");
+  });
+
+  // Rückgängig / Wiederholen
+  btnUndo.addEventListener("click", () => {
+    if (!undoStack.length) return;
+    redoStack.push(abcInput.value);
+    const prev = undoStack.pop();
+    abcInput.value = prev;
+    lastCommittedAbc = prev;
+    updateUndoButtons();
+    renderSheet(false, false);
+    showStatus("Rückgängig gemacht.", "info", 1500);
+  });
+
+  btnRedo.addEventListener("click", () => {
+    if (!redoStack.length) return;
+    undoStack.push(abcInput.value);
+    const next = redoStack.pop();
+    abcInput.value = next;
+    lastCommittedAbc = next;
+    updateUndoButtons();
+    renderSheet(false, false);
+    showStatus("Wiederhergestellt.", "info", 1500);
+  });
+
+  // Tempo & Klang
+  document.getElementById("btn-bpm-apply").addEventListener("click", () => {
+    if (!getActivePiece()) return;
+    const bpm = Math.max(25, Math.min(240, parseInt(bpmInput.value, 10) || 72));
+    bpmInput.value = bpm;
+    const text = abcInput.value;
+    const unitMatch = text.match(/^Q:\s*(1\/\d+)\s*=/m);
+    const unit = unitMatch ? unitMatch[1] : "1/4";
+    applyAbcChange(setHeaderLine(text, /^Q:.*$/m, `Q:${unit}=${bpm}`), `Tempo auf ${bpm} BPM gesetzt.`, true);
+  });
+
+  instrumentSelect.addEventListener("change", () => {
+    const prog = parseInt(instrumentSelect.value, 10);
+    const midiProg = Number.isNaN(prog) ? 40 : prog;
+    if (!getActivePiece()) return;
+    applyAbcChange(
+      setHeaderLine(abcInput.value, /^%%MIDI\s+program\s+\d+\s*$/m, `%%MIDI program ${midiProg}`),
+      midiProg === 0 ? "Wechsle zu Klavier …" : "Wechsle zu Geige …",
+      true
+    );
+  });
+
+  // Werkzeugleiste
+  document.querySelectorAll("[data-action]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const action = btn.dataset.action;
+      const val = btn.dataset.value;
+      if (action === "finger") {
+        editSelectedToken((tok) => toggleDecoration(tok, /![0-4]!/g, `!${val}!`), `Fingersatz ${val} aktualisiert.`);
+      } else if (action === "bow") {
+        editSelectedToken(
+          (tok) => toggleDecoration(tok, /!(downbow|upbow)!/g, `!${val}!`),
+          val === "downbow" ? "Abstrich (∏) aktualisiert." : "Aufstrich (V) aktualisiert."
+        );
+      } else if (action === "dec") {
+        const decName = `!${val}!`;
+        editSelectedToken(
+          (tok) => toggleDecoration(tok, new RegExp(decName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"), decName),
+          "Ausdruckszeichen aktualisiert."
+        );
+      } else if (action === "staccato") {
+        editSelectedToken(toggleStaccato, "Staccato aktualisiert.");
+      } else if (action === "slur-start") {
+        editSelectedToken((tok) => (tok.startsWith("(") ? tok.slice(1) : "(" + tok), "Bindebogen-Anfang gesetzt.");
+      } else if (action === "slur-end") {
+        editSelectedToken((tok) => (tok.endsWith(")") ? tok.slice(0, -1) : tok + ")"), "Bindebogen-Ende gesetzt.");
+      } else if (action === "clear-markings") {
+        editSelectedToken((tok) => {
+          let cleaned = tok.replace(/![^!\n]+!/g, "").replace(/"[^"\n]+"/g, "");
+          return cleaned.replace(/\.([_=^]*[A-Ga-g])/g, "$1");
+        }, "Zusatzzeichen an dieser Note entfernt.");
+      }
+    });
+  });
+
+  document.getElementById("btn-add-note-text").addEventListener("click", () => {
+    const raw = noteTextInput.value.trim().replace(/"/g, "'");
+    if (!raw) { showStatus("Bitte gib erst einen kurzen Hinweis ein.", "info", 2800); return; }
+    const pos = notePosSelect.value;
+    const annotation = `"${pos}${raw}"`;
+    editSelectedToken((tok) => {
+      const { parens, rest } = splitLeadingParens(tok);
+      const withoutSamePos = rest.replace(new RegExp(`"\\${pos}[^"\\n]*"`, "g"), "");
+      return parens + annotation + withoutSamePos;
+    }, `Hinweis „${raw}“ eingefügt.`);
+    noteTextInput.value = "";
+  });
+
+  abcInput.addEventListener("input", () => {
+    if (!getActivePiece()) return;
+    clearTimeout(renderTimer);
+    renderTimer = setTimeout(() => {
+      if (abcInput.value !== lastCommittedAbc) {
+        pushUndo(lastCommittedAbc);
+        lastCommittedAbc = abcInput.value;
+      }
+      renderSheet(false, false);
+    }, 320);
+  });
+
+  // KI-Schnittstelle
+  btnCopyAi.addEventListener("click", async () => {
+    if (!getActivePiece()) return;
+    const prompt =
+`Du bist mein Geigen- und Noten-Assistent. Unten steht mein Stück in ABC-Notation.
+Bitte passe es nach meinem Wunsch an (z. B. Fingersätze !0! bis !4!, Stricharten !downbow!/!upbow!, Bindebögen (...), Hinweise "^Text" über oder "_Text" unter der Note, Tempo Q:).
+
+Wichtig:
+- Gib das komplette Stück in einem einzigen \`\`\`abc ... \`\`\` Code-Block zurück.
+- Ändere keine Tonhöhen oder Taktlängen, außer ich bitte ausdrücklich darum.
+- Behalte die Kopfzeilen (X:, T:, M:, L:, Q:, %%MIDI program, K:) sauber bei.
+
+Mein Wunsch: [HIER DEINEN WUNSCH EINTRAGEN]
+
+Aktuelles Stück:
+\`\`\`abc
+${abcInput.value.trim()}
+\`\`\``;
+    try {
+      await navigator.clipboard.writeText(prompt);
+      showStatus("Kopiert! Jetzt in deinem KI-Chat einfügen und Wunsch eintragen.", "ok", 4500);
+    } catch (_) {
+      showStatus("Konnte nicht automatisch kopieren – bitte Text aus dem Editor manuell kopieren.", "error", 4500);
+    }
+  });
+
+  document.getElementById("btn-toggle-ai-paste").addEventListener("click", () => {
+    aiPasteBox.classList.toggle("open");
+    if (aiPasteBox.classList.contains("open")) aiPasteInput.focus();
+  });
+  document.getElementById("btn-cancel-ai").addEventListener("click", () => {
+    aiPasteBox.classList.remove("open");
+    aiPasteInput.value = "";
+  });
+  document.getElementById("btn-apply-ai").addEventListener("click", () => {
+    const extracted = extractAbcFromAi(aiPasteInput.value);
+    if (!extracted || !/K:/m.test(extracted)) {
+      showStatus("Kein gültiges ABC-Stück erkannt (es fehlt z. B. K:D).", "error", 5000);
+      return;
+    }
+    if (!getActivePiece()) {
+      const piece = { id: makeId(), abc: extracted };
+      library.push(piece);
+      selectProject(piece.id, false);
+      showStatus("KI-Stück als neues Projekt angelegt!", "ok", 3000);
+    } else {
+      applyAbcChange(extracted, "KI-Version übernommen!", false);
+    }
+    aiPasteInput.value = "";
+    aiPasteBox.classList.remove("open");
+  });
+
+  // Dateien & PDF
+  document.getElementById("btn-open-file").addEventListener("click", () => { fileOpenInput.value = ""; fileOpenInput.click(); });
+  fileOpenInput.addEventListener("change", (ev) => {
+    const file = ev.target.files && ev.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = String(reader.result || "").trim();
+      if (!content) return;
+      const piece = { id: makeId(), abc: content };
+      library.push(piece);
+      selectProject(piece.id, false);
+      showStatus(`„${file.name}“ als neues Stück hinzugefügt.`, "ok", 2800);
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+
+  btnSaveFile.addEventListener("click", () => {
+    const piece = getActivePiece();
+    if (!piece) return;
+    const title = getTitleFromAbc(piece.abc);
+    const safeName = title.replace(/[^a-zA-Z0-9äöüÄÖÜß_-]+/g, "_").replace(/^_+|_+$/g, "") || "geigennoten";
+    const blob = new Blob([piece.abc], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${safeName}.abc`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showStatus(`Als „${safeName}.abc“ gespeichert.`, "ok", 3000);
+  });
+
+  btnPdf.addEventListener("click", () => {
+    const piece = getActivePiece();
+    if (!piece) return;
+    const oldTitle = document.title;
+    document.title = getTitleFromAbc(piece.abc);
+    window.print();
+    setTimeout(() => { document.title = oldTitle; }, 1000);
+  });
+
+  // Start
+  window.addEventListener("DOMContentLoaded", () => {
+    loadPrefs();
+    updateCentZones();
+    loadLibraryState();
+    initAudio();
+    const piece = getActivePiece();
+    abcInput.value = piece ? piece.abc : "";
+    lastCommittedAbc = abcInput.value;
+    renderProjectDropdown();
+    renderSheet(false, false);
+    updateUndoButtons();
+  });
+})();
+</script>
+</body>
+</html>
